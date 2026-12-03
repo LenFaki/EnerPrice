@@ -12,6 +12,17 @@ blijft beschikbaar in NL-modus. Potentieel voordeel is geen bewezen besparing.
 
 [Releasenotities](docs/releases/v2.7.1.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
+[![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
+[![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/LenFaki/EnerPrice)
+[![HACS default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://github.com/hacs/default/pull/12330)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-18BCF2?logo=homeassistant&logoColor=white&style=flat-square)](https://www.home-assistant.io/)
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LenFaki&repository=EnerPrice&category=integration)
+[![Tests](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml)
+[![HACS validation](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml)
+[![Hassfest](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20EnerPrice-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/lenfaki)
+
 EnerPrice is een HACS-compatibele custom integratie voor Home Assistant voor
 Nederlandse dynamische stroomcontracten en Belgische marktprijzen. De integratie heette eerder **NL Day
 Ahead Prices**. De GitHub-repository heet nu `LenFaki/EnerPrice`. Het interne Home Assistant-domein
@@ -209,19 +220,38 @@ je gegenereerde YAML activeert.
 
 ### HACS
 
-EnerPrice is momenteel via HACS te installeren als custom repository. De
-voorbereiding voor officiële opname in de standaardcatalogus van HACS is bezig.
-Totdat die inzending is geaccepteerd, voeg je de repository handmatig toe:
+EnerPrice staat sinds [26 november 2026](https://github.com/hacs/default/pull/12330)
+in de officiële HACS-standaardcatalogus. Handmatig toevoegen als custom repository
+is voor nieuwe installaties niet nodig.
 
-1. Voeg deze repository toe als custom repository in HACS.
-2. Kies categorie **Integration**.
-3. Installeer **EnerPrice**.
-4. Herstart Home Assistant.
-5. Voeg EnerPrice toe via **Instellingen > Apparaten & diensten**.
+1. Open **HACS** en zoek op **EnerPrice** (categorie **Integration**).
+2. Open EnerPrice en download de integratie.
+3. Herstart Home Assistant.
+4. Voeg **EnerPrice** toe via **Instellingen > Apparaten & diensten > Integratie toevoegen**.
+
+Een bestaande installatie via een custom repository blijft gewoon werken;
+opnieuw installeren is niet nodig. Controleer de actieve zoek- en
+categoriefilters als je EnerPrice niet vindt. Toont een bestaande vermelding
+verouderde informatie, open dan het driepuntjesmenu en kies
+**Update information / Informatie bijwerken**.
 
 De HACS-entiteit `update.nl_day_ahead_prices_update` betekent alleen dat de
-custom repository is geïnstalleerd. De prijssensoren verschijnen pas nadat de
+repository is gedownload en bijgewerkt kan worden. De prijssensoren verschijnen pas nadat de
 integratie zelf via Apparaten & diensten is toegevoegd.
+
+### Downloadstatistieken
+
+Een ontbrekende downloadteller in HACS betekent niet dat niemand EnerPrice
+heeft geïnstalleerd. HACS leest de downloadteller van een **releasebijlage** op
+GitHub. EnerPrice gebruikt momenteel het repositoryarchief en publiceert geen
+los installatie-ZIP-bestand als releasebijlage. Daardoor leveren deze downloads
+die teller niet op. Updates en opnieuw downloaden zouden ook meetellen; het
+is dus geen telling van unieke gebruikers of actieve installaties.
+Zie [uitleg over downloads en badges](docs/download-statistics.md).
+
+HACS toont de README van de geïnstalleerde release. Op GitHub `main` kan dus
+nieuwere documentatie staan. Alleen informatie bijwerken vervangt niet de
+README van de geïnstalleerde versie; die tekst verandert met een nieuwe release.
 
 ### Handmatig
 

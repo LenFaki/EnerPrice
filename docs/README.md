@@ -13,6 +13,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | NL supplier tariffs | [Registry, provenance and troubleshooting](supplier-tariff-registry.md) |
 | v2.7.1 maintenance / Onderhoud | [Bilingual patch notes](releases/v2.7.1.md) |
 | v2.7.0 changes / Wijzigingen | [Bilingual release notes](releases/v2.7.0.md) · [Changelog](../CHANGELOG.md) |
+| HACS downloads and badges / Downloadteller en badges | [Counting method and limitations](download-statistics.md) |
 | Release procedure | [Maintainer instructions](releases.md) |
 
 NL supports configured supplier all-in estimates and optional Smart/Daily financial advice.
