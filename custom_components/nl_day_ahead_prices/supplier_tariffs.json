@@ -434,7 +434,7 @@
           "source_type": "secondary",
           "source_url": "https://github.com/LenFaki/EnerPrice/pull/109",
           "last_verified": null,
-          "notes": "2027 customer-notice values contributed by hvandonge in PR #109 (2026-11-27): import EUR 0.01936/kWh incl. 21% VAT, selling fee EUR 0.01549/kWh with 0% VAT and EUR 6.99/month. Original notice and universal contract scope not independently verified on the public supplier site as of 2026-12-03. Export market price excludes VAT; hourly resolution retained. Pending primary-source confirmation; do not label this record freshly verified. Official product conditions explain the export mechanism but do not substantiate all these numbers. See docs/supplier-tariffs-2027.md.",
+          "notes": "2027 customer-notice values contributed by hvandonge in PR #109 (2026-11-27): import EUR 0.01936/kWh incl. 21% VAT, selling fee EUR 0.01549/kWh with 0% VAT and EUR 6.99/month. Original notice and universal contract scope not independently verified on the public supplier site as of 2026-12-03. Export market price excludes VAT; hourly resolution retained. Pending primary-source confirmation; do not label this record freshly verified. Official product conditions explain the export mechanism but do not substantiate all these numbers. See docs/supplier-tariffs-2027.md. Cross-check 2026-12-03: https://jeroen.nl/dynamische-energie/aanbieders/pure-energie lists different current amounts (EUR 0.0199 import, EUR 0.0145 selling fee including VAT and EUR 6.05/month), not an explicitly effective 2027 tariff matching this notice.",
           "feed_in_fee": 0,
           "imbalance_fee": null,
           "profile_version": 2,

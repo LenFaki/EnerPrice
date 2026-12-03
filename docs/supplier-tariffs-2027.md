@@ -39,6 +39,25 @@ Bedragen zijn EUR/kWh; maandkosten zijn per elektriciteitsaansluiting. Een
 heeft aangekondigd of dat iedere klant hetzelfde contract heeft. Het betekent
 dat deze controle onvoldoende bewijs opleverde om alle velden te vervangen.
 
+## Aanvullende controle Pure Energie
+
+De door de gebruiker aangedragen [Jeroen.nl-pagina](https://jeroen.nl/dynamische-energie/aanbieders/pure-energie)
+is op 3 december 2026 als aanvullende, secundaire bron bekeken:
+
+| Onderdeel | Klantmelding in PR #109, vanaf 2027 | Jeroen.nl, huidige vermelding |
+| --- | --- | --- |
+| Inkoop stroom per kWh | 0,01936 incl. btw | 0,0199 incl. btw |
+| Verkoopkosten per kWh | 0,01549, 0% btw volgens melding | 0,0145 incl. btw buiten salderen |
+| Vaste kosten stroom per maand | 6,99 | 6,05 |
+
+Deze vergelijking bevestigt de nieuwe bedragen dus niet. De pagina geeft bij
+haar prijsoverzicht geen ingangsdatum die deze bedragen aan 2027 koppelt.
+Verschillen kunnen met periode, contract of btw-grondslag samenhangen; die
+verklaring is niet vastgesteld. De 2027-vermelding over het einde van salderen
+maakt de huidige prijstabel niet vanzelf een officiële tariefkaart voor 2027.
+De bron is daarom toegevoegd als kruiscontrole, zonder de 2027-bedragen te
+vervangen of als volledig geverifieerd te markeren.
+
 ## ANWB: expliciet de contractcategorie kiezen
 
 Vanaf deze registerversie zijn er twee aanvullende keuzes:
