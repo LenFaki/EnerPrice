@@ -321,3 +321,10 @@ correctness, and staleness does not prove an amount wrong.
 See the [maintainer guide](../registry/README.md#read-only-maintenance-audit-pr3)
 for the full report/exit-code contract, issue marker and lifecycle, security
 precautions, historical-period rules and revision comparison semantics.
+
+## 2027 supplier review
+
+See the [3 December 2026 supplier-by-supplier review](supplier-tariffs-2027.md)
+for dated changes, explicit ANWB contract variants, unverified values and the
+limits of linear export estimates. A new registry revision does not certify
+all supplier tariffs as current.

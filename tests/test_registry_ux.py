@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from test_coordinator_morning import runtime as runtime
 from test_remote_registry import NOW, ROOT, Response, Store, payload, setup
+from test_remote_registry import revision_one_bundle as revision_one_bundle
 from test_sensor_attributes import sensor_module as sensor_module
 
 from custom_components.nl_day_ahead_prices import _async_update_listener
@@ -23,7 +24,7 @@ from custom_components.nl_day_ahead_prices.registry_status import registry_statu
 
 
 @pytest.fixture(autouse=True)
-def reset_registry():
+def reset_registry(revision_one_bundle):
     registry.activate_remote_registry(None)
     yield
     registry.activate_remote_registry(None)

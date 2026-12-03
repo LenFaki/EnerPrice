@@ -11,12 +11,15 @@ from unittest.mock import Mock
 from zoneinfo import ZoneInfo
 
 import pytest
+from test_remote_registry import revision_one_bundle as revision_one_bundle
 
 from custom_components.nl_day_ahead_prices.cache import get_cached_prices_for_date
 from custom_components.nl_day_ahead_prices.const import CONF_EXTENDED_ATTRIBUTES, RUNTIME_DEFAULTS
 from custom_components.nl_day_ahead_prices.models import PriceData, PriceEntry, ProviderResult
 from custom_components.nl_day_ahead_prices.remote_registry import parse_remote_registry
 from custom_components.nl_day_ahead_prices.supplier_registry import activate_remote_registry
+
+pytestmark = pytest.mark.usefixtures("revision_one_bundle")
 
 
 @pytest.fixture

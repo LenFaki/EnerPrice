@@ -31,8 +31,24 @@ def payload(revision=2):
     return data
 
 
+@pytest.fixture
+def revision_one_bundle(monkeypatch):
+    """Freeze the original transport scenario independently of release data.
+
+    These tests exercise revision 1 -> 2/4/5 transitions. Production bundles can
+    advance; the actual current-bundle downgrade protection is tested separately.
+    """
+    current = registry.load_registry()
+    historic = replace(current, revision=1, suppliers={
+        key: tuple(replace(profile, registry_revision=1) for profile in profiles)
+        for key, profiles in current.suppliers.items()
+    })
+    monkeypatch.setattr(registry, "load_registry", lambda: historic)
+    monkeypatch.setattr(remote, "load_registry", lambda: historic)
+
+
 @pytest.fixture(autouse=True)
-def reset_active():
+def reset_active(revision_one_bundle):
     registry.activate_remote_registry(None)
     yield
     registry.activate_remote_registry(None)

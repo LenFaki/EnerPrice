@@ -115,7 +115,7 @@ def test_additional_supplier_included_custom_ignored():
     data["suppliers"]["new_supplier"] = copy.deepcopy(data["suppliers"]["anwb_energie"])
     report = audit.audit_registry(data, TODAY)
     assert row(report, "new_supplier")["status"] == "current"
-    assert len(report["suppliers"]) == 12
+    assert len(report["suppliers"]) == len(data["suppliers"]) - 1
     assert not any(item["supplier_id"] == "custom" for item in report["suppliers"])
 
 
@@ -129,7 +129,7 @@ def test_audit_read_only_deterministic_order_and_fields():
     assert first == second
     assert audit.console_report(first) == audit.console_report(second)
     assert audit.markdown_report(first) == audit.markdown_report(second)
-    assert first["summary"] == {"current": 1, "verification_recommended": 10, "stale": 0, "unknown": 0}
+    assert first["summary"] == {"current": 1, "verification_recommended": len(data["suppliers"]) - 2, "stale": 0, "unknown": 0}
     assert first["suppliers"][0]["supplier_id"] == "easy_energy"
     assert first["suppliers"][-1]["supplier_id"] == "tibber"
     assert {"supplier_id", "supplier_name", "status", "last_verified", "age_days", "valid_from", "valid_until",
@@ -235,7 +235,7 @@ def test_malformed_registry_json_exit_two(tmp_path, capsys, contents):
 
 def test_validation_only_does_not_fail_on_freshness(capsys):
     assert audit.main(["--date", "2026-09-23", "--validate-only"]) == 0
-    assert "verification_recommended: 10" in capsys.readouterr().out
+    assert f"verification_recommended: {len(payload()["suppliers"]) - 2}" in capsys.readouterr().out
 
 
 def test_standard_library_only_execution():

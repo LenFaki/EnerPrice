@@ -14,12 +14,12 @@ remains available in NL mode. Potential savings are not verified realized saving
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/LenFaki/EnerPrice)
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square)](https://hacs.xyz/)
+[![HACS default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://github.com/hacs/default/pull/12330)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-18BCF2?logo=homeassistant&logoColor=white&style=flat-square)](https://www.home-assistant.io/)
 [![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LenFaki&repository=EnerPrice&category=integration)
-[![Tests](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml/badge.svg)](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml)
-[![HACS validation](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml/badge.svg)](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml)
-[![Hassfest](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml/badge.svg)](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml)
+[![Tests](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml)
+[![HACS validation](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml)
+[![Hassfest](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20EnerPrice-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/lenfaki)
 
@@ -277,20 +277,38 @@ after successful main CI, version-bump requirements and manual recovery.
 
 ### HACS
 
-EnerPrice is currently installable as a HACS custom repository. Official HACS
-default-repository inclusion is being prepared; until that submission is
-accepted, add the repository manually as described below.
+EnerPrice is included in the official HACS default catalogue since
+[26 November 2026](https://github.com/hacs/default/pull/12330). You can find it
+without adding a custom repository.
 
-1. Add this repository as a custom repository in HACS.
-2. Select category `Integration`.
-3. Install **EnerPrice**.
-4. Restart Home Assistant.
-5. Add the integration from **Settings > Devices & services**.
+1. Open **HACS** and search for **EnerPrice** (category **Integration**).
+2. Open EnerPrice and download it.
+3. Restart Home Assistant.
+4. Add **EnerPrice** from **Settings > Devices & services > Add integration**.
+
+Existing custom-repository installations keep working; reinstalling is not
+required. Check active search/category filters if you cannot find it. If an
+existing entry shows outdated metadata, open its three-dot menu and select
+**Update information**.
 
 Important: the HACS `update.nl_day_ahead_prices_update` entity only belongs to
-HACS itself. It confirms that the custom repository is installed and can be
+HACS itself. It confirms that the repository is downloaded and can be
 updated. The actual price sensors are only created after you add **EnerPrice**
 from **Settings > Devices & services > Add integration**.
+
+### Download statistics
+
+A missing HACS download count is not evidence that nobody installed EnerPrice.
+HACS reads a GitHub **release asset** download counter. EnerPrice currently uses
+the repository archive and publishes no separate install ZIP asset, so these
+installs do not provide that counter. Updates and redownloads would also count;
+a download count is not a unique-user or active-installation count.
+See [how downloads and badges work](docs/download-statistics.md).
+
+HACS displays the README belonging to the installed release. GitHub `main` can
+therefore show newer documentation; refreshing metadata alone does not replace
+the installed version's README. Documentation changes reach that view with an
+updated release.
 
 ### Manual
 
