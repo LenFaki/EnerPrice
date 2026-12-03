@@ -249,6 +249,10 @@ die teller niet op. Updates en opnieuw downloaden zouden ook meetellen; het
 is dus geen telling van unieke gebruikers of actieve installaties.
 Zie [uitleg over downloads en badges](docs/download-statistics.md).
 
+HACS toont de README van de geïnstalleerde release. Op GitHub `main` kan dus
+nieuwere documentatie staan. Alleen informatie bijwerken vervangt niet de
+README van de geïnstalleerde versie; die tekst verandert met een nieuwe release.
+
 ### Handmatig
 
 Kopieer `custom_components/nl_day_ahead_prices` naar de map

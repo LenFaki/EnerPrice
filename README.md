@@ -305,6 +305,11 @@ installs do not provide that counter. Updates and redownloads would also count;
 a download count is not a unique-user or active-installation count.
 See [how downloads and badges work](docs/download-statistics.md).
 
+HACS displays the README belonging to the installed release. GitHub `main` can
+therefore show newer documentation; refreshing metadata alone does not replace
+the installed version's README. Documentation changes reach that view with an
+updated release.
+
 ### Manual
 
 Copy `custom_components/nl_day_ahead_prices` into your Home Assistant `custom_components` directory and restart Home Assistant.

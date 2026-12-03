@@ -27,6 +27,12 @@ de verpakking en installatieprocedure. Alleen een downloadbadge toevoegen telt
 de huidige archiefdownloads niet alsnog. Eerdere archiefdownloads zijn niet
 achteraf te reconstrueren uit de publieke releasebijlageteller.
 
+HACS haalt de documentatie op van de geïnstalleerde versie, of van de gekozen
+laatste versie als nog niets is geïnstalleerd. Een correctie op GitHub `main`
+verandert dus niet direct de tekst bij een oudere geïnstalleerde release.
+Informatie bijwerken ververst metadata; voor de nieuwe versiegebonden README
+moet de documentatiecorrectie worden meegenomen in een release.
+
 De README-badges tonen de laatste stabiele release, de opname in HACS en de
 CI/HACS/Hassfest-resultaten van `main`. Een Home Assistant **Custom Integration**
 badge blijft correct: HACS-opname maakt EnerPrice geen onderdeel van HA Core.
@@ -46,6 +52,11 @@ can each count. Metadata refresh affects when new values appear. A measured
 install ZIP would require packaging/upload automation and matching `zip_release`
 and `filename` fields in `hacs.json`; a badge alone cannot recover prior archive
 downloads. No packaging or telemetry change is made by this documentation update.
+
+HACS reads documentation from the installed version (or the selected latest
+version before installation). README changes on GitHub `main` can therefore
+precede what HACS displays; metadata refresh alone does not switch the
+version-bound documentation.
 
 The README badges cover the latest stable release, HACS default inclusion and
 `main` CI/HACS/Hassfest checks. HA's Custom Integration label remains accurate
