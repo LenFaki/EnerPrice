@@ -122,6 +122,19 @@
           "custom_sell_market_price_includes_vat": "Marktdeel teruglevering vóór 2027 inclusief btw (controleer contract)",
           "powerpeers_contract_confirmed": "Ik heb deze tarieven en btw-keuzes gecontroleerd in mijn Powerpeers-contract"
         }
+      },
+      "supplier_contract": {
+        "title": "Leverancierscontract",
+        "description": "Vul de bedragen en btw-keuzes uit je eigen {supplier}-contract in. Openbare aanbiedingen verschillen; er zijn geen standaardbedragen. Een vaste extra terugleververgoeding vul je als negatieve verkoopvergoeding in. Voorbeeld Frank: +0,0182 EUR/kWh wordt -0,0182; controleer je eigen tarief. Voorwaardelijke zonnebonussen en batterijvergoedingen tellen niet mee. Automatisch gebruikt uurprijzen; kies bij een Frank-kwartiercontract expliciet kwartierprijzen in het vorige scherm. Vanaf 2027 is de marktcomponent voor teruglevering exclusief btw. NextEnergy gebruikt in 2027–2029 het gepubliceerde minimum per interval; maandverrekening en de maandelijkse nulgrens tellen niet mee. Bij Frank wordt alleen de bevestigde basisvergoeding geraamd; een nog onbevestigde 2027-minimumformule telt niet mee. De NextEnergy-minimumvergoeding veronderstelt dat zowel afname als teruglevering bij NextEnergy zijn ondergebracht; de verkoopvergoeding kan dit minimum niet verlagen.",
+        "data": {
+          "custom_monthly_fee_electricity": "Vaste stroomkosten per maand (incl. btw, uit eigen contract)",
+          "custom_purchase_fee_electricity": "Inkoopvergoeding stroom",
+          "custom_purchase_fee_includes_vat": "Inkoopvergoeding is inclusief btw",
+          "custom_sell_fee_electricity": "Verkoopvergoeding: positief is aftrek, negatief is extra vergoeding (EUR/kWh)",
+          "custom_sell_fee_includes_vat": "Verkoopvergoeding is inclusief btw",
+          "custom_sell_market_price_includes_vat": "Marktdeel teruglevering vóór 2027 inclusief btw (controleer contract)",
+          "supplier_contract_confirmed": "Ik heb alle bedragen en btw-keuzes met mijn eigen contract gecontroleerd"
+        }
       }
     },
     "error": {
@@ -141,7 +154,8 @@
       "daily_invalid_counter": "Kies een cumulatieve energiemeter met state_class total_increasing.",
       "unsupported_market": "Kies NL of BE.",
       "belgium_eur_only": "Belgische marktprijzen zijn alleen beschikbaar in EUR.",
-      "invalid_powerpeers_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze hebt gecontroleerd."
+      "invalid_powerpeers_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze hebt gecontroleerd.",
+      "invalid_supplier_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze gecontroleerd hebt."
     }
   },
   "selector": {

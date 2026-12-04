@@ -1,0 +1,181 @@
+{
+  "checked_on": "2026-12-04",
+  "source": "https://jeroen.nl/dynamische-energie/aanbieders",
+  "suppliers": [
+    {
+      "name": "ANWB Energie",
+      "slug": "anwb-energie",
+      "enerprice_id": "anwb_energie"
+    },
+    {
+      "name": "Balans energie",
+      "slug": "balans-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "BudgetEnergie",
+      "slug": "budget-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Coolblue Energie",
+      "slug": "coolblue-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Delta Energie",
+      "slug": "delta-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Easy Energy",
+      "slug": "easyenergy",
+      "enerprice_id": "easy_energy"
+    },
+    {
+      "name": "Eneco",
+      "slug": "eneco",
+      "enerprice_id": "eneco"
+    },
+    {
+      "name": "Energie VanOns",
+      "slug": "energie-van-ons",
+      "enerprice_id": null
+    },
+    {
+      "name": "Energiedirect",
+      "slug": "energiedirect",
+      "enerprice_id": null
+    },
+    {
+      "name": "Energiek",
+      "slug": "energiek",
+      "enerprice_id": null
+    },
+    {
+      "name": "EnergyZero",
+      "slug": "energy-zero",
+      "enerprice_id": "energyzero"
+    },
+    {
+      "name": "ENGIE",
+      "slug": "engie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Essent",
+      "slug": "essent",
+      "enerprice_id": null
+    },
+    {
+      "name": "Frank Energie",
+      "slug": "frank-energie",
+      "enerprice_id": "frank_energie"
+    },
+    {
+      "name": "Greenchoice",
+      "slug": "greenchoice",
+      "enerprice_id": "greenchoice"
+    },
+    {
+      "name": "GroenPand",
+      "slug": "groenpand",
+      "enerprice_id": null
+    },
+    {
+      "name": "HalloStroom",
+      "slug": "hallostroom",
+      "enerprice_id": null
+    },
+    {
+      "name": "Hegg Energy",
+      "slug": "hegg-energy",
+      "enerprice_id": null
+    },
+    {
+      "name": "Innova Energie",
+      "slug": "innova-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Mega",
+      "slug": "mega-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "NextEnergy",
+      "slug": "next-energy",
+      "enerprice_id": "nextenergy"
+    },
+    {
+      "name": "Noord Energie",
+      "slug": "noord-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Oxxio",
+      "slug": "oxxio",
+      "enerprice_id": null
+    },
+    {
+      "name": "Powerpeers",
+      "slug": "powerpeers",
+      "enerprice_id": "powerpeers"
+    },
+    {
+      "name": "Pure Energie",
+      "slug": "pure-energie",
+      "enerprice_id": "pure_energie"
+    },
+    {
+      "name": "Quatt Energy",
+      "slug": "quatt-energy",
+      "enerprice_id": null
+    },
+    {
+      "name": "SamenOm",
+      "slug": "samenom",
+      "enerprice_id": null
+    },
+    {
+      "name": "SamSam",
+      "slug": "samsam-energie",
+      "enerprice_id": "samsam"
+    },
+    {
+      "name": "SolarEdge Energie",
+      "slug": "solaredge-energie",
+      "enerprice_id": null
+    },
+    {
+      "name": "Sunergy",
+      "slug": "sunergy",
+      "enerprice_id": null
+    },
+    {
+      "name": "Tibber",
+      "slug": "tibber",
+      "enerprice_id": "tibber"
+    },
+    {
+      "name": "Tinq Energie",
+      "slug": "tinqe",
+      "enerprice_id": null
+    },
+    {
+      "name": "VandeBron",
+      "slug": "vandebron",
+      "enerprice_id": "vandebron"
+    },
+    {
+      "name": "Vattenfall",
+      "slug": "vattenfall",
+      "enerprice_id": "vattenfall"
+    },
+    {
+      "name": "Zonneplan",
+      "slug": "zonneplan",
+      "enerprice_id": "zonneplan"
+    }
+  ]
+}

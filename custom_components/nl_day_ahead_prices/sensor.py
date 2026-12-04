@@ -83,7 +83,7 @@ from .const import (
     DOMAIN,
     PROVIDER_NAMES,
 )
-from .contract_pricing import POWERPEERS, powerpeers_profile
+from .contract_pricing import CONTRACT_SUPPLIERS, POWERPEERS, powerpeers_profile, supplier_contract_profile
 from .coordinator import NLDayAheadPricesCoordinator
 from .market import BE_PRICE_KEYS, pricing_metadata, wholesale_only, wholesale_profile
 from .models import (
@@ -214,6 +214,8 @@ def _selected_supplier_profile(entry: ConfigEntry) -> SupplierProfile:
     if wholesale_only(entry):
         return wholesale_profile()
     key = _selected_supplier_key(entry)
+    if key in CONTRACT_SUPPLIERS:
+        return supplier_contract_profile(_entry_options(entry))
     if key == POWERPEERS:
         return powerpeers_profile(_entry_options(entry))
     if key == "custom":

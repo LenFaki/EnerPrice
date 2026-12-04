@@ -280,15 +280,19 @@ worden gebruikt als providers tijdelijk niet beschikbaar zijn.
 
 ## Leverancier en all-in prijs
 
+Frank Energie en NextEnergy hieronder zijn voorbereid voor de volgende release; 2.7.3 bevat deze keuzes nog niet.
+
 Kies eerst **NL** of **BE**. BE gebruikt uitsluitend marktprijzen in EUR;
 Nederlandse belastingen en leveranciersinstellingen zijn daar niet actief en
 worden bij volgende BE-optiebezoeken verborgen. Een landwissel herlaadt de
 integratie. Nederlandse instellingen blijven bewaard voor terugschakelen; een
 Nederlandse prijscache wordt niet als Belgische data gebruikt.
 
-In **NL-modus** kies je een ingebouwd leveranciersprofiel, **Powerpeers (eigen
-contract)** of **Eigen leverancier**. Powerpeers heeft een verplichte stap voor
-contractbedragen en btw-bevestiging en gebruikt geen automatische registertarieven.
+In **NL-modus** kies je een ingebouwd leveranciersprofiel, **Powerpeers**, **Frank Energie**,
+**NextEnergy** (met eigen contractgegevens) of **Eigen leverancier**. De drie contractkeuzes
+hebben een verplichte stap voor bedragen en btw-bevestiging en gebruiken geen automatische registertarieven.
+Zie [Frank en NextEnergy instellen en rekenregels](docs/frank-nextenergy.md) en de
+[vergelijking met 35 leveranciers bij jeroen.nl](docs/supplier-coverage-2026-12-04.md).
 Zie [Powerpeers instellen](docs/powerpeers-tariff-review.md). Belangrijke NL-opties zijn:
 
 - `selected_supplier`;

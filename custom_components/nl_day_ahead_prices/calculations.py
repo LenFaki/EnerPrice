@@ -5,7 +5,13 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .contract_pricing import POWERPEERS, powerpeers_export_price, zonneplan_export_price
+from .contract_pricing import (
+    CONTRACT_SUPPLIERS,
+    POWERPEERS,
+    powerpeers_export_price,
+    supplier_contract_export_price,
+    zonneplan_export_price,
+)
 from .models import PriceEntry
 from .supplier_profiles import SupplierProfile
 from .supplier_profiles import normalize_supplier_profile as _normalize_supplier_profile
@@ -55,7 +61,9 @@ def export_entries_for_supplier(
                 profiles[day] = tariffs_by_date[day]
             elif supplier_profile.key != "custom" and supplier_profile.registry_source != "custom":
                 profiles[day] = get_supplier_tariff(supplier_profile.key, day, mode=supplier_profile.tariff_registry_mode) or supplier_profile
-        if profiles[day].key == POWERPEERS:
+        if profiles[day].key in CONTRACT_SUPPLIERS:
+            price = supplier_contract_export_price(item.price, profiles[day], vat, day, include_fee=include_fee)
+        elif profiles[day].key == POWERPEERS:
             price = powerpeers_export_price(item.price, profiles[day], vat, day, include_fee=include_fee)
         elif profiles[day].key == "zonneplan" and day >= date(2027, 1, 1):
             price = zonneplan_export_price(item.price, profiles[day], vat, day, include_fee=include_fee)

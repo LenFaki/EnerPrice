@@ -122,6 +122,19 @@
           "custom_sell_market_price_includes_vat": "Export market component before 2027 includes VAT (check contract)",
           "powerpeers_contract_confirmed": "I checked these fees and VAT choices against my Powerpeers contract"
         }
+      },
+      "supplier_contract": {
+        "title": "Supplier contract",
+        "description": "Enter amounts and VAT choices from your own {supplier} contract. Public offers differ; no amounts are assumed. Enter a fixed export credit as a negative selling fee. Frank example: +0.0182 EUR/kWh becomes -0.0182; check your own rate. Conditional solar bonuses and battery settlements are excluded. Auto uses hourly prices; for a Frank quarter-hour contract select quarter-hour prices in the previous screen. From 2027 the export market component excludes VAT. NextEnergy uses its published 2027–2029 interval minimum; monthly settlement and the monthly zero floor are excluded. Frank estimates only the confirmed base credit; an unconfirmed 2027 minimum formula is not inferred. The NextEnergy minimum assumes both supply and export agreements are with NextEnergy; the selling fee cannot reduce this minimum.",
+        "data": {
+          "custom_monthly_fee_electricity": "Monthly electricity charge (including VAT, from your contract)",
+          "custom_purchase_fee_electricity": "Electricity purchase fee",
+          "custom_purchase_fee_includes_vat": "Purchase fee includes VAT",
+          "custom_sell_fee_electricity": "Export fee: positive is deducted, negative is added (EUR/kWh)",
+          "custom_sell_fee_includes_vat": "Sell fee includes VAT",
+          "custom_sell_market_price_includes_vat": "Export market component before 2027 includes VAT (check contract)",
+          "supplier_contract_confirmed": "I checked every amount and VAT choice against my own contract"
+        }
       }
     },
     "error": {
@@ -141,7 +154,8 @@
       "daily_invalid_counter": "Choose a cumulative energy meter with state_class total_increasing.",
       "unsupported_market": "Choose NL or BE.",
       "belgium_eur_only": "Belgian wholesale prices are available in EUR only.",
-      "invalid_powerpeers_contract": "Enter every contract amount and VAT choice, and confirm that you checked them."
+      "invalid_powerpeers_contract": "Enter every contract amount and VAT choice, and confirm that you checked them.",
+      "invalid_supplier_contract": "Enter every contract amount and VAT choice, and confirm that you checked them."
     }
   },
   "selector": {
