@@ -149,6 +149,55 @@ def verify_uploaded_zip(release: dict[str, Any], archive: Path) -> None:
             raise ValueError("Uploaded installation ZIP digest mismatch")
 
 
+def github_releases() -> list[dict[str, Any]]:
+    """List drafts as well: GitHub's by-tag endpoint excludes unpublished drafts."""
+    pages = json.loads(run("gh", "api", "--paginate", "--slurp", f"repos/{REPOSITORY}/releases?per_page=100"))
+    return [release for page in pages for release in page]
+
+
+def draft_for_commit(tag: str, sha: str) -> dict[str, Any]:
+    matches = [item for item in github_releases()
+               if item.get("tag_name") == tag and item.get("draft") is True
+               and item.get("target_commitish") == sha]
+    if len(matches) != 1 or type(matches[0].get("id")) is not int:
+        raise ValueError("Expected exactly one draft for the tested commit")
+    return json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/{matches[0]['id']}"))
+
+
+def publish_verified_draft(draft: dict[str, Any], asset: Path, tag: str, sha: str, stable: bool) -> None:
+    if (type(draft.get("id")) is not int or draft.get("tag_name") != tag
+            or draft.get("target_commitish") != sha):
+        raise ValueError("Draft tag/target does not match the packaged commit")
+    verify_uploaded_zip(draft, asset)
+    # Address drafts by ID. The public by-tag route is unavailable until publish.
+    print(run("gh", "api", "--method", "PATCH", f"repos/{REPOSITORY}/releases/{draft['id']}",
+              "--field", "draft=false", "--raw-field", f"make_latest={'true' if stable else 'false'}",
+              "--jq", ".html_url"))
+
+
+def recover_verified_draft(sha: str, source: str, version: str, release_id: str) -> None:
+    """Explicit recovery, only when the delivered payload and notes are unchanged."""
+    if not release_id.isdecimal() or not re.fullmatch(r"[0-9a-f]{40}", source):
+        raise ValueError("Invalid draft recovery identity")
+    tag = f"v{version}"
+    if run("git", "rev-parse", f"refs/tags/{tag}^{{commit}}") != source:
+        raise ValueError("Recovery tag does not match the original source")
+    run("git", "diff", "--exit-code", source, sha, "--", INTEGRATION_DIRECTORY,
+        "hacs.json", "LICENSE", f"docs/releases/{tag}.md")
+    draft = json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/{release_id}"))
+    if draft.get("id") != int(release_id):
+        raise ValueError("Recovery release identity mismatch")
+    notes = run("git", "show", f"{source}:docs/releases/{tag}.md")
+    if draft.get("body", "").strip() != notes.strip():
+        raise ValueError("Recovery release notes changed")
+    if not all(asset.get("digest") for asset in draft.get("assets", [])):
+        raise ValueError("Recovery requires server-side upload digests")
+    with tempfile.TemporaryDirectory(prefix="enerprice-recovery-") as temporary:
+        archive = Path(temporary) / INSTALL_ASSET
+        build_install_zip(source, archive, version)
+        publish_verified_draft(draft, archive, tag, source, version_key(version)[3])
+
+
 def validate_context(env: dict[str, str]) -> str:
     if env.get("GITHUB_REPOSITORY") != REPOSITORY or env.get("GITHUB_REF") != "refs/heads/main":
         raise ValueError("Releases are restricted to the upstream main branch")
@@ -177,6 +226,11 @@ def execute(*, publish: bool = False) -> None:
     version = manifest_version(run("git", "show", f"{sha}:{MANIFEST}"))
     tag = f"v{version}"
     print(f"EnerPrice manifest version: {version}\nExpected tag: {tag}\nCI commit: {sha}")
+    if recovery := os.environ.get("RECOVER_DRAFT_RELEASE"):
+        if not publish or os.environ["GITHUB_EVENT_NAME"] != "push":
+            raise ValueError("Explicit draft recovery requires a tested main push")
+        recover_verified_draft(sha, os.environ.get("BEFORE_SHA", ""), version, recovery)
+        return
     previous = None
     event = os.environ["GITHUB_EVENT_NAME"]
     if event == "push":
@@ -188,8 +242,7 @@ def execute(*, publish: bool = False) -> None:
         print("Release required: no - manifest version unchanged in this push.")
         return
     # Pagination is essential: old releases/drafts must also prevent duplicates.
-    pages = json.loads(run("gh", "api", "--paginate", "--slurp", f"repos/{REPOSITORY}/releases?per_page=100"))
-    releases = [release for page in pages for release in page]
+    releases = github_releases()
     exists = bool(run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}"))
     required, reason = release_decision(version, releases, exists)
     print(reason)
@@ -236,10 +289,7 @@ def execute(*, publish: bool = False) -> None:
         run("git", "push", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
         print(run(*command))
         if zipped:
-            uploaded = json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/tags/{tag}"))
-            verify_uploaded_zip(uploaded, asset)
-            print(run("gh", "release", "edit", tag, "--repo", REPOSITORY,
-                      "--draft=false", f"--latest={'true' if stable else 'false'}"))
+            publish_verified_draft(draft_for_commit(tag, sha), asset, tag, sha, stable)
 
 
 if __name__ == "__main__":

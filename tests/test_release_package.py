@@ -122,7 +122,8 @@ def zip_runner(monkeypatch, *, broken=None, version="2.7.3"):
         if args[:2] == ("git", "show") and args[2].endswith(":hacs.json"):
             calls.append(args)
             return json.dumps({"zip_release": True, "filename": release.INSTALL_ASSET})
-        if args[:2] == ("gh", "api") and "/releases/tags/" in args[2]:
+        if args[:2] == ("gh", "api") and (args[2] == f"repos/{release.REPOSITORY}/releases/123"
+                                              or (args[2] == "--paginate" and built)):
             calls.append(args)
             asset = {"name": release.INSTALL_ASSET, "state": "uploaded", "size": built[0].stat().st_size,
                      "digest": "sha256:" + hashlib.sha256(built[0].read_bytes()).hexdigest()}
@@ -133,7 +134,9 @@ def zip_runner(monkeypatch, *, broken=None, version="2.7.3"):
             if broken == "state":
                 asset["state"] = "starter"
             assets = [] if broken == "missing" else [asset, asset] if broken == "duplicate" else [asset]
-            return json.dumps({"draft": broken != "published", "assets": assets})
+            draft = {"id": 123, "tag_name": f"v{version}", "target_commitish": "a" * 40,
+                     "draft": broken != "published", "assets": assets}
+            return json.dumps([[{**draft, "draft": True}]]) if args[2] == "--paginate" else json.dumps(draft)
         if args[:3] == ("gh", "release", "create") and broken == "upload":
             calls.append(args)
             raise subprocess.CalledProcessError(1, args)
@@ -153,10 +156,11 @@ def test_upload_complete_draft_then_publish_with_correct_release_state(monkeypat
     assert str(built[0]) in create
     assert "--latest=false" in create
     assert ("--prerelease" in create) == (latest == "false")
-    check = next(call for call in calls if call[:2] == ("gh", "api") and "/releases/tags/" in call[2])
+    check = next(call for call in calls if call[:2] == ("gh", "api") and call[2].endswith("/releases/123"))
     edit = calls[-1]
-    assert edit[:3] == ("gh", "release", "edit")
-    assert "--draft=false" in edit and f"--latest={latest}" in edit
+    assert edit[:4] == ("gh", "api", "--method", "PATCH")
+    assert "draft=false" in edit and f"make_latest={latest}" in edit
+    assert not any("/releases/tags/" in str(call) for call in calls)
     assert calls.index(create) < calls.index(check) < calls.index(edit)
     assert not any("--clobber" in call or "--force" in call for call in calls)
     assert not built[0].exists()  # temporary archive cleaned after publication
@@ -167,7 +171,7 @@ def test_failed_package_or_upload_never_publishes_incomplete_release(monkeypatch
     calls, _ = zip_runner(monkeypatch, broken=broken)
     with pytest.raises((ValueError, subprocess.CalledProcessError)):
         release.execute(publish=True)
-    assert not any(call[:3] == ("gh", "release", "edit") for call in calls)
+    assert not any(call[:4] == ("gh", "api", "--method", "PATCH") for call in calls)
     if broken == "build":
         assert not any(call[:2] in {("git", "tag"), ("git", "push")} for call in calls)
 
@@ -185,3 +189,51 @@ def test_hacs_selects_the_exact_installation_asset():
     assert hacs["zip_release"] is True
     assert hacs["filename"] == release.INSTALL_ASSET
     assert hacs["content_in_root"] is False
+
+
+@pytest.mark.parametrize("broken", [None, "tag", "payload", "notes", "digest", "target", "public"])
+def test_explicit_recovery_requires_unchanged_payload_and_verified_upload(monkeypatch, broken):
+    calls = []
+    source, tested = "b" * 40, "a" * 40
+    contents = b"verified zip bytes"
+    draft = {"id": 123, "tag_name": "v2.7.3", "target_commitish": source,
+             "draft": True, "body": "reviewed notes", "assets": [{
+                 "name": release.INSTALL_ASSET, "state": "uploaded", "size": len(contents),
+                 "digest": "sha256:" + hashlib.sha256(contents).hexdigest(),
+             }]}
+    if broken == "notes":
+        draft["body"] = "unreviewed text"
+    elif broken == "digest":
+        draft["assets"][0]["digest"] = "sha256:wrong"
+    elif broken == "target":
+        draft["target_commitish"] = tested
+    elif broken == "public":
+        draft["draft"] = False
+
+    def run(*args):
+        calls.append(args)
+        if args[:2] == ("git", "rev-parse"):
+            return tested if broken == "tag" else source
+        if args[:2] == ("git", "diff"):
+            if broken == "payload":
+                raise subprocess.CalledProcessError(1, args)
+            assert release.INTEGRATION_DIRECTORY in args and "LICENSE" in args and "hacs.json" in args
+        if args[:2] == ("git", "show"):
+            return "reviewed notes"
+        if args[:2] == ("gh", "api") and args[2].endswith("/releases/123"):
+            return json.dumps(draft)
+        return ""
+
+    def build(sha, archive, version):
+        assert sha == source and version == "2.7.3"
+        archive.write_bytes(contents)
+
+    monkeypatch.setattr(release, "run", run)
+    monkeypatch.setattr(release, "build_install_zip", build)
+    if broken:
+        with pytest.raises((ValueError, subprocess.CalledProcessError)):
+            release.recover_verified_draft(tested, source, "2.7.3", "123")
+    else:
+        release.recover_verified_draft(tested, source, "2.7.3", "123")
+    assert any(call[:4] == ("gh", "api", "--method", "PATCH") for call in calls) is (broken is None)
+    assert not any(call[:2] in {("git", "tag"), ("git", "push")} for call in calls)
