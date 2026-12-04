@@ -252,3 +252,28 @@ async def test_powerpeers_confirmed_contract_survives_real_spawn():
         assert actual["days"][0]["window"]["average_price_eur_kwh"] == round(.3 * 1.21 + .1 + .03, 6)
     finally:
         await asyncio.to_thread(client.close)
+
+
+async def test_zonneplan_2027_minimum_survives_real_spawn():
+    from datetime import date, datetime, timezone
+
+    from custom_components.nl_day_ahead_prices.models import PriceEntry
+    from custom_components.nl_day_ahead_prices.supplier_registry import get_supplier_tariff
+
+    profile = get_supplier_tariff("zonneplan", date(2027, 1, 1))
+    now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+    prices = tuple(PriceEntry(now + timedelta(minutes=15 * i), 0) for i in range(96))
+    tariffs = {market_date(row.time): profile for row in prices}
+    forecast = context(prices, now=now, minutes=15)["forecast"]
+    options = {CONF_FLEXIBLE_LOAD_POWER_W: 1000}
+    inputs = ((4, profile, .1, .21, tariffs), prices, profile, .1, .21, forecast, options, now, "en", 15, tariffs)
+    expected, converted = calculate_snapshot(inputs, None)
+    assert all(row.price == pytest.approx(.01 / 1.21) for row in converted[2])
+    client = AdvisorProcess()
+    try:
+        actual = await asyncio.to_thread(client.calculate, inputs)
+        assert actual == expected
+        solar = next(item for item in actual["advice"] if item["model"] == "solar_scenario")
+        assert solar["estimated_cost_eur"] == pytest.approx(.0083)  # Public advice amounts use four decimals.
+    finally:
+        await asyncio.to_thread(client.close)

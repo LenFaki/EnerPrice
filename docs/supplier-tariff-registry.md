@@ -324,7 +324,11 @@ precautions, historical-period rules and revision comparison semantics.
 
 ## 2027 supplier review
 
-See the [3 December 2026 supplier-by-supplier review](supplier-tariffs-2027.md)
+See the [3–4 December 2026 supplier-by-supplier review](supplier-tariffs-2027.md)
 for dated changes, explicit ANWB contract variants, unverified values and the
 limits of linear export estimates. A new registry revision does not certify
 all supplier tariffs as current.
+
+Zonneplan export interval estimates require EnerPrice 2.7.2+ for the dated
+2027–2029 minimum. Registry revision 4 remains readable by 2.6.5+, but older
+runtimes do not gain that formula merely by downloading new tariff data.

@@ -100,16 +100,17 @@ def test_anwb_contract_category_is_explicit_and_never_guessed():
 def test_partial_checks_and_customer_notice_do_not_certify_complete_tariffs():
     raw = candidate()
     pure = raw["suppliers"]["pure_energie"]["tariffs"][-1]
-    assert pure["source_type"] == "secondary"
-    assert pure["source_url"] == "https://github.com/LenFaki/EnerPrice/pull/109"
-    assert pure["last_verified"] is None
-    assert "not independently verified" in pure["notes"]
+    assert pure["source_type"] == "official"
+    assert pure["source_url"] == "https://github.com/LenFaki/EnerPrice/pull/109#issuecomment-7406617174"
+    assert pure["last_verified"] == "2026-12-04"
+    assert "Supplier customer notice" in pure["notes"]
     assert raw["suppliers"]["tibber"]["tariffs"][-1]["last_verified"] == "2026-09-23"
     assert raw["suppliers"]["easy_energy"]["tariffs"][-1]["last_verified"] == "2026-07-02"
     report = audit_registry(raw, AFTER)
     assert report["structurally_valid"]
     by_id = {row["supplier_id"]: row for row in report["suppliers"]}
-    for key in ("pure_energie", "anwb_energie_without_export", "anwb_energie_with_export"):
+    assert by_id["pure_energie"]["status"] == "current"
+    for key in ("anwb_energie_without_export", "anwb_energie_with_export"):
         assert by_id[key]["status"] == "unknown"
 
 
@@ -118,11 +119,10 @@ def test_base_interval_estimate_does_not_invent_zero_floor_or_unconditional_bonu
     profile = registry.get_supplier_tariff(supplier, AFTER)
     prices = [PriceEntry(datetime(2027, 1, 1, 12, tzinfo=timezone.utc), -.1)]
     expected = -.121 if profile.sell_market_price_includes_vat else -.1
-    assert export_entries_for_supplier(prices, profile, .21)[0].price == pytest.approx(expected)
     if supplier == "zonneplan":
-        # Data-only base component is explicitly incomplete, not the statutory
-        # minimum/bonus calculation. It must not be documented as exact revenue.
-        assert "NOT modeled" in profile.notes
+        expected = max(-.1, .5 * (-.1 + .02 / 1.21))
+    assert expected < 0
+    assert export_entries_for_supplier(prices, profile, .21)[0].price == pytest.approx(expected)
 
 
 async def test_real_revision_four_bundle_rejects_older_cached_and_remote_data():
@@ -145,3 +145,39 @@ async def test_real_revision_four_bundle_rejects_older_cached_and_remote_data():
     profile = registry.get_supplier_tariff("tibber", AFTER)
     assert profile.registry_source == "bundled"
     assert profile.purchase_fee_export == 0
+
+
+@pytest.mark.parametrize("market,expected", [(.10, .10), (0, .01 / 1.21), (-.10, -.05 + .01 / 1.21)])
+@pytest.mark.parametrize("include_fee", [True, False])
+def test_zonneplan_2027_minimum_applies_to_real_interval_exports(market, expected, include_fee):
+    profile = registry.get_supplier_tariff("zonneplan", AFTER)
+    rows = [PriceEntry(datetime(2027, 1, 1, 0, tzinfo=timezone.utc), market)]
+    assert export_entries_for_supplier(rows, profile, .21, include_fee=include_fee)[0].price == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("day,expected", [(date(2029, 12, 31), .01 / 1.21), (date(2030, 1, 1), 0)])
+def test_zonneplan_minimum_expires_at_2030_boundary(day, expected):
+    profile = registry.get_supplier_tariff("zonneplan", day)
+    rows = [PriceEntry(datetime.combine(day, datetime.min.time(), timezone.utc), 0)]
+    assert export_entries_for_supplier(rows, profile, .21)[0].price == pytest.approx(expected)
+
+
+def test_zonneplan_minimum_uses_snapshot_contract_fee_and_vat_without_registry_globals():
+    from dataclasses import replace
+
+    base = registry.get_supplier_tariff("zonneplan", AFTER)
+    profile = replace(base, purchase_fee_electricity=.03, purchase_fee_import=.03,
+                      purchase_fee_includes_vat=False, purchase_fee_export=.004,
+                      sell_fee_includes_vat=False)
+    times = [datetime(2026, 12, 31, 22, 45, tzinfo=timezone.utc),
+             datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc)]
+    before = registry.get_supplier_tariff("zonneplan", BEFORE)
+    tariffs = {BEFORE: before, AFTER: profile}
+    prices = [PriceEntry(t, 0) for t in times]
+    result = export_entries_for_supplier(prices, before, .21, tariffs_by_date=tariffs)
+    assert [row.price for row in result] == pytest.approx([-.02, .015 - .004 * 1.21])
+    without_fee = export_entries_for_supplier(prices, before, .21, tariffs_by_date=tariffs, include_fee=False)
+    assert [row.price for row in without_fee] == pytest.approx([0, .015])
+    custom = replace(profile, key="custom", registry_source="custom")
+    # Explicit custom contracts are not converted into Zonneplan contracts.
+    assert export_entries_for_supplier(prices, custom, .21)[1].price == pytest.approx(-.004 * 1.21)

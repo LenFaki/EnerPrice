@@ -1,4 +1,4 @@
-"""Powerpeers contract inputs and documented interval-price rules.
+"""Supplier contract inputs and documented interval-price rules.
 
 No universal monthly fee is invented: setup requires the customer's contract
 values and VAT treatment. This is an interval estimate, not a year/month bill.
@@ -74,4 +74,23 @@ def powerpeers_export_price(market_price, profile, vat, day, *, include_fee=True
         price = max(market_price, .5 * (market_price + import_fee_ex_vat))
     else:
         price = market_price
+    return price - (calculate_supplier_export_fee(profile, vat) if include_fee else 0)
+
+
+def zonneplan_export_price(market_price, profile, vat, day, *, include_fee=True):
+    """Estimate the unbonused export component with the 2027–2029 minimum.
+
+    Source: Zonneplan's product-conditions notice of 30 November 2026. Bonuses
+    depend on daylight, origin and annual volume; no unconditional bonus or
+    monthly zero floor is invented. These remain interval estimates.
+    """
+    from .calculations import calculate_sell_market_price, calculate_supplier_export_fee, calculate_supplier_fee
+
+    if day < date(2027, 1, 1):
+        price = calculate_sell_market_price(market_price, profile, vat)
+    else:
+        price = market_price
+        if day < date(2030, 1, 1):
+            import_fee_ex_vat = calculate_supplier_fee(profile, vat) / (1 + vat)
+            price = max(price, .5 * (market_price + import_fee_ex_vat))
     return price - (calculate_supplier_export_fee(profile, vat) if include_fee else 0)
