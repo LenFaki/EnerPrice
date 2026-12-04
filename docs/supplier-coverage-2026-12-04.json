@@ -5,177 +5,290 @@
     {
       "name": "ANWB Energie",
       "slug": "anwb-energie",
-      "enerprice_id": "anwb_energie"
+      "enerprice_id": "anwb_energie",
+      "overall_score": 7.0,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Balans energie",
       "slug": "balans-energie",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 5.8,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "BudgetEnergie",
       "slug": "budget-energie",
-      "enerprice_id": null
+      "enerprice_id": "budget_energie",
+      "overall_score": 7.5,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Coolblue Energie",
       "slug": "coolblue-energie",
-      "enerprice_id": null
+      "enerprice_id": "coolblue_energie",
+      "overall_score": 6.7,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Delta Energie",
       "slug": "delta-energie",
-      "enerprice_id": null
+      "enerprice_id": "delta_energie",
+      "overall_score": 6.7,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Easy Energy",
       "slug": "easyenergy",
-      "enerprice_id": "easy_energy"
+      "enerprice_id": "easy_energy",
+      "overall_score": 7.0,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Eneco",
       "slug": "eneco",
-      "enerprice_id": "eneco"
+      "enerprice_id": "eneco",
+      "overall_score": 7.3,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Energie VanOns",
       "slug": "energie-van-ons",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 6.5,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "Energiedirect",
       "slug": "energiedirect",
-      "enerprice_id": null
+      "enerprice_id": "energiedirect",
+      "overall_score": 7.0,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Energiek",
       "slug": "energiek",
-      "enerprice_id": null
+      "enerprice_id": "energiek",
+      "overall_score": 8.1,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "EnergyZero",
       "slug": "energy-zero",
-      "enerprice_id": "energyzero"
+      "enerprice_id": "energyzero",
+      "overall_score": 6.2,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "ENGIE",
       "slug": "engie",
-      "enerprice_id": null
+      "enerprice_id": "engie",
+      "overall_score": 7.5,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Essent",
       "slug": "essent",
-      "enerprice_id": null
+      "enerprice_id": "essent",
+      "overall_score": 7.6,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Frank Energie",
       "slug": "frank-energie",
-      "enerprice_id": "frank_energie"
+      "enerprice_id": "frank_energie",
+      "overall_score": 7.7,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Greenchoice",
       "slug": "greenchoice",
-      "enerprice_id": "greenchoice"
+      "enerprice_id": "greenchoice",
+      "overall_score": 7.8,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "GroenPand",
       "slug": "groenpand",
-      "enerprice_id": null
+      "enerprice_id": "groenpand",
+      "overall_score": 6.9,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "HalloStroom",
       "slug": "hallostroom",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 5.2,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "Hegg Energy",
       "slug": "hegg-energy",
-      "enerprice_id": null
+      "enerprice_id": "hegg_energy",
+      "overall_score": 7.4,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Innova Energie",
       "slug": "innova-energie",
-      "enerprice_id": null
+      "enerprice_id": "innova_energie",
+      "overall_score": 6.8,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Mega",
       "slug": "mega-energie",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 6.4,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "NextEnergy",
       "slug": "next-energy",
-      "enerprice_id": "nextenergy"
+      "enerprice_id": "nextenergy",
+      "overall_score": 7.9,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Noord Energie",
       "slug": "noord-energie",
-      "enerprice_id": null
+      "enerprice_id": "noord_energie",
+      "overall_score": 6.6,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Oxxio",
       "slug": "oxxio",
-      "enerprice_id": null
+      "enerprice_id": "oxxio",
+      "overall_score": 6.8,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Powerpeers",
       "slug": "powerpeers",
-      "enerprice_id": "powerpeers"
+      "enerprice_id": "powerpeers",
+      "overall_score": 8.3,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Pure Energie",
       "slug": "pure-energie",
-      "enerprice_id": "pure_energie"
+      "enerprice_id": "pure_energie",
+      "overall_score": 7.8,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Quatt Energy",
       "slug": "quatt-energy",
-      "enerprice_id": null
+      "enerprice_id": "quatt_energy",
+      "overall_score": 7.4,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "SamenOm",
       "slug": "samenom",
-      "enerprice_id": null
+      "enerprice_id": "samenom",
+      "overall_score": 6.8,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "SamSam",
       "slug": "samsam-energie",
-      "enerprice_id": "samsam"
+      "enerprice_id": "samsam",
+      "overall_score": 5.4,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "SolarEdge Energie",
       "slug": "solaredge-energie",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 4.6,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "Sunergy",
       "slug": "sunergy",
-      "enerprice_id": null
+      "enerprice_id": "sunergy",
+      "overall_score": 7.6,
+      "selection_candidate": true,
+      "selection_decision": "selected_above_threshold"
     },
     {
       "name": "Tibber",
       "slug": "tibber",
-      "enerprice_id": "tibber"
+      "enerprice_id": "tibber",
+      "overall_score": 8.7,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Tinq Energie",
       "slug": "tinqe",
-      "enerprice_id": null
+      "enerprice_id": null,
+      "overall_score": 4.0,
+      "selection_candidate": true,
+      "selection_decision": "excluded_score_not_above_threshold"
     },
     {
       "name": "VandeBron",
       "slug": "vandebron",
-      "enerprice_id": "vandebron"
+      "enerprice_id": "vandebron",
+      "overall_score": 7.3,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Vattenfall",
       "slug": "vattenfall",
-      "enerprice_id": "vattenfall"
+      "enerprice_id": "vattenfall",
+      "overall_score": 7.8,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     },
     {
       "name": "Zonneplan",
       "slug": "zonneplan",
-      "enerprice_id": "zonneplan"
+      "enerprice_id": "zonneplan",
+      "overall_score": 8.5,
+      "selection_candidate": false,
+      "selection_decision": "existing"
     }
-  ]
+  ],
+  "selection": {
+    "candidate_count": 21,
+    "score_kind": "overall",
+    "threshold": 6.5,
+    "comparison": ">",
+    "checked_on": "2026-12-04",
+    "scope": "Only the 21 previously missing suppliers; existing choices are retained."
+  }
 }

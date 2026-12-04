@@ -23,6 +23,7 @@ from tests.test_registry_ux import _load_config_flow_for_test, _smart_setup_flow
 from tests.test_sensor_attributes import sensor_module as sensor_module
 
 ROOT = Path(__file__).resolve().parents[1]
+FRANK_NEXT = ("frank_energie", "nextenergy")
 
 
 def contract(supplier="frank_energie", **overrides):
@@ -32,7 +33,7 @@ def contract(supplier="frank_energie", **overrides):
             **overrides}
 
 
-@pytest.mark.parametrize("supplier", CONTRACT_SUPPLIERS)
+@pytest.mark.parametrize("supplier", FRANK_NEXT)
 @pytest.mark.parametrize("missing", [CONF_SUPPLIER_CONTRACT_CONFIRMED, *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS])
 def test_missing_contract_fields_are_never_inferred(supplier, missing):
     values = contract(supplier)
@@ -62,7 +63,7 @@ def test_import_and_export_fee_sign_and_vat_are_independent(sensor_module):
     assert profile.monthly_fee_electricity == 6.75
 
 
-@pytest.mark.parametrize("supplier", CONTRACT_SUPPLIERS)
+@pytest.mark.parametrize("supplier", FRANK_NEXT)
 @pytest.mark.parametrize("market", [-.1, 0, .1])
 @pytest.mark.parametrize("year", [2026, 2027, 2029, 2030])
 @pytest.mark.parametrize("include_fee", [True, False])
@@ -90,7 +91,7 @@ def test_nextenergy_selling_fee_cannot_undercut_minimum_at_local_new_year():
     assert export_entries_for_supplier(prices, profile, .21, include_fee=False)[1].price == pytest.approx(.01)
 
 
-@pytest.mark.parametrize("supplier", CONTRACT_SUPPLIERS)
+@pytest.mark.parametrize("supplier", FRANK_NEXT)
 async def test_contract_flow_has_no_assumed_amounts_or_vat_and_requires_confirmation(monkeypatch, supplier):
     module = _load_config_flow_for_test(monkeypatch)
     monkeypatch.setattr(module.vol, "Required", module.vol.Optional, raising=False)
@@ -116,7 +117,7 @@ async def test_switching_contract_supplier_does_not_reuse_confirmed_fees(monkeyp
     assert all(key.default is None for key in result["data_schema"] if key.key in POWERPEERS_NUMBERS)
 
 
-@pytest.mark.parametrize("supplier", CONTRACT_SUPPLIERS)
+@pytest.mark.parametrize("supplier", FRANK_NEXT)
 def test_auto_resolution_and_explicit_frank_quarter_hour(runtime, supplier):
     coordinator, _, _, now = runtime
     coordinator.entry.options = contract(supplier)
@@ -128,7 +129,7 @@ def test_contract_confirmation_change_reloads_cached_calculations():
     assert _requires_reload(contract(), contract(**{CONF_SUPPLIER_CONTRACT_CONFIRMED: False}))
 
 
-@pytest.mark.parametrize("supplier", CONTRACT_SUPPLIERS)
+@pytest.mark.parametrize("supplier", FRANK_NEXT)
 def test_registry_cannot_overwrite_confirmed_contract(monkeypatch, supplier):
     from custom_components.nl_day_ahead_prices import calculations
 
@@ -162,5 +163,5 @@ def test_jeroen_name_snapshot_maps_every_supported_name_and_counts_brands_once()
     assert len({row["slug"] for row in suppliers}) == len(suppliers) == 35
     supported = {row["enerprice_id"] for row in suppliers if row["enerprice_id"]}
     assert supported == profiles | set(CONTRACT_SUPPLIERS) | {"powerpeers"}
-    assert len(supported) == 14
-    assert sum(row["enerprice_id"] is None for row in suppliers) == 21
+    assert len(supported) == 29
+    assert sum(row["enerprice_id"] is None for row in suppliers) == 6

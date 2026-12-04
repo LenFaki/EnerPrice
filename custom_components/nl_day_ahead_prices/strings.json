@@ -125,7 +125,7 @@
       },
       "supplier_contract": {
         "title": "Supplier contract",
-        "description": "Enter amounts and VAT choices from your own {supplier} contract. Public offers differ; no amounts are assumed. Enter a fixed export credit as a negative selling fee. Frank example: +0.0182 EUR/kWh becomes -0.0182; check your own rate. Conditional solar bonuses and battery settlements are excluded. Auto uses hourly prices; for a Frank quarter-hour contract select quarter-hour prices in the previous screen. From 2027 the export market component excludes VAT. NextEnergy uses its published 2027–2029 interval minimum; monthly settlement and the monthly zero floor are excluded. Frank estimates only the confirmed base credit; an unconfirmed 2027 minimum formula is not inferred. The NextEnergy minimum assumes both supply and export agreements are with NextEnergy; the selling fee cannot reduce this minimum.",
+        "description": "Enter amounts and VAT choices from your own {supplier} contract. No amounts are assumed. Enter a fixed export credit as a negative selling fee. Also check price resolution in the previous screen: auto uses this supplier's reviewed default; you can explicitly choose hourly or quarter-hourly prices. These are base interval estimates. Annual netting, monthly minima/zero floors, tiered charges, promotions, solar bonuses and battery trading are excluded. From 2027 the export market component excludes VAT. Only NextEnergy applies its confirmed 2027–2029 interval minimum; the selling fee cannot reduce it. This assumes both supply and export agreements are with NextEnergy. Other supplier-specific minimum formulas are outside the base estimate. Product source: {source_url}.",
         "data": {
           "custom_monthly_fee_electricity": "Monthly electricity charge (including VAT, from your contract)",
           "custom_purchase_fee_electricity": "Electricity purchase fee",
@@ -133,7 +133,7 @@
           "custom_sell_fee_electricity": "Export fee: positive is deducted, negative is added (EUR/kWh)",
           "custom_sell_fee_includes_vat": "Sell fee includes VAT",
           "custom_sell_market_price_includes_vat": "Export market component before 2027 includes VAT (check contract)",
-          "supplier_contract_confirmed": "I checked every amount and VAT choice against my own contract"
+          "supplier_contract_confirmed": "I checked my contract amounts and VAT choices and understand the base estimate limits"
         }
       }
     },

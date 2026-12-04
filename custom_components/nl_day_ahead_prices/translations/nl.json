@@ -125,7 +125,7 @@
       },
       "supplier_contract": {
         "title": "Leverancierscontract",
-        "description": "Vul de bedragen en btw-keuzes uit je eigen {supplier}-contract in. Openbare aanbiedingen verschillen; er zijn geen standaardbedragen. Een vaste extra terugleververgoeding vul je als negatieve verkoopvergoeding in. Voorbeeld Frank: +0,0182 EUR/kWh wordt -0,0182; controleer je eigen tarief. Voorwaardelijke zonnebonussen en batterijvergoedingen tellen niet mee. Automatisch gebruikt uurprijzen; kies bij een Frank-kwartiercontract expliciet kwartierprijzen in het vorige scherm. Vanaf 2027 is de marktcomponent voor teruglevering exclusief btw. NextEnergy gebruikt in 2027–2029 het gepubliceerde minimum per interval; maandverrekening en de maandelijkse nulgrens tellen niet mee. Bij Frank wordt alleen de bevestigde basisvergoeding geraamd; een nog onbevestigde 2027-minimumformule telt niet mee. De NextEnergy-minimumvergoeding veronderstelt dat zowel afname als teruglevering bij NextEnergy zijn ondergebracht; de verkoopvergoeding kan dit minimum niet verlagen.",
+        "description": "Vul de bedragen en btw-keuzes uit je eigen {supplier}-contract in. Er zijn geen standaardbedragen. Een vaste extra terugleververgoeding vul je als negatieve verkoopvergoeding in. Controleer in het vorige scherm ook de prijsresolutie: automatisch gebruikt de gecontroleerde standaard van deze leverancier; je kunt uur- of kwartierprijzen zelf kiezen. Dit zijn basisramingen per interval. Jaarlijks salderen, maandminima, maandelijkse nulgrenzen, staffels, actievoordelen, zonnebonussen en batterijhandel tellen niet mee. Vanaf 2027 is de marktcomponent voor teruglevering exclusief btw. Alleen bij NextEnergy wordt het bevestigde minimum per interval voor 2027–2029 toegepast; de verkoopvergoeding kan dit minimum niet verlagen. Dit veronderstelt dat zowel afname als teruglevering bij NextEnergy zijn ondergebracht. Andere leveranciersspecifieke minimumformules zijn geen onderdeel van de basisraming. Bron voor het product: {source_url}.",
         "data": {
           "custom_monthly_fee_electricity": "Vaste stroomkosten per maand (incl. btw, uit eigen contract)",
           "custom_purchase_fee_electricity": "Inkoopvergoeding stroom",
@@ -133,7 +133,7 @@
           "custom_sell_fee_electricity": "Verkoopvergoeding: positief is aftrek, negatief is extra vergoeding (EUR/kWh)",
           "custom_sell_fee_includes_vat": "Verkoopvergoeding is inclusief btw",
           "custom_sell_market_price_includes_vat": "Marktdeel teruglevering vóór 2027 inclusief btw (controleer contract)",
-          "supplier_contract_confirmed": "Ik heb alle bedragen en btw-keuzes met mijn eigen contract gecontroleerd"
+          "supplier_contract_confirmed": "Ik heb mijn contractbedragen en btw-keuzes gecontroleerd en begrijp de grenzen van de basisraming"
         }
       }
     },

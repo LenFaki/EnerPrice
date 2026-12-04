@@ -94,6 +94,7 @@ from .const import (
     SUPPLIER_UPDATES_AUTOMATIC,
     SUPPLIER_UPDATES_BUNDLED,
 )
+from .contract_catalog import CONTRACT_CATALOG
 from .contract_pricing import (
     CONF_POWERPEERS_CONFIRMED,
     CONF_SUPPLIER_CONTRACT_CONFIRMED,
@@ -224,7 +225,7 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_form(step_id="powerpeers_contract", data_schema=vol.Schema(schema), errors=errors)
 
     async def async_step_supplier_contract(self, user_input=None):
-        """Confirm Frank/NextEnergy amounts rather than guessing a public offer."""
+        """Confirm customer amounts rather than guessing a public offer."""
         data = self._pending_options
         errors = {}
         if user_input is not None:
@@ -250,7 +251,10 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
         schema[vol.Required(CONF_SUPPLIER_CONTRACT_CONFIRMED, default=False)] = bool
         return self.async_show_form(
             step_id="supplier_contract", data_schema=vol.Schema(schema), errors=errors,
-            description_placeholders={"supplier": CONTRACT_SUPPLIERS[data[CONF_SELECTED_SUPPLIER]]},
+            description_placeholders={
+                "supplier": CONTRACT_SUPPLIERS[data[CONF_SELECTED_SUPPLIER]],
+                "source_url": CONTRACT_CATALOG[data[CONF_SELECTED_SUPPLIER]].source_url,
+            },
         )
 
     async def async_step_supplier_summary(self, user_input: dict[str, Any] | None = None) -> FlowResult:

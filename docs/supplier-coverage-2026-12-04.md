@@ -4,47 +4,47 @@ Controle: 4 december 2026. Bron: [jeroen.nl leveranciersoverzicht](https://jeroe
 
 ## Resultaat
 
-De stabiele versie 2.7.3 bevat 11 leveranciers met standaardprofielen en Powerpeers met eigen contractgegevens. Deze wijziging voegt Frank Energie en NextEnergy met eigen contractgegevens toe. Daarmee zijn 14 van de 35 namen als leverancier te kiezen: 11 met standaardprofiel en 3 met eigen contract. Voor 21 namen bestaat nog geen eigen leverancierskeuze. Via **Eigen leverancier** kunnen hun eenvoudige bedragen wel handmatig worden ingesteld; bijzondere contractregels zijn daarmee niet automatisch ondersteund.
+De stabiele versie 2.7.3 bevat 11 leveranciers met standaardprofielen en Powerpeers met eigen contractgegevens. De oorspronkelijke wijziging voegde Frank Energie en NextEnergy toe. Daarna zijn op verzoek de 21 resterende namen beoordeeld op een algemeen cijfer **hoger dan 6,5**: daarvan worden 15 opgenomen. Deze branch biedt daarmee **29 van de 35 namen**: 11 met standaardprofiel en 18 met eigen contract. Voor 6 namen bestaat geen afzonderlijke keuze. Via **Eigen leverancier** kunnen hun eenvoudige bedragen wel handmatig worden ingesteld; bijzondere contractregels zijn daarmee niet automatisch ondersteund. Zie [selectie, scores en officiële productcontrole](supplier-selection-2026-12-04.md).
 
 De twee ANWB-contractcategorieën tellen als één leverancier. Powerpeers is al ondersteund via het contractscherm en staat daarom niet bij ontbrekende leveranciers. SamSam en SamenOm zijn verschillende leveranciers; EnergyZero-partners tellen afzonderlijk als merk en krijgen niet automatisch dezelfde tarieven.
 
-| Leverancier bij jeroen.nl | EnerPrice na deze wijziging |
-| --- | --- |
-| ANWB Energie | Standaardprofiel |
-| Balans energie | Nog geen leverancierskeuze |
-| BudgetEnergie | Nog geen leverancierskeuze |
-| Coolblue Energie | Nog geen leverancierskeuze |
-| Delta Energie | Nog geen leverancierskeuze |
-| Easy Energy | Standaardprofiel |
-| Eneco | Standaardprofiel |
-| Energie VanOns | Nog geen leverancierskeuze |
-| Energiedirect | Nog geen leverancierskeuze |
-| Energiek | Nog geen leverancierskeuze |
-| EnergyZero | Standaardprofiel |
-| ENGIE | Nog geen leverancierskeuze |
-| Essent | Nog geen leverancierskeuze |
-| Frank Energie | Eigen contract |
-| Greenchoice | Standaardprofiel |
-| GroenPand | Nog geen leverancierskeuze |
-| HalloStroom | Nog geen leverancierskeuze |
-| Hegg Energy | Nog geen leverancierskeuze |
-| Innova Energie | Nog geen leverancierskeuze |
-| Mega | Nog geen leverancierskeuze |
-| NextEnergy | Eigen contract |
-| Noord Energie | Nog geen leverancierskeuze |
-| Oxxio | Nog geen leverancierskeuze |
-| Powerpeers | Eigen contract |
-| Pure Energie | Standaardprofiel |
-| Quatt Energy | Nog geen leverancierskeuze |
-| SamenOm | Nog geen leverancierskeuze |
-| SamSam | Standaardprofiel |
-| SolarEdge Energie | Nog geen leverancierskeuze |
-| Sunergy | Nog geen leverancierskeuze |
-| Tibber | Standaardprofiel |
-| Tinq Energie | Nog geen leverancierskeuze |
-| VandeBron | Standaardprofiel |
-| Vattenfall | Standaardprofiel |
-| Zonneplan | Standaardprofiel |
+| Leverancier bij jeroen.nl | Algemeen cijfer | EnerPrice na deze wijziging |
+| --- | --- | --- |
+| ANWB Energie | 7,0 | Standaardprofiel |
+| Balans energie | 5,8 | Buiten nieuwe selectie (> 6,5) |
+| BudgetEnergie | 7,5 | Eigen contract |
+| Coolblue Energie | 6,7 | Eigen contract |
+| Delta Energie | 6,7 | Eigen contract |
+| Easy Energy | 7,0 | Standaardprofiel |
+| Eneco | 7,3 | Standaardprofiel |
+| Energie VanOns | 6,5 | Buiten nieuwe selectie (> 6,5) |
+| Energiedirect | 7,0 | Eigen contract |
+| Energiek | 8,1 | Eigen contract |
+| EnergyZero | 6,2 | Standaardprofiel |
+| ENGIE | 7,5 | Eigen contract |
+| Essent | 7,6 | Eigen contract |
+| Frank Energie | 7,7 | Eigen contract |
+| Greenchoice | 7,8 | Standaardprofiel |
+| GroenPand | 6,9 | Eigen contract |
+| HalloStroom | 5,2 | Buiten nieuwe selectie (> 6,5) |
+| Hegg Energy | 7,4 | Eigen contract |
+| Innova Energie | 6,8 | Eigen contract |
+| Mega | 6,4 | Buiten nieuwe selectie (> 6,5) |
+| NextEnergy | 7,9 | Eigen contract |
+| Noord Energie | 6,6 | Eigen contract |
+| Oxxio | 6,8 | Eigen contract |
+| Powerpeers | 8,3 | Eigen contract |
+| Pure Energie | 7,8 | Standaardprofiel |
+| Quatt Energy | 7,4 | Eigen contract |
+| SamenOm | 6,8 | Eigen contract |
+| SamSam | 5,4 | Standaardprofiel |
+| SolarEdge Energie | 4,6 | Buiten nieuwe selectie (> 6,5) |
+| Sunergy | 7,6 | Eigen contract |
+| Tibber | 8,7 | Standaardprofiel |
+| Tinq Energie | 4,0 | Buiten nieuwe selectie (> 6,5) |
+| VandeBron | 7,3 | Standaardprofiel |
+| Vattenfall | 7,8 | Standaardprofiel |
+| Zonneplan | 8,5 | Standaardprofiel |
 
 ## Tariefverschillen controleren
 
@@ -54,9 +54,9 @@ Bij onder meer Eneco, Vandebron, Vattenfall, EnergyZero, SamSam en Pure Energie 
 
 **Let op het teken bij teruglevering:** jeroen.nl gebruikt een positieve waarde voor een extra vergoeding bovenop de marktprijs en een negatieve waarde voor aftrek. EnerPrice gebruikt een verkoopvergoeding die van de marktprijs afgaat. Het teken moet dus worden omgekeerd; de btw-basis moet apart worden gecontroleerd. De gasopslag en het gasabonnement uit de lijst zijn geen velden in het elektriciteitsregister.
 
-## Frank Energie en NextEnergy
+## Leveranciers met eigen contract
 
-Zie [instellen en rekenregels](frank-nextenergy.md). Beide keuzes gebruiken klantbevestigde bedragen en btw-keuzes, zonder automatische vervanging door het tariefregister. Er wordt geen extern account gekoppeld en geen jeroen.nl-account van de eindgebruiker vereist.
+Zie [instellen en rekenregels](frank-nextenergy.md). Deze keuzes gebruiken klantbevestigde bedragen en btw-keuzes, zonder automatische vervanging door het tariefregister. Voor de 15 aanvullende keuzes zie de [productcontrole en grenzen](supplier-selection-2026-12-04.md). Er wordt geen extern account gekoppeld en geen jeroen.nl-account van de eindgebruiker vereist.
 
 ## Herhaalbaarheid
 

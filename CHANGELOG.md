@@ -3,9 +3,9 @@
 ## Unreleased
 
 ### Suppliers
-- Add named Frank Energie and NextEnergy choices with mandatory customer contract amounts and VAT confirmation. Do not copy conflicting public offers or other suppliers' fees into customer contracts.
+- Add named Frank Energie and NextEnergy choices plus 15 of the 21 previously missing suppliers whose jeroen.nl overall score was strictly above 6.5 on 2026-12-04. Require customer contract amounts and VAT confirmation; do not copy conflicting public offers or other suppliers' fees into customer contracts.
 - Preserve Frank's positive fixed export credit using a negative selling fee. Apply NextEnergy's documented 2027–2029 interval minimum, excluding conditional solar bonuses and monthly settlement.
-- Compare all 35 jeroen.nl supplier names: 11 registry suppliers, 3 customer-contract choices and 21 without a dedicated choice. Record tariff discrepancies for verification without changing historical or unconfirmed tariffs.
+- Compare all 35 jeroen.nl supplier names: 11 registry suppliers, 18 customer-contract choices and 6 outside the new selection. Record overall scores, the strict boundary and official sources for default hourly/quarter-hour settlement. Record tariff discrepancies for verification without changing historical or unconfirmed tariffs.
 
 ## 2.7.3 - 2026-12-04
 

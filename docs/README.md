@@ -9,6 +9,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |
 | Frank Energie and NextEnergy (next release) | [Customer contract setup and calculation limits](frank-nextenergy.md) |
+| Additional suppliers (next release) | [21 reviewed: select only overall scores above 6.5](supplier-selection-2026-12-04.md) |
 | Supplier coverage / Leveranciersdekking | [Comparison with 35 names at jeroen.nl, 4 December 2026](supplier-coverage-2026-12-04.md) |
 | Belgian market / Belgische markt | [Wholesale-only setup, available services and exclusions](belgium-support-plan.md) |
 | Dashboard examples / Dashboardvoorbeelden | [English recipes](dashboard-recipes.md) · [Nederlandse voorbeelden](dashboard-recipes.nl.md) |

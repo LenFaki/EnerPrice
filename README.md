@@ -365,10 +365,11 @@ prices only; Dutch tax and supplier settings are inactive and hidden on later
 BE options visits. Switching market reloads the entry and keeps the stored NL
 settings for switching back. A Dutch price cache is never reused for BE.
 
-Frank Energie and NextEnergy below are prepared for the next release; they are not yet available in 2.7.3.
+The new contract choices below are prepared for the next release; they are not yet available in 2.7.3.
 
 For NL all-in estimates, choose a bundled supplier, **Powerpeers**, **Frank Energie**,
-**NextEnergy** (own contract), or **Custom supplier**. The three contract choices require confirmed fees and VAT settings;
+**NextEnergy** and the [15 additional selected suppliers](docs/supplier-selection-2026-12-04.md)
+(own contract), or **Custom supplier**. All contract choices require confirmed fees and VAT settings;
 see [Frank/NextEnergy setup and calculation rules](docs/frank-nextenergy.md) and the
 [comparison with jeroen.nl's 35 supplier names](docs/supplier-coverage-2026-12-04.md).
 Confirmed contract choices do not take fees from the automatic registry. See also the [Powerpeers setup](docs/powerpeers-tariff-review.md).

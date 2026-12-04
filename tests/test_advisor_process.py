@@ -254,8 +254,10 @@ async def test_powerpeers_confirmed_contract_survives_real_spawn():
         await asyncio.to_thread(client.close)
 
 
-@pytest.mark.parametrize("supplier,expected_export", [("frank_energie", .0182), ("nextenergy", .01)])
-async def test_frank_nextenergy_contract_and_export_survive_real_spawn(supplier, expected_export):
+@pytest.mark.parametrize("supplier,expected_export", [
+    ("frank_energie", .0182), ("nextenergy", .01), ("energiek", 0), ("budget_energie", 0),
+])
+async def test_named_contract_and_export_survive_real_spawn(supplier, expected_export):
     from datetime import datetime, timezone
 
     from custom_components.nl_day_ahead_prices.contract_pricing import supplier_contract_profile

@@ -16,10 +16,10 @@ from .const import (
     CONF_CUSTOM_SELL_FEE_INCLUDES_VAT,
     CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT,
 )
+from .contract_catalog import CONTRACT_CATALOG, CONTRACT_SUPPLIERS
 from .supplier_profiles import normalize_supplier_profile
 
 POWERPEERS = "powerpeers"
-CONTRACT_SUPPLIERS = {"frank_energie": "Frank Energie", "nextenergy": "NextEnergy"}
 CONF_SUPPLIER_CONTRACT_CONFIRMED = "supplier_contract_confirmed"
 CONF_POWERPEERS_CONFIRMED = "powerpeers_contract_confirmed"
 POWERPEERS_NUMBERS = (
@@ -48,7 +48,7 @@ def validate_supplier_contract(options):
 
 
 def supplier_contract_profile(options):
-    """Keep confirmed Frank/NextEnergy terms separate from registry defaults."""
+    """Keep confirmed customer terms separate from registry defaults."""
     validate_supplier_contract(options)
     key = options["selected_supplier"]
     profile = normalize_supplier_profile({
@@ -59,9 +59,10 @@ def supplier_contract_profile(options):
         "sell_fee_includes_vat": options[CONF_CUSTOM_SELL_FEE_INCLUDES_VAT],
         "sell_market_price_includes_vat": options[CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT],
         "fixed_monthly_fee_electricity": options[CONF_CUSTOM_MONTHLY_FEE_ELECTRICITY],
-        "price_resolution": "hourly",
-        "supports_quarter_hour_prices": key == "frank_energie",
-        "notes": "Customer-confirmed contract. Export fee is subtracted; a negative fee adds a credit. No conditional solar bonus, battery settlement, annual netting or monthly zero floor is included. NextEnergy uses its documented 2027–2029 interval minimum; Frank uses the confirmed base export terms without an inferred minimum formula. From 2027 the export market component excludes VAT.",
+        "price_resolution": CONTRACT_CATALOG[key].resolution,
+        "supports_quarter_hour_prices": key == "frank_energie" or CONTRACT_CATALOG[key].resolution == "quarter_hour",
+        "source_url": CONTRACT_CATALOG[key].source_url,
+        "notes": "Customer-confirmed base interval estimate. Export fee is subtracted; a negative fee adds a credit. No conditional bonuses, battery settlement, annual netting, monthly minimum or zero floor are included. Only NextEnergy applies its documented 2027–2029 interval minimum here; other supplier-specific minimum formulas are not inferred. From 2027 the export market component excludes VAT. Public source explains the product, not verification of the customer's amounts.",
     }, key)
     return replace(profile, registry_source="custom", source_type="manual")
 
