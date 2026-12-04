@@ -10,6 +10,7 @@ Open **Settings → Devices & services → EnerPrice → Configure**.
 
 - **NL:** choose your supplier and check energy tax and VAT. All-in prices and financial advice are estimates based on those settings.
 - **Powerpeers (NL):** enter monthly charges including VAT, import/selling fees and VAT choices. Check the suggested EUR 0.01/kWh against your own contract and confirm the settings. Monthly charges have no default. See [tariff rules and limits](powerpeers-tariff-review.md).
+- **Frank Energie, NextEnergy and 15 additional suppliers (v2.7.4):** enter and confirm your own contract amounts and VAT choices. Check hourly/quarter-hour prices. These are base estimates, excluding monthly minima, bonuses and battery trading. See [selection and limits](supplier-selection-2026-12-04.md) and [Frank/NextEnergy rules](frank-nextenergy.md).
 - **BE:** choose EUR and your price provider. Wholesale prices, trends, best/peak periods and consumption planning exclude VAT, taxes, grid tariffs and supplier fees. Belgian all-in prices, injection revenue and financial Smart/Daily advice are unavailable. See [Belgian support](belgium-support-plan.md).
 
 For BE, use `generate_dashboard_yaml` to generate a market-price dashboard using actual entity IDs. Consumption planning and chart export default to market prices; explicit all-in requests are rejected. Changing market preserves stored NL settings but disables them in BE and never reuses a Dutch price cache.

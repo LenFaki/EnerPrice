@@ -6,11 +6,11 @@
 
 **Language:** English | [Nederlands](README.nl.md)
 
-**EnerPrice 2.7.3:** HACS installation ZIPs and per-release download counts,
-with the 2027 tariff and Zonneplan minimum-price improvements from 2.7.2 retained.
-[Download counting and limitations](docs/download-statistics.md).
+**EnerPrice 2.7.4:** Frank Energie, NextEnergy and 15 additional supplier choices,
+with customer-confirmed contract fees, reviewed price intervals and documented calculation limits.
+[Supplier selection and setup](docs/supplier-selection-2026-12-04.md).
 
-[Release notes](docs/releases/v2.7.3.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.4.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -364,8 +364,6 @@ First choose **NL** or **BE** in integration options. BE supports EUR wholesale
 prices only; Dutch tax and supplier settings are inactive and hidden on later
 BE options visits. Switching market reloads the entry and keeps the stored NL
 settings for switching back. A Dutch price cache is never reused for BE.
-
-The new contract choices below are prepared for the next release; they are not yet available in 2.7.3.
 
 For NL all-in estimates, choose a bundled supplier, **Powerpeers**, **Frank Energie**,
 **NextEnergy** and the [15 additional selected suppliers](docs/supplier-selection-2026-12-04.md)

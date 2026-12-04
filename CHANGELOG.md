@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.4 - 2026-12-04
 
 ### Suppliers
 - Add named Frank Energie and NextEnergy choices plus 15 of the 21 previously missing suppliers whose jeroen.nl overall score was strictly above 6.5 on 2026-12-04. Require customer contract amounts and VAT confirmation; do not copy conflicting public offers or other suppliers' fees into customer contracts.

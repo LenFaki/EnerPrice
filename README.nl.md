@@ -6,11 +6,11 @@
 
 **Taal:** [English](README.md) | Nederlands
 
-**EnerPrice 2.7.3:** installatie-ZIPs en downloadtelling voor HACS,
-met behoud van de 2027-tarieven en Zonneplan-minimumvergoeding uit 2.7.2.
-[Uitleg en beperkingen van de downloadteller](docs/download-statistics.md).
+**EnerPrice 2.7.4:** Frank Energie, NextEnergy en 15 aanvullende leverancierskeuzes,
+met eigen contractbedragen, gecontroleerde prijsintervallen en duidelijke rekenregels.
+[Leveranciersselectie en instellen](docs/supplier-selection-2026-12-04.md).
 
-[Releasenotities](docs/releases/v2.7.3.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.4.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -279,8 +279,6 @@ blijven geldige prijzen voor vandaag beschikbaar. Geldige cachegegevens kunnen
 worden gebruikt als providers tijdelijk niet beschikbaar zijn.
 
 ## Leverancier en all-in prijs
-
-De nieuwe contractkeuzes hieronder zijn voorbereid voor de volgende release; 2.7.3 bevat ze nog niet.
 
 Kies eerst **NL** of **BE**. BE gebruikt uitsluitend marktprijzen in EUR;
 Nederlandse belastingen en leveranciersinstellingen zijn daar niet actief en
