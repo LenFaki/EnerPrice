@@ -6,11 +6,12 @@
 
 **Taal:** [English](README.md) | Nederlands
 
-**EnerPrice 2.7.1:** Powerpeers-contractinstellingen en Belgische marktprijsplanning,
-met de prestatieoplossing uit v2.6.10. De optionele Dagelijkse Energieadviseur
-blijft beschikbaar in NL-modus. Potentieel voordeel is geen bewezen besparing.
+**EnerPrice 2.7.2:** gedateerde leverancierstarieven voor 2027, bevestigde Pure
+Energie-tarieven, expliciete ANWB-contractcategorieën en Zonneplans minimumvergoeding.
+Voorwaardelijke bonussen en maandafrekening vallen buiten de intervalramingen.
+[Leverancierscontrole en beperkingen](docs/supplier-tariffs-2027.md).
 
-[Releasenotities](docs/releases/v2.7.1.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.2.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/LenFaki/EnerPrice)

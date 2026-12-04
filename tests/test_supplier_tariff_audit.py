@@ -123,7 +123,7 @@ def test_bundled_json_validity_periods_and_versions(caplog):
     for path in (root / "custom_components").rglob("*.json"):
         json.loads(path.read_text(encoding="utf-8"))
     parsed = registry.parse_registry(json.loads(registry.REGISTRY_FILE.read_text(encoding="utf-8")))
-    assert len(parsed.suppliers) == 12
+    assert set(registry.load_supplier_profiles()) <= set(parsed.suppliers)
     for key, periods in parsed.suppliers.items():
         for first, second in combinations(periods, 2):
             start = max(first.valid_from or "0001-01-01", second.valid_from or "0001-01-01")

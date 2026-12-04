@@ -46,8 +46,8 @@ def payload():
 def test_load_bundled_and_preserve_supplier_ids():
     bundled = registry.load_registry()
     assert bundled.version == 1
-    assert set(bundled.suppliers) == set(load_supplier_profiles())
-    assert set(registry.get_supplier_profiles(TODAY)) == set(load_supplier_profiles())
+    assert set(load_supplier_profiles()) <= set(bundled.suppliers)
+    assert set(registry.get_supplier_profiles(TODAY)) == set(bundled.suppliers)
     assert registry.get_supplier_tariff("does_not_exist", TODAY) is None
 
 

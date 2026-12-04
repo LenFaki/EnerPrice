@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.7.2 - 2026-12-04
+
+### Supplier tariffs
+- Preserve 2026 prices and apply announced 2027 fee changes by local market date. Confirm Pure Energie amounts against the supplier notice supplied by hvandonge in #109.
+- Remove 2027 selling fees for Tibber and easyEnergy; offer explicit ANWB with-export / without-export categories without guessing existing customers’ contracts.
+- Apply Zonneplan’s 2027–2029 per-interval minimum before fees; keep conditional bonuses and monthly settlement outside the estimate. The new formula requires this runtime, not only updated registry data.
+- Synchronize remote and bundled revision 4, retain honest verification status for partial checks and prevent older cached data overriding the updated bundle.
+- Document the review of all eleven registry suppliers plus Powerpeers, including missing public 2027 amounts and retained contract-specific VAT/monthly terms.
+
 ## 2.7.1 - 2026-11-26
 
 ### Performance

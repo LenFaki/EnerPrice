@@ -141,3 +141,10 @@ manually; preserve history and provenance and submit a normal reviewed PR.
 **Freshness is not correctness:** recently verified means recently checked by a
 maintainer, not proof that a supplier has not changed prices since. Stale means
 verification is needed, not that the amount is necessarily wrong.
+
+## Revision 4 / 2027 review
+
+See [the supplier review](../docs/supplier-tariffs-2027.md) for verified customer
+notices, dated fees, explicit ANWB contract variants and partial checks. Its
+format remains compatible with 2.6.5+, but the Zonneplan minimum formula needs
+the 2.7.2 runtime. Reading new data does not install new calculation code.
