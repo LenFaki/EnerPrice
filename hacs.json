@@ -6,5 +6,7 @@
     "NL",
     "BE"
   ],
-  "homeassistant": "2024.6.0"
+  "homeassistant": "2024.6.0",
+  "zip_release": true,
+  "filename": "nl_day_ahead_prices.zip"
 }

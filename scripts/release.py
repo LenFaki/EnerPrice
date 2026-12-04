@@ -8,14 +8,22 @@ from __future__ import annotations
 
 # ruff: noqa: T201 -- explicit release decision logs belong in Actions output.
 import argparse
+import hashlib
+import io
 import json
 import os
 import re
+import stat
 import subprocess
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 MANIFEST = "custom_components/nl_day_ahead_prices/manifest.json"
 REPOSITORY = "LenFaki/EnerPrice"
+INSTALL_ASSET = "nl_day_ahead_prices.zip"
+INTEGRATION_DIRECTORY = "custom_components/nl_day_ahead_prices"
 SEMVER = re.compile(
     r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
@@ -75,6 +83,70 @@ def release_decision(version: str, releases: list[dict[str, Any]], tag_exists: b
 
 def run(*args: str) -> str:
     return subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def build_install_zip(sha: str, destination: Path, version: str) -> None:
+    """Package the committed integration at ZIP root, as HACS extracts it.
+
+    Git supplies the file list and bytes: ignored/untracked local files cannot
+    leak into a release. Normalize metadata so identical inputs are reproducible.
+    Reject links and unsafe members rather than publishing an incomplete package.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Packaging requires an exact commit SHA")
+    archive = subprocess.run(
+        ["git", "archive", "--format=zip", f"{sha}:{INTEGRATION_DIRECTORY}"],
+        check=True, capture_output=True,
+    ).stdout
+    files = {}
+    with zipfile.ZipFile(io.BytesIO(archive)) as source:
+        for member in source.infolist():
+            path = PurePosixPath(member.filename)
+            if (path.is_absolute() or ".." in path.parts or "\\" in member.filename
+                    or stat.S_ISLNK(member.external_attr >> 16)):
+                raise ValueError("Unsafe integration archive member")
+            if ("__pycache__" in path.parts or ".git" in path.parts
+                    or path.suffix in {".pyc", ".pyo"} or path.name == ".DS_Store"):
+                raise ValueError("Generated or private file tracked inside integration")
+            if not member.is_dir():
+                if member.filename in files:
+                    raise ValueError("Duplicate archive member")
+                files[member.filename] = source.read(member)
+    if not {"__init__.py", "manifest.json", "strings.json"} <= files.keys():
+        raise ValueError("Missing required integration files at ZIP root")
+    manifest = json.loads(files["manifest.json"])
+    if manifest.get("domain") != "nl_day_ahead_prices" or manifest_version(files["manifest.json"]) != version:
+        raise ValueError("Package domain/version does not match the release")
+    files["LICENSE"] = subprocess.run(
+        ["git", "show", f"{sha}:LICENSE"], check=True, capture_output=True,
+    ).stdout
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as target:
+        for name, contents in sorted(files.items()):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            target.writestr(info, contents)
+    with zipfile.ZipFile(destination) as installed:
+        if installed.testzip() is not None:
+            raise ValueError("Installation ZIP failed integrity validation")
+
+
+def verify_uploaded_zip(release: dict[str, Any], archive: Path) -> None:
+    """Check GitHub acknowledged the complete asset before making it public."""
+    if release.get("draft") is not True:
+        raise ValueError("Expected an unpublished draft release")
+    assets = [asset for asset in release.get("assets", []) if asset.get("name") == INSTALL_ASSET]
+    if len(assets) != 1:
+        raise ValueError("Expected exactly one installation ZIP on draft release")
+    asset = assets[0]
+    if asset.get("state") != "uploaded" or asset.get("size") != archive.stat().st_size:
+        raise ValueError("Installation ZIP upload is incomplete")
+    if digest := asset.get("digest"):
+        expected = "sha256:" + hashlib.sha256(archive.read_bytes()).hexdigest()
+        if digest != expected:
+            raise ValueError("Uploaded installation ZIP digest mismatch")
 
 
 def validate_context(env: dict[str, str]) -> str:
@@ -141,23 +213,51 @@ def execute(*, publish: bool = False) -> None:
         if not notes.strip() or "## English" not in notes or "## Nederlands" not in notes:
             raise ValueError(f"Release notes {notes_path} must include English and Nederlands sections")
         command.extend(["--notes-file", notes_path])
-    # Do not create a tag until curated notes have passed validation.
-    # No force flag: a competing/existing remote tag aborts.
-    run("git", "tag", tag, sha)
-    run("git", "push", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
-    if version_key(version)[3]:
-        command.append("--latest=true")
-    else:
-        command.extend(["--prerelease", "--latest=false"])
-    print(run(*command))
+    hacs = json.loads(run("git", "show", f"{sha}:hacs.json"))
+    zipped = hacs.get("zip_release", False)
+    if type(zipped) is not bool or (zipped and hacs.get("filename") != INSTALL_ASSET):
+        raise ValueError("HACS ZIP filename does not match the installation asset")
+    stable = version_key(version)[3]
+    with tempfile.TemporaryDirectory(prefix="enerprice-release-") as temporary:
+        asset = Path(temporary) / INSTALL_ASSET
+        if zipped:
+            # Validate the archive BEFORE publishing a tag. Upload as part of a
+            # draft release: users must never see a ZIP release without its ZIP.
+            build_install_zip(sha, asset, version)
+            command.extend([str(asset), "--draft", "--latest=false"])
+            if not stable:
+                command.append("--prerelease")
+        elif stable:
+            command.append("--latest=true")
+        else:
+            command.extend(["--prerelease", "--latest=false"])
+        # No force/clobber flags: existing releases and counters are preserved.
+        run("git", "tag", tag, sha)
+        run("git", "push", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
+        print(run(*command))
+        if zipped:
+            uploaded = json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/tags/{tag}"))
+            verify_uploaded_zip(uploaded, asset)
+            print(run("gh", "release", "edit", tag, "--repo", REPOSITORY,
+                      "--draft=false", f"--latest={'true' if stable else 'false'}"))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--package", type=Path, help="Build/verify a local install ZIP without publishing")
+    parser.add_argument("--ref", default="HEAD", help="Git ref for --package (resolved to an exact commit)")
     args = parser.parse_args()
+    if args.publish and args.package:
+        parser.error("--package and --publish cannot be combined")
     try:
-        execute(publish=args.publish)
+        if args.package:
+            package_sha = run("git", "rev-parse", "--verify", f"{args.ref}^{{commit}}")
+            package_version = manifest_version(run("git", "show", f"{package_sha}:{MANIFEST}"))
+            build_install_zip(package_sha, args.package, package_version)
+            print(f"Verified install ZIP for {package_version}: {args.package}")
+        else:
+            execute(publish=args.publish)
     except (ValueError, KeyError, subprocess.CalledProcessError) as error:
         # Do not echo subprocess stderr or environment values containing credentials.
         raise SystemExit(f"Release blocked: {error}") from None

@@ -1,70 +1,69 @@
 # HACS downloads and GitHub badges / Downloadteller en badges
 
-Checked against the current release and HACS source on 3 December 2026.
+Packaging and source check: **4 December 2026**. Available from **EnerPrice 2.7.3**.
 
 ## Nederlands
 
-EnerPrice is sinds 26 november opgenomen in de officiële HACS-catalogus via
-[hacs/default#12330](https://github.com/hacs/default/pull/12330). Dat staat los
-van de downloadstatistieken: opname in de catalogus start zelf geen teller.
+EnerPrice publiceert vanaf 2.7.3 bij iedere nieuwe release het installatiebestand
+**`nl_day_ahead_prices.zip`**. `hacs.json` verwijst ernaar met `zip_release: true`
+en `filename`. HACS downloadt dit bestand en kan de GitHub-downloadteller ervan
+gebruiken. Ook de README-badge toont downloads van dit bestand bij de laatste
+stabiele release. De teller hoort bij die release; bij een nieuwe release begint
+het nieuwe bestand met een eigen teller.
 
-EnerPrice v2.7.1 heeft geen geüploade releasebijlagen. HACS gebruikt momenteel
-het repositoryarchief om de integratie te installeren. De automatisch door
-GitHub aangeboden **Source code (zip)** is geen geüploade releasebijlage met
-een publieke `download_count`. Daarom kan de HACS-teller ontbreken of nul zijn,
-ook wanneer EnerPrice wel geïnstalleerd wordt.
+Dit meet **bestandsdownloads**, geen unieke gebruikers of actieve installaties.
+Installaties, updates, herinstallaties, rechtstreekse ZIP-downloads en automatische
+controles kunnen allemaal meetellen. De integratie verstuurt hiervoor geen nieuwe
+telemetrie vanuit Home Assistant. De teller en badge kunnen achterlopen door
+verversing van metadata en caching; een nul direct na publicatie is normaal.
+Gebruik zo nodig **Informatie bijwerken** bij de repository in HACS. Verschijnt
+de nieuwe release nog niet, wacht dan op de volgende catalogusverversing.
 
-HACS gebruikt de `download_count` van een geselecteerde bijlage van de gekozen
-release. Die teller hoort bij dat bestand; het is geen betrouwbare telling van
-alle historische EnerPrice-downloads of unieke gebruikers. Installeren, bijwerken
-en opnieuw downloaden kunnen ieder een verzoek opleveren. Zichtbaarheid van
-nieuwe getallen hangt ook af van het verversen van de HACS-metadata.
+Releases tot en met **2.7.2** gebruikten het broncodearchief zonder geüpload
+installatiebestand. Hun eerdere archiefdownloads zijn niet achteraf te tellen.
+Die bestaande releases en tags blijven ongewijzigd. De automatisch aangeboden
+**Source code (zip)** is niet het nieuwe installatiebestand.
 
-Om toekomstige HACS-downloads meetbaar te maken, moet de releaseprocedure een
-vast installatie-ZIP-bestand publiceren en moet `hacs.json` met `zip_release`
-en `filename` naar dat bestand verwijzen. Dat vraagt een geteste wijziging van
-de verpakking en installatieprocedure. Alleen een downloadbadge toevoegen telt
-de huidige archiefdownloads niet alsnog. Eerdere archiefdownloads zijn niet
-achteraf te reconstrueren uit de publieke releasebijlageteller.
+De ZIP bevat de inhoud van `custom_components/nl_day_ahead_prices` plus de
+MIT-licentie. `manifest.json` staat direct in de ZIP-hoofdmap, want HACS pakt
+het bestand uit **in** `custom_components/nl_day_ahead_prices`. Er komt geen
+extra maplaag bij. Bestaande instellingen en entiteits-ID's blijven behouden.
 
-HACS haalt de documentatie op van de geïnstalleerde versie, of van de gekozen
-laatste versie als nog niets is geïnstalleerd. Een correctie op GitHub `main`
-verandert dus niet direct de tekst bij een oudere geïnstalleerde release.
-Informatie bijwerken ververst metadata; voor de nieuwe versiegebonden README
-moet de documentatiecorrectie worden meegenomen in een release.
+De workflow bouwt vanuit de exacte geteste commit, controleert de verpakking en
+maakt eerst een conceptrelease met de ZIP. Pas na controle van de upload wordt
+de release openbaar. Een bestaande bijlage wordt niet overschreven: dat voorkomt
+ook het onbedoeld opnieuw beginnen van de teller van hetzelfde releasebestand.
 
-De README-badges tonen de laatste stabiele release, de opname in HACS en de
-CI/HACS/Hassfest-resultaten van `main`. Een Home Assistant **Custom Integration**
-badge blijft correct: HACS-opname maakt EnerPrice geen onderdeel van HA Core.
-Er wordt geen download- of gebruikersaantal getoond waarvoor bewijs ontbreekt.
+HACS toont versiegebonden documentatie. Een README-wijziging op GitHub `main`
+verschijnt daardoor niet meteen bij een oudere geïnstalleerde versie. De
+Home Assistant **Custom Integration**-badge blijft correct: HACS-opname maakt
+EnerPrice geen onderdeel van HA Core.
 
 ## English
 
-EnerPrice joined the HACS default catalogue on 26 November 2026. Catalogue
-inclusion and download counters are separate. Stable v2.7.1 has no uploaded
-release assets; HACS currently installs the repository archive. GitHub's
-automatic source-code archive is not an uploaded asset exposing `download_count`.
-A missing/zero HACS counter therefore does not establish zero installations.
+From 2.7.3, each release includes **`nl_day_ahead_prices.zip`**, selected by
+`zip_release` and `filename` in `hacs.json`. HACS can use that asset's GitHub
+download counter; the README badge shows the same asset for the latest stable
+release. Each release asset has its own counter, not a lifetime install count.
 
-HACS takes the selected release asset's download counter. It is not a count of
-unique users or active installations, and installations, updates and redownloads
-can each count. Metadata refresh affects when new values appear. A measured
-install ZIP would require packaging/upload automation and matching `zip_release`
-and `filename` fields in `hacs.json`; a badge alone cannot recover prior archive
-downloads. No packaging or telemetry change is made by this documentation update.
+Downloads include installs, updates, retries, direct requests and automated
+verification. They do not measure unique users or active installations. There
+is no new integration telemetry. Metadata refresh and caches can delay display;
+zero immediately after publication is normal. Earlier archive downloads from
+2.7.2 and older cannot be reconstructed, and existing releases/tags are unchanged.
 
-HACS reads documentation from the installed version (or the selected latest
-version before installation). README changes on GitHub `main` can therefore
-precede what HACS displays; metadata refresh alone does not switch the
-version-bound documentation.
+The archive has integration files and the MIT license at its root. HACS extracts
+it into the integration's existing directory. CI builds from the exact tested
+commit, checks the package, uploads to a draft release and verifies the uploaded
+asset before publication. Existing assets are never overwritten. Configuration,
+entity IDs, tariff logic and advice are unchanged by this packaging release.
 
-The README badges cover the latest stable release, HACS default inclusion and
-`main` CI/HACS/Hassfest checks. HA's Custom Integration label remains accurate
-because HACS inclusion does not make an integration part of Home Assistant Core.
+HACS reads the README of the installed/selected version, so GitHub main and an
+older installed version can show different documentation.
 
 ## Primary references
 
-- [HACS repository handling](https://github.com/hacs/integration/blob/main/custom_components/hacs/repositories/base.py): selected release asset, `download_count`, `_find_target_asset` and archive download paths.
-- [GitHub release-asset API](https://docs.github.com/en/rest/releases/assets): download counts belong to release assets.
-- [ZIP release packaging](https://contributors.home-assistant.io/marketplace/guides/releases/#ship-a-zip-file): `zip_release`, `filename` and extraction into the integration folder.
-- [Refresh HACS metadata](https://www.hacs.xyz/docs/use/repositories/dashboard/#updating-repository-metadata).
+- [HACS repository handling](https://github.com/hacs/integration/blob/main/custom_components/hacs/repositories/base.py): selected asset's `download_count`, `_find_target_asset` and direct extraction into the integration directory.
+- [GitHub release-asset API](https://docs.github.com/en/rest/releases/assets): download counts and upload metadata.
+- [Marketplace ZIP packaging](https://contributors.home-assistant.io/marketplace/guides/releases/#ship-a-zip-file).
+- [Shields badge for the latest release asset](https://shields.io/badges/git-hub-downloads-specific-asset-latest-release).

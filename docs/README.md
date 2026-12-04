@@ -1,6 +1,6 @@
 # EnerPrice documentation / Documentatie
 
-Current branch documentation: **v2.7.2**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
+Current branch documentation: **v2.7.3**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
 shows the published version; preparing documentation in a PR does not publish a release.
 
 | Subject / Onderwerp | Documentation / Documentatie |
@@ -12,6 +12,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Dashboard examples / Dashboardvoorbeelden | [English recipes](dashboard-recipes.md) · [Nederlandse voorbeelden](dashboard-recipes.nl.md) |
 | 2027 supplier review / Leverancierscontrole | [Amounts, source status and limitations](supplier-tariffs-2027.md) |
 | NL supplier tariffs | [Registry, provenance and troubleshooting](supplier-tariff-registry.md) |
+| v2.7.3 HACS downloads | [ZIP packaging and download counting](releases/v2.7.3.md) |
 | v2.7.2 tariffs / Tarieven | [2027 changes and setup](releases/v2.7.2.md) |
 | v2.7.1 maintenance / Onderhoud | [Bilingual patch notes](releases/v2.7.1.md) |
 | v2.7.0 changes / Wijzigingen | [Bilingual release notes](releases/v2.7.0.md) · [Changelog](../CHANGELOG.md) |
