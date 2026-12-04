@@ -130,3 +130,19 @@ orchestration tests is mocked: tests never create real tags or releases.
 References: [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax),
 [gh release create](https://cli.github.com/manual/gh_release_create),
 [HACS integration structure](https://www.hacs.dev/docs/publish/integration/).
+
+
+### Draft lookup and controlled recovery
+
+GitHub's public by-tag release endpoint cannot retrieve an unpublished draft.
+The publisher lists drafts to resolve the exact tag/commit, then reads and
+publishes the matched release by its numeric ID. Asset checks still precede
+publication.
+
+The first ZIP draft, v2.7.3, was uploaded successfully but stopped at the former
+by-tag lookup. Its tag and asset are retained. The next tested main push has a
+one-time recovery condition tied to the exact failed source commit and release
+ID. Recovery verifies the existing tag, identical integration/HACS/license/notes
+payload, draft identity, notes and asset digest before publishing that same
+draft. It never replaces an asset or moves a tag; the condition cannot activate
+on subsequent pushes. Normal unchanged-version merges still skip publication.
