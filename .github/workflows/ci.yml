@@ -29,6 +29,8 @@ jobs:
         run: ruff check .
       - name: Pytest
         run: pytest
+      - name: Build and verify HACS installation ZIP
+        run: python scripts/release.py --package "$RUNNER_TEMP/nl_day_ahead_prices.zip" --ref "${{ github.sha }}"
       - name: Registry validation
         run: python scripts/audit_supplier_registry.py --validate-only
       - name: Registry revision guard

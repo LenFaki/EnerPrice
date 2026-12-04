@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.3 - 2026-12-04
+
+### Distribution
+- Publish a flat `nl_day_ahead_prices.zip` release asset and configure HACS to install it, enabling a download counter for each new release asset. Existing archive-download history is not recoverable.
+- Build only committed integration files plus the MIT license; verify manifest/version, installation layout, integrity and the completed upload before publishing the draft release.
+- Add ZIP download badges and bilingual documentation distinguishing downloads from unique users; retain existing settings, entity IDs and energy calculations.
+
 ## 2.7.2 - 2026-12-04
 
 ### Supplier tariffs

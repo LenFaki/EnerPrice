@@ -89,15 +89,42 @@ drafts likewise require explicit review; automation never republishes them.
 
 ## HACS and validation
 
-Existing EnerPrice releases use GitHub source archives and have no custom assets.
-`hacs.json` has `content_in_root: false` and does not enable `zip_release`.
-The single integration remains at `custom_components/nl_day_ahead_prices`, with
-its manifest in the same place. The pipeline preserves this distribution model,
-repository identity and integration domain; no ZIP build step is needed.
+From 2.7.3, `hacs.json` uses `zip_release: true` and
+`filename: nl_day_ahead_prices.zip`, with `content_in_root: false` unchanged.
+The repository still stores the integration in `custom_components/nl_day_ahead_prices`.
+The release ZIP contains that directory's **contents** and the MIT license at
+ZIP root. HACS extracts it directly into the domain folder; do not wrap it in
+another `custom_components` or domain directory. Tags through 2.7.2 retain their
+original source-archive packaging and are not rewritten.
+
+Both Python CI jobs build and validate the installation ZIP. Maintainers can
+build one locally without any publication or GitHub credentials:
+
+```bash
+python scripts/release.py --package /tmp/nl_day_ahead_prices.zip --ref HEAD
+```
+
+The ref resolves to a commit; Git supplies the tracked contents, excluding dirty
+or untracked files. Required files, manifest domain/version, links, unwanted
+bytecode and ZIP integrity are checked. The archive has normalized metadata.
+
+On an eligible release, build/validation and bilingual-note checks happen before
+the tag is created. The workflow uploads the ZIP while creating a **draft** release,
+checks its name, uploaded state, byte size and server digest when supplied, then
+publishes the complete release. The existing stable/prerelease policy is retained.
+No `--clobber` or force flags are used. Failed uploads remain unpublished and an
+existing tag/draft is not automatically overwritten on rerun: inspect the failed
+job and repair explicitly or prepare a new version. Never replace a public asset
+merely to rerun packaging: it would also discard its download counter.
+
+The HACS counter measures requests for the selected asset. See
+[download statistics](download-statistics.md) for per-release scope and caching.
 
 `tests/test_release.py` checks semantic precedence, duplicate detection, safety
 gates, unchanged-version merges, manual bootstrap, exact commit targets,
-prerelease flags, dry runs and failed publication steps. Every subprocess in
+prerelease flags, dry runs and failed publication steps. `tests/test_release_package.py`
+checks exact-commit contents, flat extraction, runtime resources, reproducible
+metadata and failure-before-publication behavior. Every external publication subprocess in
 orchestration tests is mocked: tests never create real tags or releases.
 
 References: [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax),

@@ -6,14 +6,14 @@
 
 **Language:** English | [Nederlands](README.nl.md)
 
-**EnerPrice 2.7.2:** dated 2027 supplier fees, confirmed Pure Energie tariffs,
-explicit ANWB contract categories and Zonneplan's minimum export-price estimate.
-Conditional bonuses and monthly settlement remain outside the interval estimates.
-[Supplier review and limitations](docs/supplier-tariffs-2027.md).
+**EnerPrice 2.7.3:** HACS installation ZIPs and per-release download counts,
+with the 2027 tariff and Zonneplan minimum-price improvements from 2.7.2 retained.
+[Download counting and limitations](docs/download-statistics.md).
 
-[Release notes](docs/releases/v2.7.2.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.3.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
+[![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
 [![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/LenFaki/EnerPrice)
 [![HACS default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://github.com/hacs/default/pull/12330)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-18BCF2?logo=homeassistant&logoColor=white&style=flat-square)](https://www.home-assistant.io/)
