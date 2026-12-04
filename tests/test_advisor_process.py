@@ -254,6 +254,34 @@ async def test_powerpeers_confirmed_contract_survives_real_spawn():
         await asyncio.to_thread(client.close)
 
 
+@pytest.mark.parametrize("supplier,expected_export", [
+    ("frank_energie", .0182), ("nextenergy", .01), ("energiek", 0), ("budget_energie", 0),
+])
+async def test_named_contract_and_export_survive_real_spawn(supplier, expected_export):
+    from datetime import datetime, timezone
+
+    from custom_components.nl_day_ahead_prices.contract_pricing import supplier_contract_profile
+    from custom_components.nl_day_ahead_prices.models import PriceEntry
+    from tests.test_frank_nextenergy import contract
+
+    profile = supplier_contract_profile(contract(supplier, custom_purchase_fee_electricity=.0242))
+    now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+    prices = tuple(PriceEntry(now + timedelta(minutes=15 * i), 0) for i in range(96))
+    tariffs = {market_date(row.time): profile for row in prices}
+    forecast = context(prices, now=now, minutes=15)["forecast"]
+    inputs = ((5, profile, .1, .21, tariffs), prices, profile, .1, .21, forecast,
+              {CONF_FLEXIBLE_LOAD_POWER_W: 1000}, now, "en", 15, tariffs)
+    expected, converted = calculate_snapshot(inputs, None)
+    assert all(row.price == pytest.approx(expected_export) for row in converted[2])
+    client = AdvisorProcess()
+    try:
+        actual = await asyncio.to_thread(client.calculate, inputs)
+        assert actual == expected
+        assert actual["days"][0]["window"]["average_price_eur_kwh"] == pytest.approx(.1242)
+    finally:
+        await asyncio.to_thread(client.close)
+
+
 async def test_zonneplan_2027_minimum_survives_real_spawn():
     from datetime import date, datetime, timezone
 

@@ -94,12 +94,16 @@ from .const import (
     SUPPLIER_UPDATES_AUTOMATIC,
     SUPPLIER_UPDATES_BUNDLED,
 )
+from .contract_catalog import CONTRACT_CATALOG
 from .contract_pricing import (
     CONF_POWERPEERS_CONFIRMED,
+    CONF_SUPPLIER_CONTRACT_CONFIRMED,
+    CONTRACT_SUPPLIERS,
     POWERPEERS,
     POWERPEERS_FLAGS,
     POWERPEERS_NUMBERS,
     validate_powerpeers,
+    validate_supplier_contract,
 )
 from .market import COUNTRIES, market_country, validate_market
 from .price_resolution import PRICE_RESOLUTION_AUTO, PRICE_RESOLUTION_HOURLY, PRICE_RESOLUTION_QUARTER_HOUR
@@ -166,6 +170,10 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
             self._pending_options = {**data, **user_input}
             if market_country(self._pending_options) == "BE":
                 return await self.async_step_belgian_market()
+            if self._pending_options.get(CONF_SELECTED_SUPPLIER) in CONTRACT_SUPPLIERS:
+                if data.get(CONF_SELECTED_SUPPLIER) != self._pending_options[CONF_SELECTED_SUPPLIER]:
+                    self._pending_options.pop(CONF_SUPPLIER_CONTRACT_CONFIRMED, None)
+                return await self.async_step_supplier_contract()
             if self._pending_options.get(CONF_SELECTED_SUPPLIER) == POWERPEERS:
                 if data.get(CONF_SELECTED_SUPPLIER) != POWERPEERS:
                     self._pending_options.pop(CONF_POWERPEERS_CONFIRMED, None)
@@ -215,6 +223,39 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
             schema[marker] = bool
         schema[vol.Required(CONF_POWERPEERS_CONFIRMED, default=False)] = bool
         return self.async_show_form(step_id="powerpeers_contract", data_schema=vol.Schema(schema), errors=errors)
+
+    async def async_step_supplier_contract(self, user_input=None):
+        """Confirm customer amounts rather than guessing a public offer."""
+        data = self._pending_options
+        errors = {}
+        if user_input is not None:
+            try:
+                validate_supplier_contract({CONF_SELECTED_SUPPLIER: data[CONF_SELECTED_SUPPLIER], **user_input})
+            except ValueError:
+                errors["base"] = "invalid_supplier_contract"
+            else:
+                self._pending_options = {**data, **user_input}
+                return await self.async_step_smart_setup()
+        confirmed = data.get(CONF_SUPPLIER_CONTRACT_CONFIRMED) is True
+        values = {key: data[key] for key in (*POWERPEERS_NUMBERS, *POWERPEERS_FLAGS)
+                  if confirmed and key in data}
+        values.update(user_input or {})
+        schema = {}
+        for key in POWERPEERS_NUMBERS:
+            marker = vol.Required(key, default=values[key]) if key in values else vol.Required(key)
+            minimum = -5 if key == CONF_CUSTOM_SELL_FEE_ELECTRICITY else 0
+            schema[marker] = vol.All(vol.Coerce(float), vol.Range(min=minimum))
+        for key in POWERPEERS_FLAGS:
+            marker = vol.Required(key, default=values[key]) if key in values else vol.Required(key)
+            schema[marker] = bool
+        schema[vol.Required(CONF_SUPPLIER_CONTRACT_CONFIRMED, default=False)] = bool
+        return self.async_show_form(
+            step_id="supplier_contract", data_schema=vol.Schema(schema), errors=errors,
+            description_placeholders={
+                "supplier": CONTRACT_SUPPLIERS[data[CONF_SELECTED_SUPPLIER]],
+                "source_url": CONTRACT_CATALOG[data[CONF_SELECTED_SUPPLIER]].source_url,
+            },
+        )
 
     async def async_step_supplier_summary(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Show selected supplier profile details before saving."""
@@ -434,6 +475,7 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
             CUSTOM_SUPPLIER_KEY: DEFAULT_CUSTOM_SUPPLIER_NAME
         }
         supplier_choices[POWERPEERS] = "Powerpeers (eigen contract / own contract)"
+        supplier_choices.update({key: f"{name} (eigen contract / own contract)" for key, name in CONTRACT_SUPPLIERS.items()})
         selected_supplier = data.get(CONF_SELECTED_SUPPLIER, DEFAULT_SELECTED_SUPPLIER)
         if selected_supplier not in supplier_choices:
             selected_supplier = DEFAULT_SELECTED_SUPPLIER if DEFAULT_SELECTED_SUPPLIER in supplier_choices else CUSTOM_SUPPLIER_KEY

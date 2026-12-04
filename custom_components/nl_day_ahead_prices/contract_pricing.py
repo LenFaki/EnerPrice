@@ -16,9 +16,11 @@ from .const import (
     CONF_CUSTOM_SELL_FEE_INCLUDES_VAT,
     CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT,
 )
+from .contract_catalog import CONTRACT_CATALOG, CONTRACT_SUPPLIERS
 from .supplier_profiles import normalize_supplier_profile
 
 POWERPEERS = "powerpeers"
+CONF_SUPPLIER_CONTRACT_CONFIRMED = "supplier_contract_confirmed"
 CONF_POWERPEERS_CONFIRMED = "powerpeers_contract_confirmed"
 POWERPEERS_NUMBERS = (
     CONF_CUSTOM_MONTHLY_FEE_ELECTRICITY, CONF_CUSTOM_PURCHASE_FEE_ELECTRICITY,
@@ -28,6 +30,55 @@ POWERPEERS_FLAGS = (
     CONF_CUSTOM_PURCHASE_FEE_INCLUDES_VAT, CONF_CUSTOM_SELL_FEE_INCLUDES_VAT,
     CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT,
 )
+
+
+def validate_supplier_contract(options):
+    """Require customer amounts where public offers differ by contract."""
+    if options.get("selected_supplier") not in CONTRACT_SUPPLIERS:
+        raise ValueError("Unknown contract supplier")
+    if options.get(CONF_SUPPLIER_CONTRACT_CONFIRMED) is not True:
+        raise ValueError("Confirm your supplier contract settings")
+    for key in POWERPEERS_NUMBERS:
+        value = options.get(key)
+        minimum = -5 if key == CONF_CUSTOM_SELL_FEE_ELECTRICITY else 0
+        if type(value) not in (int, float) or not isfinite(value) or value < minimum:
+            raise ValueError(f"Invalid contract setting: {key}")
+    if any(type(options.get(key)) is not bool for key in POWERPEERS_FLAGS):
+        raise ValueError("Confirm your contract VAT treatment")
+
+
+def supplier_contract_profile(options):
+    """Keep confirmed customer terms separate from registry defaults."""
+    validate_supplier_contract(options)
+    key = options["selected_supplier"]
+    profile = normalize_supplier_profile({
+        "name": CONTRACT_SUPPLIERS[key],
+        "purchase_fee_import": options[CONF_CUSTOM_PURCHASE_FEE_ELECTRICITY],
+        "purchase_fee_includes_vat": options[CONF_CUSTOM_PURCHASE_FEE_INCLUDES_VAT],
+        "purchase_fee_export": options[CONF_CUSTOM_SELL_FEE_ELECTRICITY],
+        "sell_fee_includes_vat": options[CONF_CUSTOM_SELL_FEE_INCLUDES_VAT],
+        "sell_market_price_includes_vat": options[CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT],
+        "fixed_monthly_fee_electricity": options[CONF_CUSTOM_MONTHLY_FEE_ELECTRICITY],
+        "price_resolution": CONTRACT_CATALOG[key].resolution,
+        "supports_quarter_hour_prices": key == "frank_energie" or CONTRACT_CATALOG[key].resolution == "quarter_hour",
+        "source_url": CONTRACT_CATALOG[key].source_url,
+        "notes": "Customer-confirmed base interval estimate. Export fee is subtracted; a negative fee adds a credit. No conditional bonuses, battery settlement, annual netting, monthly minimum or zero floor are included. Only NextEnergy applies its documented 2027–2029 interval minimum here; other supplier-specific minimum formulas are not inferred. From 2027 the export market component excludes VAT. Public source explains the product, not verification of the customer's amounts.",
+    }, key)
+    return replace(profile, registry_source="custom", source_type="manual")
+
+
+def supplier_contract_export_price(market_price, profile, vat, day, *, include_fee=True):
+    """NextEnergy documents the interval minimum; Frank's bonus is conditional."""
+    from .calculations import calculate_sell_market_price, calculate_supplier_export_fee, calculate_supplier_fee
+
+    price = calculate_sell_market_price(market_price, profile, vat) if day < date(2027, 1, 1) else market_price
+    price -= calculate_supplier_export_fee(profile, vat) if include_fee else 0
+    if profile.key == "nextenergy" and date(2027, 1, 1) <= day < date(2030, 1, 1):
+        # Product conditions 2026-11-30, 8.4c: reduce the selling fee itself
+        # when needed. The fee must not push the final tariff below the floor.
+        import_fee_ex_vat = calculate_supplier_fee(profile, vat) / (1 + vat)
+        price = max(price, .5 * (market_price + import_fee_ex_vat))
+    return price
 
 
 def validate_powerpeers(options):

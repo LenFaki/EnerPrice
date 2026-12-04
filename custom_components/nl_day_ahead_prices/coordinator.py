@@ -37,7 +37,8 @@ from .const import (
     PROVIDER_NORD_POOL,
     RUNTIME_DEFAULTS,
 )
-from .contract_pricing import POWERPEERS
+from .contract_catalog import CONTRACT_CATALOG
+from .contract_pricing import CONTRACT_SUPPLIERS, POWERPEERS
 from .market import entry_options, market_country, wholesale_only
 from .models import PriceData, PriceEntry, ProviderResult
 from .price_resolution import (
@@ -302,6 +303,8 @@ class NLDayAheadPricesCoordinator(DataUpdateCoordinator[PriceData]):
         selected_supplier = options.get(CONF_SELECTED_SUPPLIER, data.get(CONF_SELECTED_SUPPLIER, DEFAULT_SELECTED_SUPPLIER))
         if wholesale_only(self.entry) or selected_supplier == POWERPEERS:
             return "quarter_hour"
+        if selected_supplier in CONTRACT_SUPPLIERS:
+            return CONTRACT_CATALOG[selected_supplier].resolution
         profiles = get_supplier_profiles(now, mode=supplier_update_mode({**data, **options}))
         profile = profiles.get(selected_supplier) or profiles.get(DEFAULT_SELECTED_SUPPLIER)
         if profile is None:

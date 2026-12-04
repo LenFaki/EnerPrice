@@ -6,11 +6,11 @@
 
 **Taal:** [English](README.md) | Nederlands
 
-**EnerPrice 2.7.3:** installatie-ZIPs en downloadtelling voor HACS,
-met behoud van de 2027-tarieven en Zonneplan-minimumvergoeding uit 2.7.2.
-[Uitleg en beperkingen van de downloadteller](docs/download-statistics.md).
+**EnerPrice 2.7.4:** Frank Energie, NextEnergy en 15 aanvullende leverancierskeuzes,
+met eigen contractbedragen, gecontroleerde prijsintervallen en duidelijke rekenregels.
+[Leveranciersselectie en instellen](docs/supplier-selection-2026-12-04.md).
 
-[Releasenotities](docs/releases/v2.7.3.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.4.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -286,9 +286,12 @@ worden bij volgende BE-optiebezoeken verborgen. Een landwissel herlaadt de
 integratie. Nederlandse instellingen blijven bewaard voor terugschakelen; een
 Nederlandse prijscache wordt niet als Belgische data gebruikt.
 
-In **NL-modus** kies je een ingebouwd leveranciersprofiel, **Powerpeers (eigen
-contract)** of **Eigen leverancier**. Powerpeers heeft een verplichte stap voor
-contractbedragen en btw-bevestiging en gebruikt geen automatische registertarieven.
+In **NL-modus** kies je een ingebouwd leveranciersprofiel, **Powerpeers**, **Frank Energie**,
+**NextEnergy** en de [15 geselecteerde aanvullende leveranciers](docs/supplier-selection-2026-12-04.md)
+(met eigen contractgegevens), of **Eigen leverancier**. Alle contractkeuzes hebben een verplichte
+stap voor bedragen en btw-bevestiging en gebruiken geen automatische registertarieven.
+Zie [Frank en NextEnergy instellen en rekenregels](docs/frank-nextenergy.md) en de
+[vergelijking met 35 leveranciers bij jeroen.nl](docs/supplier-coverage-2026-12-04.md).
 Zie [Powerpeers instellen](docs/powerpeers-tariff-review.md). Belangrijke NL-opties zijn:
 
 - `selected_supplier`;

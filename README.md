@@ -6,11 +6,11 @@
 
 **Language:** English | [Nederlands](README.nl.md)
 
-**EnerPrice 2.7.3:** HACS installation ZIPs and per-release download counts,
-with the 2027 tariff and Zonneplan minimum-price improvements from 2.7.2 retained.
-[Download counting and limitations](docs/download-statistics.md).
+**EnerPrice 2.7.4:** Frank Energie, NextEnergy and 15 additional supplier choices,
+with customer-confirmed contract fees, reviewed price intervals and documented calculation limits.
+[Supplier selection and setup](docs/supplier-selection-2026-12-04.md).
 
-[Release notes](docs/releases/v2.7.3.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.4.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -365,9 +365,12 @@ prices only; Dutch tax and supplier settings are inactive and hidden on later
 BE options visits. Switching market reloads the entry and keeps the stored NL
 settings for switching back. A Dutch price cache is never reused for BE.
 
-For NL all-in estimates, choose a bundled supplier, **Powerpeers (own contract)**,
-or **Custom supplier**. Powerpeers opens a mandatory contract-confirmation step;
-it does not take fees from the automatic registry. See the [Powerpeers setup](docs/powerpeers-tariff-review.md).
+For NL all-in estimates, choose a bundled supplier, **Powerpeers**, **Frank Energie**,
+**NextEnergy** and the [15 additional selected suppliers](docs/supplier-selection-2026-12-04.md)
+(own contract), or **Custom supplier**. All contract choices require confirmed fees and VAT settings;
+see [Frank/NextEnergy setup and calculation rules](docs/frank-nextenergy.md) and the
+[comparison with jeroen.nl's 35 supplier names](docs/supplier-coverage-2026-12-04.md).
+Confirmed contract choices do not take fees from the automatic registry. See also the [Powerpeers setup](docs/powerpeers-tariff-review.md).
 
 - `selected_supplier`: default `Zonneplan`
 - `supplier_tariff_updates`: **Automatic (recommended)** or **Bundled only**; default Automatic

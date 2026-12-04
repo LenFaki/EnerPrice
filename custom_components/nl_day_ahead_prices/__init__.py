@@ -37,7 +37,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up EnerPrice from a config entry."""
-    from .contract_pricing import POWERPEERS, powerpeers_profile
+    from .contract_pricing import CONTRACT_SUPPLIERS, POWERPEERS, powerpeers_profile, supplier_contract_profile
     from .coordinator import NLDayAheadPricesCoordinator
     from .market import validate_market, wholesale_only
     from .supplier_registry import get_supplier_profiles
@@ -46,6 +46,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     validate_market(options)
     if not wholesale_only(entry) and options.get("selected_supplier") == POWERPEERS:
         powerpeers_profile(options)
+    if not wholesale_only(entry) and options.get("selected_supplier") in CONTRACT_SUPPLIERS:
+        supplier_contract_profile(options)
     _LOGGER.info("Setting up EnerPrice config entry %s", entry.entry_id)
     await hass.async_add_executor_job(get_supplier_profiles)
     from .remote_registry import async_get_manager, async_subscribe
@@ -145,9 +147,14 @@ def _requires_reload(previous: dict, current: dict) -> bool:
     ):
         return True
     # Contract settings affect cached series, selected entities and auto resolution.
-    from .contract_pricing import CONF_POWERPEERS_CONFIRMED, POWERPEERS_FLAGS, POWERPEERS_NUMBERS
+    from .contract_pricing import (
+        CONF_POWERPEERS_CONFIRMED,
+        CONF_SUPPLIER_CONTRACT_CONFIRMED,
+        POWERPEERS_FLAGS,
+        POWERPEERS_NUMBERS,
+    )
     pricing_keys = ("selected_supplier", "price_resolution", "energy_tax", "energy_tax_incl_vat", "vat",
-                    "custom_supplier_name", CONF_POWERPEERS_CONFIRMED, *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS)
+                    "custom_supplier_name", CONF_POWERPEERS_CONFIRMED, CONF_SUPPLIER_CONTRACT_CONFIRMED, *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS)
     if any(previous.get(key) != current.get(key) for key in pricing_keys):
         return True
     smart_listener_keys = (

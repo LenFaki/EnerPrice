@@ -1,6 +1,6 @@
 # EnerPrice documentation / Documentatie
 
-Current branch documentation: **v2.7.3**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
+Current branch documentation: **v2.7.4**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
 shows the published version; preparing documentation in a PR does not publish a release.
 
 | Subject / Onderwerp | Documentation / Documentatie |
@@ -8,10 +8,14 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Setup, daily advice and troubleshooting | [English user guide](enerprice-v2-6-user-guide.md) · [Nederlandse handleiding](enerprice-v2-6-gebruikershandleiding.md) |
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |
+| Frank Energie and NextEnergy | [Customer contract setup and calculation limits](frank-nextenergy.md) |
+| Additional suppliers | [21 reviewed: select only overall scores above 6.5](supplier-selection-2026-12-04.md) |
+| Supplier coverage / Leveranciersdekking | [Comparison with 35 names at jeroen.nl, 4 December 2026](supplier-coverage-2026-12-04.md) |
 | Belgian market / Belgische markt | [Wholesale-only setup, available services and exclusions](belgium-support-plan.md) |
 | Dashboard examples / Dashboardvoorbeelden | [English recipes](dashboard-recipes.md) · [Nederlandse voorbeelden](dashboard-recipes.nl.md) |
 | 2027 supplier review / Leverancierscontrole | [Amounts, source status and limitations](supplier-tariffs-2027.md) |
 | NL supplier tariffs | [Registry, provenance and troubleshooting](supplier-tariff-registry.md) |
+| v2.7.4 supplier choices / Leverancierskeuzes | [Bilingual release notes](releases/v2.7.4.md) |
 | v2.7.3 HACS downloads | [ZIP packaging and download counting](releases/v2.7.3.md) |
 | v2.7.2 tariffs / Tarieven | [2027 changes and setup](releases/v2.7.2.md) |
 | v2.7.1 maintenance / Onderhoud | [Bilingual patch notes](releases/v2.7.1.md) |
