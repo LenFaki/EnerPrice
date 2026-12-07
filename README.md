@@ -23,11 +23,11 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.5:** fewer repeated calculations in ordinary price sensors and
-more efficient tariff lookups, retaining the 29 supplier choices from 2.7.4.
-This does not establish the cause of any multi-second Home Assistant pauses.
+**EnerPrice 2.7.6:** optional [NextEnergy 50% solar bonus](docs/nextenergy-solar-bonus.md),
+off by default. Confirm your contract eligibility, solar-only connection and remaining
+bonus quota before enabling. Annual quota is not tracked automatically.
 
-[Release notes](docs/releases/v2.7.5.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.6.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)

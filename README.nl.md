@@ -23,11 +23,11 @@ terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
 [Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
 [Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.5:** minder herhaalde berekeningen bij gewone prijssensoren en
-efficiëntere tariefopvragen, met behoud van de 29 leverancierskeuzes uit 2.7.4.
-De oorzaak van eventuele meersecondenpauzes in Home Assistant is hiermee nog niet bewezen.
+**EnerPrice 2.7.6:** optionele [NextEnergy 50% Zonnebonus](docs/nextenergy-solar-bonus.md),
+standaard uitgeschakeld. Bevestig je contractrecht, aansluiting met alleen zonnepanelen
+en resterende bonusruimte voordat je deze inschakelt. De jaarlimiet wordt niet automatisch bijgehouden.
 
-[Releasenotities](docs/releases/v2.7.5.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.6.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)

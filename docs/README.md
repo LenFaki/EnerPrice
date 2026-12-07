@@ -1,6 +1,6 @@
 # EnerPrice documentation / Documentatie
 
-Current branch documentation: **v2.7.5**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
+Current branch documentation: **v2.7.6**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
 shows the published version; preparing documentation in a PR does not publish a release.
 
 | Subject / Onderwerp | Documentation / Documentatie |
@@ -8,6 +8,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Setup, daily advice and troubleshooting | [English user guide](enerprice-v2-6-user-guide.md) · [Nederlandse handleiding](enerprice-v2-6-gebruikershandleiding.md) |
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |
+| NextEnergy solar bonus (v2.7.6) | [Default-off setup, eligibility and unmetered quota limits](nextenergy-solar-bonus.md) |
 | Frank Energie and NextEnergy | [Customer contract setup and calculation limits](frank-nextenergy.md) |
 | Additional suppliers | [21 reviewed: select only overall scores above 6.5](supplier-selection-2026-12-04.md) |
 | Supplier coverage / Leveranciersdekking | [Comparison with 35 names at jeroen.nl, 4 December 2026](supplier-coverage-2026-12-04.md) |
@@ -15,6 +16,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Dashboard examples / Dashboardvoorbeelden | [English recipes](dashboard-recipes.md) · [Nederlandse voorbeelden](dashboard-recipes.nl.md) |
 | 2027 supplier review / Leverancierscontrole | [Amounts, source status and limitations](supplier-tariffs-2027.md) |
 | NL supplier tariffs | [Registry, provenance and troubleshooting](supplier-tariff-registry.md) |
+| v2.7.6 NextEnergy solar bonus | [Bilingual release notes](releases/v2.7.6.md) |
 | v2.7.5 price-sensor performance | [Patch notes](releases/v2.7.5.md) · [Evidence and limitations](price-sensor-performance.md) |
 | v2.7.4 supplier choices / Leverancierskeuzes | [Bilingual release notes](releases/v2.7.4.md) |
 | v2.7.3 HACS downloads | [ZIP packaging and download counting](releases/v2.7.3.md) |

@@ -30,6 +30,7 @@ from .calculations import (
     calculate_supplier_export_fee,
     calculate_supplier_fee,
     export_entries_for_supplier,
+    nextenergy_solar_bonus,
 )
 from .const import (
     CONF_ADVICE_LANGUAGE,
@@ -1085,6 +1086,17 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
             "energy_tax": _energy_tax(self.entry),
             "vat": _vat(self.entry),
         }
+        if supplier_profile.key == "nextenergy":
+            def bonus_attributes():
+                stamp = dt_util.now()
+                bonus = nextenergy_solar_bonus(current_price(data.result.prices, stamp) or 0, supplier_profile, stamp)
+                return {
+                    "nextenergy_solar_bonus_enabled": supplier_profile.nextenergy_solar_bonus_enabled,
+                    "nextenergy_solar_bonus_budget_available": supplier_profile.nextenergy_solar_bonus_budget_available,
+                    "nextenergy_solar_bonus_eur_kwh": round(bonus, 6),
+                    "nextenergy_solar_bonus_scope": "marginal_estimate_annual_quota_not_metered",
+                }
+            base.update(_cached_value(self.coordinator, "nextenergy_solar_bonus_attributes", bonus_attributes))
         if not self.coordinator.runtime_options[CONF_EXTENDED_ATTRIBUTES]:
             return base
 
