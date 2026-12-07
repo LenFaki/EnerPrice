@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.5 - 2026-12-07
 
 ### Performance
 - Share the existing coordinator all-in price cache with ordinary current, average, minimum and maximum price sensor values and reuse day slices. Attributes reuse the selected supplier profile within the same coordinator cycle.
