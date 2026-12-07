@@ -227,7 +227,16 @@ def get_supplier_tariff(
 ) -> SupplierProfile | None:
     if custom is not None:
         return replace(custom, registry_source="custom", source_type="manual")
-    return get_supplier_profiles(on, mode=mode).get(supplier_id)
+    # State reads need one supplier, not a copied catalogue and replacements
+    # for every unrelated profile. Keep the same fallback and revision rules.
+    profile = load_supplier_profiles().get(supplier_id)
+    bundled = load_registry()
+    if supplier_id != "custom":
+        profile = select_tariff(bundled, supplier_id, on) or profile
+        remote = _remote_registry
+        if mode != SUPPLIER_UPDATES_BUNDLED and remote is not None and remote.revision > bundled.revision:
+            profile = select_tariff(remote, supplier_id, on) or profile
+    return replace(profile, tariff_registry_mode=mode) if profile is not None else None
 
 
 def tariff_freshness(last_verified: str | None, on: date | datetime | None = None) -> tuple[str, int | None]:

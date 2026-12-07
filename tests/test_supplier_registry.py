@@ -51,6 +51,43 @@ def test_load_bundled_and_preserve_supplier_ids():
     assert registry.get_supplier_tariff("does_not_exist", TODAY) is None
 
 
+@pytest.mark.parametrize("mode", ["automatic", "bundled"])
+@pytest.mark.parametrize("day", [date(2025, 1, 1), date(2026, 12, 31), date(2027, 1, 1), date(2030, 1, 1)])
+@pytest.mark.parametrize("remote_revision_offset", [-1, 0, 1])
+def test_single_supplier_lookup_matches_full_catalogue_fallbacks(mode, day, remote_revision_offset):
+    raw = json.loads((registry.REGISTRY_FILE.parents[2] / "registry/supplier_tariffs.json").read_text())
+    raw["revision"] = registry.load_registry().revision + remote_revision_offset
+    raw["suppliers"]["zonneplan"]["tariffs"][-1]["purchase_fee_import"] = .123
+    # A remote-only supplier with a future start must not hide valid fallbacks.
+    raw["suppliers"]["future_only"] = {"name": "Future", "tariffs": [
+        {**raw["suppliers"]["zonneplan"]["tariffs"][-1], "valid_from": "2027-01-01"},
+    ]}
+    from custom_components.nl_day_ahead_prices.registry_validation import parse_remote_registry
+
+    registry.activate_remote_registry(parse_remote_registry(raw))
+    try:
+        expected = registry.get_supplier_profiles(day, mode=mode)
+        for key in {*expected, "unknown", "future_only"}:
+            assert registry.get_supplier_tariff(key, day, mode=mode) == expected.get(key)
+    finally:
+        registry.activate_remote_registry(None)
+
+
+def test_single_lookup_does_not_resolve_or_replace_unrelated_suppliers(monkeypatch):
+    registry.load_registry()
+    load_supplier_profiles()
+    select = Mock(wraps=registry.select_tariff)
+    replace_profile = Mock(wraps=registry.replace)
+    monkeypatch.setattr(registry, "select_tariff", select)
+    monkeypatch.setattr(registry, "replace", replace_profile)
+    registry.activate_remote_registry(None)
+    profile = registry.get_supplier_tariff("zonneplan", TODAY)
+    assert profile.key == "zonneplan"
+    select.assert_called_once()
+    assert select.call_args.args[1] == "zonneplan"
+    replace_profile.assert_called_once()
+
+
 def test_period_boundaries_future_expiry_and_overlaps(caplog):
     raw = payload()
     first = raw["suppliers"]["test"]["tariffs"][0]
