@@ -305,3 +305,31 @@ async def test_zonneplan_2027_minimum_survives_real_spawn():
         assert solar["estimated_cost_eur"] == pytest.approx(.0083)  # Public advice amounts use four decimals.
     finally:
         await asyncio.to_thread(client.close)
+
+
+async def test_nextenergy_solar_bonus_survives_real_spawn_and_stays_separate_from_minimum():
+    from datetime import datetime, timezone
+
+    from custom_components.nl_day_ahead_prices.contract_pricing import supplier_contract_profile
+    from custom_components.nl_day_ahead_prices.models import PriceEntry
+    from custom_components.nl_day_ahead_prices.supplier_registry import MARKET_TIMEZONE
+    from tests.test_nextenergy_solar_bonus import bonus_options
+
+    profile = supplier_contract_profile(bonus_options(custom_purchase_fee_electricity=.04,
+                                                      custom_purchase_fee_includes_vat=False))
+    now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+    prices = tuple(PriceEntry(now + timedelta(minutes=15 * i), .01) for i in range(96))
+    tariffs = {market_date(row.time): profile for row in prices}
+    forecast = context(prices, now=now, minutes=15)["forecast"]
+    inputs = ((6, profile, .1, .21, tariffs), prices, profile, .1, .21, forecast,
+              {CONF_FLEXIBLE_LOAD_POWER_W: 1000}, now, "en", 15, tariffs)
+    expected, converted = calculate_snapshot(inputs, None)
+    for row in converted[2]:
+        local_hour = row.time.astimezone(MARKET_TIMEZONE).hour
+        assert row.price == pytest.approx(.03 if 6 <= local_hour < 22 else .025)
+    client = AdvisorProcess()
+    try:
+        actual = await asyncio.to_thread(client.calculate, inputs)
+        assert actual == expected
+    finally:
+        await asyncio.to_thread(client.close)

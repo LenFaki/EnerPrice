@@ -99,9 +99,11 @@ from .contract_pricing import (
     CONF_POWERPEERS_CONFIRMED,
     CONF_SUPPLIER_CONTRACT_CONFIRMED,
     CONTRACT_SUPPLIERS,
+    NEXTENERGY_SOLAR_BONUS_FLAGS,
     POWERPEERS,
     POWERPEERS_FLAGS,
     POWERPEERS_NUMBERS,
+    validate_nextenergy_solar_bonus,
     validate_powerpeers,
     validate_supplier_contract,
 )
@@ -173,6 +175,8 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
             if self._pending_options.get(CONF_SELECTED_SUPPLIER) in CONTRACT_SUPPLIERS:
                 if data.get(CONF_SELECTED_SUPPLIER) != self._pending_options[CONF_SELECTED_SUPPLIER]:
                     self._pending_options.pop(CONF_SUPPLIER_CONTRACT_CONFIRMED, None)
+                    for flag in NEXTENERGY_SOLAR_BONUS_FLAGS:
+                        self._pending_options.pop(flag, None)
                 return await self.async_step_supplier_contract()
             if self._pending_options.get(CONF_SELECTED_SUPPLIER) == POWERPEERS:
                 if data.get(CONF_SELECTED_SUPPLIER) != POWERPEERS:
@@ -235,6 +239,8 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
                 errors["base"] = "invalid_supplier_contract"
             else:
                 self._pending_options = {**data, **user_input}
+                if data[CONF_SELECTED_SUPPLIER] == "nextenergy":
+                    return await self.async_step_nextenergy_solar_bonus()
                 return await self.async_step_smart_setup()
         confirmed = data.get(CONF_SUPPLIER_CONTRACT_CONFIRMED) is True
         values = {key: data[key] for key in (*POWERPEERS_NUMBERS, *POWERPEERS_FLAGS)
@@ -255,6 +261,27 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
                 "supplier": CONTRACT_SUPPLIERS[data[CONF_SELECTED_SUPPLIER]],
                 "source_url": CONTRACT_CATALOG[data[CONF_SELECTED_SUPPLIER]].source_url,
             },
+        )
+
+    async def async_step_nextenergy_solar_bonus(self, user_input=None):
+        """Explicit, default-off marginal bonus with customer-confirmed scope."""
+        errors = {}
+        data = self._pending_options
+        if user_input is not None:
+            proposed = {**data, **{key: user_input.get(key, False) for key in NEXTENERGY_SOLAR_BONUS_FLAGS}}
+            try:
+                validate_nextenergy_solar_bonus(proposed)
+            except ValueError:
+                errors["base"] = "invalid_nextenergy_solar_bonus"
+            else:
+                self._pending_options = proposed
+                return await self.async_step_smart_setup()
+        values = {**data, **(user_input or {})}
+        return self.async_show_form(
+            step_id="nextenergy_solar_bonus",
+            data_schema=vol.Schema({vol.Optional(key, default=values.get(key, False)): bool
+                                    for key in NEXTENERGY_SOLAR_BONUS_FLAGS}),
+            errors=errors,
         )
 
     async def async_step_supplier_summary(self, user_input: dict[str, Any] | None = None) -> FlowResult:

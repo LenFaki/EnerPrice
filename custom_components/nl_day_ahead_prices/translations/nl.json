@@ -125,7 +125,7 @@
       },
       "supplier_contract": {
         "title": "Leverancierscontract",
-        "description": "Vul de bedragen en btw-keuzes uit je eigen {supplier}-contract in. Er zijn geen standaardbedragen. Een vaste extra terugleververgoeding vul je als negatieve verkoopvergoeding in. Controleer in het vorige scherm ook de prijsresolutie: automatisch gebruikt de gecontroleerde standaard van deze leverancier; je kunt uur- of kwartierprijzen zelf kiezen. Dit zijn basisramingen per interval. Jaarlijks salderen, maandminima, maandelijkse nulgrenzen, staffels, actievoordelen, zonnebonussen en batterijhandel tellen niet mee. Vanaf 2027 is de marktcomponent voor teruglevering exclusief btw. Alleen bij NextEnergy wordt het bevestigde minimum per interval voor 2027–2029 toegepast; de verkoopvergoeding kan dit minimum niet verlagen. Dit veronderstelt dat zowel afname als teruglevering bij NextEnergy zijn ondergebracht. Andere leveranciersspecifieke minimumformules zijn geen onderdeel van de basisraming. Bron voor het product: {source_url}.",
+        "description": "Vul de bedragen en btw-keuzes uit je eigen {supplier}-contract in. Er zijn geen standaardbedragen. Een vaste extra terugleververgoeding vul je als negatieve verkoopvergoeding in. Controleer in het vorige scherm ook de prijsresolutie: automatisch gebruikt de gecontroleerde standaard van deze leverancier; je kunt uur- of kwartierprijzen zelf kiezen. Dit zijn basisramingen per interval. Jaarlijks salderen, maandminima, maandelijkse nulgrenzen, staffels, actievoordelen, zonnebonussen en batterijhandel tellen niet mee, behalve de optionele NextEnergy-bonus in de volgende stap. Vanaf 2027 is de marktcomponent voor teruglevering exclusief btw. Alleen bij NextEnergy wordt het bevestigde minimum per interval voor 2027–2029 toegepast; de verkoopvergoeding kan dit minimum niet verlagen. Dit veronderstelt dat zowel afname als teruglevering bij NextEnergy zijn ondergebracht. Andere leveranciersspecifieke minimumformules zijn geen onderdeel van de basisraming. Bron voor het product: {source_url}.",
         "data": {
           "custom_monthly_fee_electricity": "Vaste stroomkosten per maand (incl. btw, uit eigen contract)",
           "custom_purchase_fee_electricity": "Inkoopvergoeding stroom",
@@ -134,6 +134,15 @@
           "custom_sell_fee_includes_vat": "Verkoopvergoeding is inclusief btw",
           "custom_sell_market_price_includes_vat": "Marktdeel teruglevering vóór 2027 inclusief btw (controleer contract)",
           "supplier_contract_confirmed": "Ik heb mijn contractbedragen en btw-keuzes gecontroleerd en begrijp de grenzen van de basisraming"
+        }
+      },
+      "nextenergy_solar_bonus": {
+        "title": "NextEnergy Zonnebonus",
+        "description": "Standaard uit. Dit wijzigt alleen de EnerPrice-raming en activeert geen contract bij NextEnergy. Bij een passend contract telt 50% van de positieve kale EPEX-beursprijs extra mee tussen 06:00 en 22:00 Nederlandse tijd, na de basisvergoeding en eventuele minimumregel. Geen bonus over belastingen of vergoedingen. Deze optie ondersteunt alleen aansluitingen met zonnepanelen zonder batterij/V2G/wind. Tot eind 2026 geldt normaal 6.000 kWh per contractjaar; vanaf 2027 het contractmaximum, normaal EUR 75 en zo nodig naar rato. EnerPrice meet de gebruikte jaarbonus niet: dit is een marginale prijsraming zolang ruimte over is, geen gegarandeerde jaaropbrengst. Bevestig je recht en resterende ruimte. Zet de optie uit wanneer de limiet bereikt is of je recht vervalt. Voor een basisraming laat je de optie uit.",
+        "data": {
+          "nextenergy_solar_bonus_enabled": "Mijn contract heeft de 50% Zonnebonus: meenemen in de raming",
+          "nextenergy_solar_bonus_solar_only": "Alleen zonnepanelen; geen thuisbatterij, V2G of windturbine op deze aansluiting",
+          "nextenergy_solar_bonus_budget_available": "Ik heb gecontroleerd dat er nog bonusruimte is in mijn contractjaar"
         }
       }
     },
@@ -155,7 +164,8 @@
       "unsupported_market": "Kies NL of BE.",
       "belgium_eur_only": "Belgische marktprijzen zijn alleen beschikbaar in EUR.",
       "invalid_powerpeers_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze hebt gecontroleerd.",
-      "invalid_supplier_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze gecontroleerd hebt."
+      "invalid_supplier_contract": "Vul alle contractbedragen en btw-keuzes in en bevestig dat je ze gecontroleerd hebt.",
+      "invalid_nextenergy_solar_bonus": "Bevestig voor de bonus zowel de zonnepanelensituatie als beschikbare bonusruimte, of schakel de bonus uit."
     }
   },
   "selector": {

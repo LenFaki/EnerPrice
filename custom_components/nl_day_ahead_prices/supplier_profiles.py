@@ -54,6 +54,9 @@ class SupplierProfile:
     registry_revision: int | None = None
     tariff_registry_mode: str = "automatic"
     sell_market_price_includes_vat: bool = True
+    nextenergy_solar_bonus_enabled: bool = False
+    nextenergy_solar_bonus_solar_only: bool = False
+    nextenergy_solar_bonus_budget_available: bool = False
 
     def __post_init__(self) -> None:
         """Populate v2 aliases for profiles constructed with the v1 schema."""
@@ -177,6 +180,9 @@ def normalize_supplier_profile(profile: dict[str, Any], key: str = "custom") -> 
         imbalance_fee=imbalance_fee,
         notes=str(notes) if notes is not None else None,
         sell_market_price_includes_vat=sell_market_price_includes_vat,
+        nextenergy_solar_bonus_enabled=profile.get("nextenergy_solar_bonus_enabled") is True,
+        nextenergy_solar_bonus_solar_only=profile.get("nextenergy_solar_bonus_solar_only") is True,
+        nextenergy_solar_bonus_budget_available=profile.get("nextenergy_solar_bonus_budget_available") is True,
     )
 
 
@@ -207,6 +213,9 @@ def supplier_profile_to_dict(profile: SupplierProfile) -> dict[str, Any]:
         "feed_in_fee": profile.feed_in_fee,
         "imbalance_fee": profile.imbalance_fee,
         "notes": profile.notes,
+        "nextenergy_solar_bonus_enabled": profile.nextenergy_solar_bonus_enabled,
+        "nextenergy_solar_bonus_solar_only": profile.nextenergy_solar_bonus_solar_only,
+        "nextenergy_solar_bonus_budget_available": profile.nextenergy_solar_bonus_budget_available,
     }
 
 

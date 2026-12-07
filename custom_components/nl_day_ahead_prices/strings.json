@@ -125,7 +125,7 @@
       },
       "supplier_contract": {
         "title": "Supplier contract",
-        "description": "Enter amounts and VAT choices from your own {supplier} contract. No amounts are assumed. Enter a fixed export credit as a negative selling fee. Also check price resolution in the previous screen: auto uses this supplier's reviewed default; you can explicitly choose hourly or quarter-hourly prices. These are base interval estimates. Annual netting, monthly minima/zero floors, tiered charges, promotions, solar bonuses and battery trading are excluded. From 2027 the export market component excludes VAT. Only NextEnergy applies its confirmed 2027–2029 interval minimum; the selling fee cannot reduce it. This assumes both supply and export agreements are with NextEnergy. Other supplier-specific minimum formulas are outside the base estimate. Product source: {source_url}.",
+        "description": "Enter amounts and VAT choices from your own {supplier} contract. No amounts are assumed. Enter a fixed export credit as a negative selling fee. Also check price resolution in the previous screen: auto uses this supplier's reviewed default; you can explicitly choose hourly or quarter-hourly prices. These are base interval estimates. Annual netting, monthly minima/zero floors, tiered charges, promotions, solar bonuses and battery trading are excluded, except the optional NextEnergy bonus in the next step. From 2027 the export market component excludes VAT. Only NextEnergy applies its confirmed 2027–2029 interval minimum; the selling fee cannot reduce it. This assumes both supply and export agreements are with NextEnergy. Other supplier-specific minimum formulas are outside the base estimate. Product source: {source_url}.",
         "data": {
           "custom_monthly_fee_electricity": "Monthly electricity charge (including VAT, from your contract)",
           "custom_purchase_fee_electricity": "Electricity purchase fee",
@@ -134,6 +134,15 @@
           "custom_sell_fee_includes_vat": "Sell fee includes VAT",
           "custom_sell_market_price_includes_vat": "Export market component before 2027 includes VAT (check contract)",
           "supplier_contract_confirmed": "I checked my contract amounts and VAT choices and understand the base estimate limits"
+        }
+      },
+      "nextenergy_solar_bonus": {
+        "title": "NextEnergy solar bonus",
+        "description": "Off by default. This changes only the EnerPrice estimate and does not activate a NextEnergy contract. With an eligible contract, add 50% of the positive bare EPEX price between 06:00 and 22:00 Netherlands time, after the base price and any minimum rule. No bonus on taxes or fees. This option supports solar-only connections without a battery/V2G/wind turbine. Through 2026 the usual limit is 6,000 kWh per contract year; from 2027 the contract maximum applies, normally EUR 75 and prorated where needed. EnerPrice does not meter used annual bonus: this is a marginal price estimate while quota remains, not guaranteed annual revenue. Confirm eligibility and remaining quota. Disable it when the limit is reached or eligibility changes. Leave disabled for a base estimate.",
+        "data": {
+          "nextenergy_solar_bonus_enabled": "My contract includes the 50% solar bonus: include in estimates",
+          "nextenergy_solar_bonus_solar_only": "Solar panels only; no home battery, V2G or wind turbine at this connection",
+          "nextenergy_solar_bonus_budget_available": "I checked that bonus quota remains in my contract year"
         }
       }
     },
@@ -155,7 +164,8 @@
       "unsupported_market": "Choose NL or BE.",
       "belgium_eur_only": "Belgian wholesale prices are available in EUR only.",
       "invalid_powerpeers_contract": "Enter every contract amount and VAT choice, and confirm that you checked them.",
-      "invalid_supplier_contract": "Enter every contract amount and VAT choice, and confirm that you checked them."
+      "invalid_supplier_contract": "Enter every contract amount and VAT choice, and confirm that you checked them.",
+      "invalid_nextenergy_solar_bonus": "Confirm both solar-only eligibility and available bonus quota, or disable the bonus."
     }
   },
   "selector": {

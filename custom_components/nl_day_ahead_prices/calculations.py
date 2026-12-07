@@ -15,7 +15,7 @@ from .contract_pricing import (
 from .models import PriceEntry
 from .supplier_profiles import SupplierProfile
 from .supplier_profiles import normalize_supplier_profile as _normalize_supplier_profile
-from .supplier_registry import get_supplier_tariff, market_date
+from .supplier_registry import MARKET_TIMEZONE, get_supplier_tariff, market_date
 
 
 def all_in_entries_for_supplier(
@@ -71,8 +71,28 @@ def export_entries_for_supplier(
             price = calculate_sell_price(item.price, profiles[day], vat)
         else:
             price = calculate_sell_market_price(item.price, profiles[day], vat)
+        # Product conditions 10.2/10.3/10.9: add 50% of positive EPEX,
+        # separately from selling fees and the 2027–2029 base-price minimum.
+        price += nextenergy_solar_bonus(item.price, profiles[day], item.time)
         result.append(PriceEntry(item.time, price))
     return result
+
+
+def nextenergy_solar_bonus(market_price, profile, timestamp):
+    """Marginal bonus estimate while customer-confirmed annual quota remains.
+
+    This does not allocate/settle the 2026 kWh or 2027 monetary annual cap.
+    No bonus is assumed for other contracts, non-solar exports or unknown quota.
+    """
+    if (profile.key != "nextenergy" or market_price <= 0
+            or profile.nextenergy_solar_bonus_enabled is not True
+            or profile.nextenergy_solar_bonus_solar_only is not True
+            or profile.nextenergy_solar_bonus_budget_available is not True):
+        return 0.0
+    if timestamp.tzinfo is None:
+        raise ValueError("Solar bonus requires a timezone-aware timestamp")
+    local = timestamp.astimezone(MARKET_TIMEZONE)
+    return .5 * market_price if 6 <= local.hour < 22 else 0.0
 
 
 def calculate_supplier_fee(profile: SupplierProfile | dict[str, Any] | None, vat: float) -> float:

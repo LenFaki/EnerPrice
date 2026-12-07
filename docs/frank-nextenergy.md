@@ -6,15 +6,19 @@ Een positieve verkoopvergoeding wordt afgetrokken van de marktprijs. Een vaste e
 
 Automatisch gebruikt uurprijzen. Frank biedt ook kwartiercontracten: selecteer dan expliciet **kwartierprijzen** in het eerste scherm, passend bij je contract. NextEnergy beschrijft momenteel een uurprijs als gemiddelde van vier marktkwartieren.
 
+## Optionele NextEnergy Zonnebonus (volgende release)
+
+Er is een afzonderlijke, standaard uitgeschakelde optie voor de 50% Zonnebonus, uitsluitend met bevestigde zonnepanelengeschiktheid en resterende contractjaarruimte. Zie [instellen, tijdvenster en jaarlimieten](nextenergy-solar-bonus.md). Deze optie is nog niet beschikbaar in 2.7.5.
+
 ## Calculation scope
 
 Both suppliers have named choices with customer-confirmed contract inputs. The tariff registry cannot replace these amounts, including inside the isolated Daily Advisor worker. They do not require a supplier login or a jeroen.nl account.
 
 - Imports: market price including VAT + configured energy tax + confirmed purchase fee including VAT.
 - Frank export: market component minus confirmed selling fee; a negative fee adds a credit. The export market component excludes VAT from 2027. This is the base estimate: no conditional Smart Feed-in bonus or unconfirmed supplier-specific 2027 minimum formula is inferred.
-- NextEnergy export from 1 January 2027 through 31 December 2029: `max(market - selling_fee, 0.5 * (market + import_fee_excluding_VAT))`. The final tariff, including the selling fee, cannot fall below the minimum: the supplier reduces that fee when necessary. This assumes both your supply and export agreements are with NextEnergy. The market component excludes VAT. From 2030 the interval minimum expires. Before 2027 the confirmed market-VAT choice applies.
+- NextEnergy base export from 1 January 2027 through 31 December 2029: `max(market - selling_fee, 0.5 * (market + import_fee_excluding_VAT))`. The final tariff, including the selling fee, cannot fall below the minimum: the supplier reduces that fee when necessary. This assumes both your supply and export agreements are with NextEnergy. The market component excludes VAT. From 2030 the interval minimum expires. Before 2027 the confirmed market-VAT choice applies.
 
-These are interval estimates. Annual saldering, monthly settlement/zero floors, battery trading, conditional solar bonuses and personal contract-year caps are excluded. Negative interval estimates stay negative; a monthly zero floor must not be applied independently to every interval. Check your contract if you need invoice reconciliation or a different contract variant.
+These are interval estimates. Annual saldering, monthly settlement/zero floors, battery trading and automatic personal contract-year cap accounting are excluded. The optional NextEnergy marginal solar-bonus estimate is described above; other conditional bonuses are excluded. Negative interval estimates stay negative; a monthly zero floor must not be applied independently to every interval. Check your contract if you need invoice reconciliation or a different contract variant.
 
 ## Sources checked on 4 December 2026
 

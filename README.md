@@ -23,6 +23,8 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
+The optional [NextEnergy 50% solar bonus](docs/nextenergy-solar-bonus.md) is being prepared for the next release; it is not included in 2.7.5.
+
 **EnerPrice 2.7.5:** fewer repeated calculations in ordinary price sensors and
 more efficient tariff lookups, retaining the 29 supplier choices from 2.7.4.
 This does not establish the cause of any multi-second Home Assistant pauses.

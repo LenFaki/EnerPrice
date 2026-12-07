@@ -21,6 +21,11 @@ from .supplier_profiles import normalize_supplier_profile
 
 POWERPEERS = "powerpeers"
 CONF_SUPPLIER_CONTRACT_CONFIRMED = "supplier_contract_confirmed"
+NEXTENERGY_SOLAR_BONUS_FLAGS = (
+    "nextenergy_solar_bonus_enabled",
+    "nextenergy_solar_bonus_solar_only",
+    "nextenergy_solar_bonus_budget_available",
+)
 CONF_POWERPEERS_CONFIRMED = "powerpeers_contract_confirmed"
 POWERPEERS_NUMBERS = (
     CONF_CUSTOM_MONTHLY_FEE_ELECTRICITY, CONF_CUSTOM_PURCHASE_FEE_ELECTRICITY,
@@ -45,6 +50,18 @@ def validate_supplier_contract(options):
             raise ValueError(f"Invalid contract setting: {key}")
     if any(type(options.get(key)) is not bool for key in POWERPEERS_FLAGS):
         raise ValueError("Confirm your contract VAT treatment")
+    if options.get("selected_supplier") == "nextenergy":
+        validate_nextenergy_solar_bonus(options)
+
+
+def validate_nextenergy_solar_bonus(options):
+    """Bonus is opt-in and needs confirmed eligibility and remaining quota."""
+    if any(type(options.get(key, False)) is not bool for key in NEXTENERGY_SOLAR_BONUS_FLAGS):
+        raise ValueError("Invalid NextEnergy solar bonus setting")
+    if options.get(NEXTENERGY_SOLAR_BONUS_FLAGS[0], False) and not all(
+        options.get(key, False) for key in NEXTENERGY_SOLAR_BONUS_FLAGS[1:]
+    ):
+        raise ValueError("Confirm solar-only eligibility and available contract-year bonus quota")
 
 
 def supplier_contract_profile(options):
@@ -62,7 +79,8 @@ def supplier_contract_profile(options):
         "price_resolution": CONTRACT_CATALOG[key].resolution,
         "supports_quarter_hour_prices": key == "frank_energie" or CONTRACT_CATALOG[key].resolution == "quarter_hour",
         "source_url": CONTRACT_CATALOG[key].source_url,
-        "notes": "Customer-confirmed base interval estimate. Export fee is subtracted; a negative fee adds a credit. No conditional bonuses, battery settlement, annual netting, monthly minimum or zero floor are included. Only NextEnergy applies its documented 2027–2029 interval minimum here; other supplier-specific minimum formulas are not inferred. From 2027 the export market component excludes VAT. Public source explains the product, not verification of the customer's amounts.",
+        **{flag: key == "nextenergy" and options.get(flag, False) for flag in NEXTENERGY_SOLAR_BONUS_FLAGS},
+        "notes": "Customer-confirmed base interval estimate. Export fee is subtracted; a negative fee adds a credit. Except the explicitly enabled NextEnergy marginal solar bonus, no conditional bonuses, battery settlement, annual netting, monthly minimum or zero floor are included. Only NextEnergy applies its documented 2027–2029 interval minimum here; other supplier-specific minimum formulas are not inferred. From 2027 the export market component excludes VAT. Public source explains the product, not verification of the customer's amounts.",
     }, key)
     return replace(profile, registry_source="custom", source_type="manual")
 

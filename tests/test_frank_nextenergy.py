@@ -103,7 +103,7 @@ async def test_contract_flow_has_no_assumed_amounts_or_vat_and_requires_confirma
     invalid = await flow.async_step_supplier_contract({**contract(supplier), CONF_SUPPLIER_CONTRACT_CONFIRMED: False})
     assert invalid["errors"] == {"base": "invalid_supplier_contract"}
     valid = await flow.async_step_supplier_contract(contract(supplier))
-    assert valid["step_id"] == "smart_setup"
+    assert valid["step_id"] == ("nextenergy_solar_bonus" if supplier == "nextenergy" else "smart_setup")
     assert flow._pending_options[CONF_SUPPLIER_CONTRACT_CONFIRMED]
 
 

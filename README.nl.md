@@ -23,6 +23,8 @@ terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
 [Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
 [Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
+De optionele [NextEnergy 50% Zonnebonus](docs/nextenergy-solar-bonus.md) is in voorbereiding voor de volgende release; 2.7.5 bevat deze optie nog niet.
+
 **EnerPrice 2.7.5:** minder herhaalde berekeningen bij gewone prijssensoren en
 efficiëntere tariefopvragen, met behoud van de 29 leverancierskeuzes uit 2.7.4.
 De oorzaak van eventuele meersecondenpauzes in Home Assistant is hiermee nog niet bewezen.

@@ -150,11 +150,13 @@ def _requires_reload(previous: dict, current: dict) -> bool:
     from .contract_pricing import (
         CONF_POWERPEERS_CONFIRMED,
         CONF_SUPPLIER_CONTRACT_CONFIRMED,
+        NEXTENERGY_SOLAR_BONUS_FLAGS,
         POWERPEERS_FLAGS,
         POWERPEERS_NUMBERS,
     )
     pricing_keys = ("selected_supplier", "price_resolution", "energy_tax", "energy_tax_incl_vat", "vat",
-                    "custom_supplier_name", CONF_POWERPEERS_CONFIRMED, CONF_SUPPLIER_CONTRACT_CONFIRMED, *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS)
+                    "custom_supplier_name", CONF_POWERPEERS_CONFIRMED, CONF_SUPPLIER_CONTRACT_CONFIRMED,
+                    *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS, *NEXTENERGY_SOLAR_BONUS_FLAGS)
     if any(previous.get(key) != current.get(key) for key in pricing_keys):
         return True
     smart_listener_keys = (
