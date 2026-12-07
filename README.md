@@ -23,11 +23,11 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.4:** Frank Energie, NextEnergy and 15 additional supplier choices,
-with customer-confirmed contract fees, reviewed price intervals and documented calculation limits.
-[Supplier selection and setup](docs/supplier-selection-2026-12-04.md).
+**EnerPrice 2.7.5:** fewer repeated calculations in ordinary price sensors and
+more efficient tariff lookups, retaining the 29 supplier choices from 2.7.4.
+This does not establish the cause of any multi-second Home Assistant pauses.
 
-[Release notes](docs/releases/v2.7.4.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.5.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)

@@ -562,3 +562,68 @@ def test_expensive_attribute_payloads_are_shared_between_entities(sensor_module,
     rebuilt = sensor.extra_state_attributes
     assert rebuilt["cheapest_1_hour"] == first["cheapest_1_hour"]
     assert blocks.call_count == 2
+
+
+@pytest.mark.parametrize("minutes", [15, 60])
+@pytest.mark.parametrize("day", ["2026-09-08", "2026-10-25", "2026-03-29", "2026-12-31"])
+def test_ordinary_native_values_and_attributes_share_one_conversion(sensor_module, monkeypatch, minutes, day):
+    from dataclasses import replace
+
+    module = sensor_module
+    sensor = make_sensor(module, day_prices(day, minutes))
+    tomorrow = (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat()
+    sensor.coordinator.data.result.prices_tomorrow = [
+        replace(row, price=.2) for row in day_prices(tomorrow, minutes)
+    ]
+    now = sensor.coordinator.data.result.prices_today[0].time
+    monkeypatch.setattr(module.dt_util, "now", lambda: now)
+    functions = [module._average_today, module._average_tomorrow, module._lowest_today,
+                 module._highest_today, module._current_all_in, module._next_hour_all_in,
+                 module._average_all_in_today, module._lowest_all_in_today, module._highest_all_in_today]
+    # Public helper behavior is the reference; caching must preserve DST days,
+    # missing/extra intervals and dated tariffs at the local New Year boundary.
+    expected = [fn(sensor.coordinator.data, now, sensor.entry) for fn in functions]
+    cache = {}
+
+    def cached(key, factory):
+        if key not in cache:
+            cache[key] = factory()
+        return cache[key]
+
+    sensor.coordinator.cached_analysis = cached
+    convert = Mock(wraps=module.all_in_entries_for_supplier)
+    monkeypatch.setattr(module, "all_in_entries_for_supplier", convert)
+    for fn, value in zip(functions, expected, strict=True):
+        description = module.NLPriceSensorDescription(key=fn.__name__, value_fn=fn)
+        entity = module.NLDayAheadPriceSensor(sensor.coordinator, sensor.entry, description)
+        assert entity.native_value == pytest.approx(round(value, 6))
+        assert entity.extra_state_attributes["all_in_prices_today"]
+    convert.assert_called_once()
+    cache.clear()  # The real coordinator clears at interval/data/options/registry changes.
+    sensor.coordinator.data.result.prices_today = [
+        replace(row, price=row.price + .1) for row in sensor.coordinator.data.result.prices_today
+    ]
+    sensor.entity_description = module.NLPriceSensorDescription(key="current_all_in_price", value_fn=module._current_all_in)
+    assert sensor.native_value == pytest.approx(round(expected[4] + .121, 6))
+    assert convert.call_count == 2
+
+
+def test_cached_ordinary_prices_keep_live_current_interval_and_missing_tomorrow(sensor_module, monkeypatch):
+    module = sensor_module
+    prices = [PriceEntry(row.time, index * .01)
+              for index, row in enumerate(day_prices("2026-09-08", 15))]
+    sensor = make_sensor(module, prices)
+    cache = {}
+
+    def cached(key, factory):
+        if key not in cache:
+            cache[key] = factory()
+        return cache[key]
+
+    sensor.coordinator.cached_analysis = cached
+    sensor.entity_description = module.NLPriceSensorDescription(key="current_all_in_price", value_fn=module._current_all_in)
+    monkeypatch.setattr(module.dt_util, "now", lambda: prices[0].time)
+    first = sensor.native_value
+    monkeypatch.setattr(module.dt_util, "now", lambda: prices[1].time)
+    assert sensor.native_value == pytest.approx(first + .0121)
+    assert module._average_tomorrow(sensor.coordinator.data, prices[0].time, sensor.entry, sensor.coordinator) is None

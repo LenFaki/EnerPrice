@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.5 - 2026-12-07
+
+### Performance
+- Share the existing coordinator all-in price cache with ordinary current, average, minimum and maximum price sensor values and reuse day slices. Attributes reuse the selected supplier profile within the same coordinator cycle.
+- Resolve single-supplier tariff requests without constructing and copying unrelated supplier profiles; preserve legacy fallback, remote revision precedence, bundled mode, custom settings and dated tariffs.
+- Add regressions for shared conversions, fresh data, live current-interval selection, missing tomorrow prices, DST and local New Year transitions. These remove demonstrated redundant work; the sparse Home Assistant slow-state warnings alone do not establish the cause of the reported multi-second pauses.
+
 ## 2.7.4 - 2026-12-04
 
 ### Suppliers

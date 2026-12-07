@@ -125,21 +125,21 @@ def _next_hour(data: PriceData, now: datetime, entry: ConfigEntry) -> float | No
     return next_hour_price(data.result.prices, now)
 
 
-def _average_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return average_price(_all_in_entries(data, entry, data.result.prices_today))
+def _average_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return average_price(_cached_day_all_in_entries(coordinator, data, entry))
 
 
-def _average_tomorrow(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return average_price(_all_in_entries(data, entry, data.result.prices_tomorrow))
+def _average_tomorrow(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return average_price(_cached_day_all_in_entries(coordinator, data, entry, tomorrow=True))
 
 
-def _lowest_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    entry_data = lowest_price(_all_in_entries(data, entry, data.result.prices_today))
+def _lowest_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    entry_data = lowest_price(_cached_day_all_in_entries(coordinator, data, entry))
     return entry_data.price if entry_data else None
 
 
-def _highest_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    entry_data = highest_price(_all_in_entries(data, entry, data.result.prices_today))
+def _highest_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    entry_data = highest_price(_cached_day_all_in_entries(coordinator, data, entry))
     return entry_data.price if entry_data else None
 
 
@@ -153,24 +153,31 @@ def _highest_time_today(data: PriceData, now: datetime, entry: ConfigEntry) -> d
     return entry_data.time if entry_data else None
 
 
-def _current_all_in(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return current_price(_all_in_entries(data, entry), now)
+def _current_all_in(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return current_price(_cached_all_in_entries(coordinator, data, entry), now)
 
 
-def _next_hour_all_in(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return next_hour_price(_all_in_entries(data, entry), now)
+def _next_hour_all_in(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return next_hour_price(_cached_all_in_entries(coordinator, data, entry), now)
 
 
-def _average_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return _average_today(data, now, entry)
+def _average_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return _average_today(data, now, entry, coordinator)
 
 
-def _lowest_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return _lowest_today(data, now, entry)
+def _lowest_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return _lowest_today(data, now, entry, coordinator)
 
 
-def _highest_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry) -> float | None:
-    return _highest_today(data, now, entry)
+def _highest_all_in_today(data: PriceData, now: datetime, entry: ConfigEntry, coordinator=None) -> float | None:
+    return _highest_today(data, now, entry, coordinator)
+
+
+_SHARED_ALL_IN_VALUE_FUNCTIONS = frozenset({
+    _average_today, _average_tomorrow, _lowest_today, _highest_today,
+    _current_all_in, _next_hour_all_in, _average_all_in_today,
+    _lowest_all_in_today, _highest_all_in_today,
+})
 
 
 def _supplier_purchase_fee(data: PriceData, now: datetime, entry: ConfigEntry) -> float:
@@ -280,7 +287,7 @@ def _all_in_entries(data: PriceData, entry: ConfigEntry, prices: list | None = N
 
 
 def _cached_all_in_entries(
-    coordinator: NLDayAheadPricesCoordinator,
+    coordinator: NLDayAheadPricesCoordinator | None,
     data: PriceData,
     entry: ConfigEntry,
 ) -> list:
@@ -289,6 +296,19 @@ def _cached_all_in_entries(
     if cached_analysis is None:
         return _all_in_entries(data, entry)
     return cached_analysis("all_in_entries", lambda: _all_in_entries(data, entry))
+
+
+def _cached_day_all_in_entries(coordinator, data, entry, *, tomorrow=False):
+    """Share day slices as well as conversions across ordinary price entities."""
+    if getattr(coordinator, "cached_analysis", None) is None:
+        selected = data.result.prices_tomorrow if tomorrow else data.result.prices_today
+        return _all_in_entries(data, entry, selected)
+    prices = _cached_all_in_entries(coordinator, data, entry)
+    count = len(data.result.prices_today)
+    return _cached_value(
+        coordinator, "all_in_tomorrow" if tomorrow else "all_in_today",
+        lambda: prices[count:] if tomorrow else prices[:count],
+    )
 
 
 def _cached_sell_entries(
@@ -980,7 +1000,11 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
                     self.coordinator,
                 )
         else:
-            value = self.entity_description.value_fn(self.coordinator.data, dt_util.now(), self.entry)
+            value_fn = self.entity_description.value_fn
+            if value_fn in _SHARED_ALL_IN_VALUE_FUNCTIONS:
+                value = value_fn(self.coordinator.data, dt_util.now(), self.entry, self.coordinator)
+            else:
+                value = value_fn(self.coordinator.data, dt_util.now(), self.entry)
         return round(value, 6) if isinstance(value, float) else value
 
     @property
@@ -1009,7 +1033,9 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
                 "last_successful_update": data.last_successful_update.isoformat() if data.last_successful_update else None,
             })
             return {**attributes, **pricing_metadata(self.entry)}
-        supplier_profile = _selected_supplier_profile(self.entry)
+        supplier_profile = _cached_value(
+            self.coordinator, "selected_supplier_profile", lambda: _selected_supplier_profile(self.entry)
+        )
         all_in_entries = _cached_all_in_entries(self.coordinator, data, self.entry)
         today_count = len(data.result.prices_today)
         shared_price_attributes = _cached_value(
