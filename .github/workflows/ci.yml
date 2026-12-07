@@ -76,5 +76,5 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           # One-time recovery of the verified ZIP draft left by this exact push.
           # It cannot replay on later pushes; source/payload/tag/digest are checked.
-          RECOVER_DRAFT_RELEASE: ${{ github.event_name == 'push' && github.event.before == '7328bff48472493a54256e2ae2d98b86bb8721f5' && '469310522' || '' }}
+          RECOVER_DRAFT_RELEASE: ${{ github.event_name == 'push' && github.event.before == '142d4d2516bcf6cce1b39278b54cc179b87b55d7' && '472120580' || '' }}
         run: python scripts/release.py --publish

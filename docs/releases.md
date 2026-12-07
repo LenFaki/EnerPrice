@@ -139,10 +139,18 @@ The publisher lists drafts to resolve the exact tag/commit, then reads and
 publishes the matched release by its numeric ID. Asset checks still precede
 publication.
 
-The first ZIP draft, v2.7.3, was uploaded successfully but stopped at the former
-by-tag lookup. Its tag and asset are retained. The next tested main push has a
-one-time recovery condition tied to the exact failed source commit and release
-ID. Recovery verifies the existing tag, identical integration/HACS/license/notes
+The first ZIP draft, v2.7.3, stopped at the former by-tag lookup and was
+recovered without replacing its tag or asset. For newly created drafts, absence
+from the release collection is retried up to four reads with 2/4/8 second waits.
+Ambiguous matches, malformed IDs and conflicting targets still fail immediately;
+lookup retries never recreate a draft or upload an asset.
+
+The v2.7.5 draft uploaded its ZIP but the immediate collection lookup did not
+find the expected draft. Its failed main push is the source for an explicit
+one-time recovery condition tied to commit
+`142d4d2516bcf6cce1b39278b54cc179b87b55d7` and release ID `472120580`.
+The recovery push changes only release tooling, tests and these instructions.
+Recovery verifies the existing tag, identical integration/HACS/license/notes
 payload, draft identity, notes and asset digest before publishing that same
 draft. It never replaces an asset or moves a tag; the condition cannot activate
 on subsequent pushes. Normal unchanged-version merges still skip publication.

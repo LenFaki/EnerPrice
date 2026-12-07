@@ -191,6 +191,43 @@ def test_hacs_selects_the_exact_installation_asset():
     assert hacs["content_in_root"] is False
 
 
+def test_new_draft_lookup_tolerates_brief_collection_delay(monkeypatch):
+    draft = {"id": 123, "tag_name": "v2.7.5", "target_commitish": "a" * 40, "draft": True}
+    pages = iter([[], [], [draft]])
+    sleeps = []
+    calls = []
+    monkeypatch.setattr(release, "github_releases", lambda: next(pages))
+    monkeypatch.setattr(release.time, "sleep", sleeps.append)
+    monkeypatch.setattr(release, "run", lambda *args: calls.append(args) or json.dumps(draft))
+    assert release.draft_for_commit("v2.7.5", "a" * 40) == draft
+    assert sleeps == [2, 4]
+    assert calls == [("gh", "api", f"repos/{release.REPOSITORY}/releases/123")]
+
+
+def test_absent_draft_lookup_is_bounded_and_never_mutates(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr(release, "github_releases", lambda: [])
+    monkeypatch.setattr(release.time, "sleep", sleeps.append)
+    monkeypatch.setattr(release, "run", lambda *args: pytest.fail("Absent lookup must not publish or create"))
+    with pytest.raises(ValueError):
+        release.draft_for_commit("v2.7.5", "a" * 40)
+    assert sleeps == [2, 4, 8]
+
+
+@pytest.mark.parametrize("broken", ["target", "duplicate", "id"])
+def test_conflicting_draft_fails_immediately_without_retry_or_mutation(monkeypatch, broken):
+    draft = {"id": 123, "tag_name": "v2.7.5", "target_commitish": "a" * 40, "draft": True}
+    if broken == "target":
+        draft["target_commitish"] = "b" * 40
+    elif broken == "id":
+        draft["id"] = "123"
+    monkeypatch.setattr(release, "github_releases", lambda: [draft, draft] if broken == "duplicate" else [draft])
+    monkeypatch.setattr(release.time, "sleep", lambda seconds: pytest.fail("Conflict must not be retried"))
+    monkeypatch.setattr(release, "run", lambda *args: pytest.fail("Conflict must not mutate release"))
+    with pytest.raises(ValueError):
+        release.draft_for_commit("v2.7.5", "a" * 40)
+
+
 @pytest.mark.parametrize("broken", [None, "tag", "payload", "notes", "digest", "target", "public"])
 def test_explicit_recovery_requires_unchanged_payload_and_verified_upload(monkeypatch, broken):
     calls = []
