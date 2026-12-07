@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.6 - 2026-12-07
 
 ### NextEnergy
 - Add a default-off 50% solar-bonus option for customer-confirmed solar-only contracts while contract-year quota remains. Apply 50% of positive bare EPEX prices only between 06:00 and 22:00 Europe/Amsterdam, separately from fees and the 2027–2029 base-price minimum.

@@ -8,7 +8,7 @@ Automatisch gebruikt uurprijzen. Frank biedt ook kwartiercontracten: selecteer d
 
 ## Optionele NextEnergy Zonnebonus (volgende release)
 
-Er is een afzonderlijke, standaard uitgeschakelde optie voor de 50% Zonnebonus, uitsluitend met bevestigde zonnepanelengeschiktheid en resterende contractjaarruimte. Zie [instellen, tijdvenster en jaarlimieten](nextenergy-solar-bonus.md). Deze optie is nog niet beschikbaar in 2.7.5.
+Er is een afzonderlijke, standaard uitgeschakelde optie voor de 50% Zonnebonus, uitsluitend met bevestigde zonnepanelengeschiktheid en resterende contractjaarruimte. Zie [instellen, tijdvenster en jaarlimieten](nextenergy-solar-bonus.md). Beschikbaar vanaf EnerPrice 2.7.6.
 
 ## Calculation scope
 

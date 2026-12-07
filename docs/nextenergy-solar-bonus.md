@@ -1,6 +1,6 @@
 # NextEnergy 50% Zonnebonus / solar bonus
 
-This option is prepared for the next release; it is not included in 2.7.5. Existing configurations keep the base export estimate unless the user opts in.
+Available from EnerPrice 2.7.6. Existing configurations keep the base export estimate unless the user opts in.
 
 ## Instellen
 
