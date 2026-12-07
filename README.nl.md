@@ -1,10 +1,27 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LenFaki/EnerPrice/main/brand/enerprice-header-nl.png" alt="EnerPrice - Dynamische energieprijzen voor Home Assistant" width="100%">
+  <img src="https://raw.githubusercontent.com/LenFaki/EnerPrice/main/brand/enerprice-header-nl.png" alt="EnerPrice — Be wise. Use EnerPrice. — Grote Nederlandse dynamische stroomaanbieders, samen in EnerPrice" width="100%">
 </p>
+
+<p align="center"><strong>Be wise. Use EnerPrice.</strong></p>
 
 # EnerPrice
 
 **Taal:** [English](README.md) | Nederlands
+
+## Grote Nederlandse dynamische stroomaanbieders, samen in EnerPrice
+
+**29 leverancierskeuzes in één Home Assistant-integratie.** Van ANWB Energie,
+BudgetEnergie, Coolblue Energie, Eneco, Energiedirect, ENGIE en Essent tot
+Frank Energie, NextEnergy, Tibber, Vattenfall en Zonneplan: gebruik dezelfde
+prijsinzichten, verbruiksplanning en energieadviezen bij jouw leverancier.
+
+Kies een van de **11 standaardprofielen** of een van de **18 keuzes met eigen
+contractgegevens**. Bij een eigen contract bevestig je zelf de actuele bedragen
+en btw-keuzes; controleer ook uur- of kwartierprijzen. All-inprijzen en
+terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
+
+[Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
+[Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
 **EnerPrice 2.7.4:** Frank Energie, NextEnergy en 15 aanvullende leverancierskeuzes,
 met eigen contractbedragen, gecontroleerde prijsintervallen en duidelijke rekenregels.

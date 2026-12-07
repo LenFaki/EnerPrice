@@ -1,10 +1,27 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LenFaki/EnerPrice/main/brand/enerprice-header-en.png" alt="EnerPrice - Dynamic Energy Prices for Home Assistant" width="100%">
+  <img src="https://raw.githubusercontent.com/LenFaki/EnerPrice/main/brand/enerprice-header-en.png" alt="EnerPrice — Be wise. Use EnerPrice. — Major Dutch dynamic electricity suppliers, together in EnerPrice" width="100%">
 </p>
+
+<p align="center"><strong>Be wise. Use EnerPrice.</strong></p>
 
 # EnerPrice
 
 **Language:** English | [Nederlands](README.nl.md)
+
+## Major Dutch dynamic electricity suppliers, together in EnerPrice
+
+**29 supplier choices in one Home Assistant integration.** From ANWB Energie,
+BudgetEnergie, Coolblue Energie, Eneco, Energiedirect, ENGIE and Essent to
+Frank Energie, NextEnergy, Tibber, Vattenfall and Zonneplan: use the same
+price insights, consumption planning and energy advice with your supplier.
+
+Choose one of **11 preset tariff profiles** or **18 own-contract choices**.
+For an own-contract choice, confirm your current fees and VAT settings;
+also check hourly or quarter-hourly settlement. All-in prices and export
+revenue are estimates within the supported calculation rules.
+
+[All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
+[Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
 **EnerPrice 2.7.4:** Frank Energie, NextEnergy and 15 additional supplier choices,
 with customer-confirmed contract fees, reviewed price intervals and documented calculation limits.
@@ -30,9 +47,6 @@ dynamic electricity contracts and Belgian wholesale electricity prices.
 Previously known as **NL Day Ahead Prices**, EnerPrice provides day-ahead
 electricity prices, quarter-hour prices, supplier-specific all-in tariffs,
 price analysis, best periods, trends, forecasts and energy advice.
-
-Slimme day-ahead stroomprijzen, all-in tarieven, kwartierprijzen, analyses en
-energieadvies voor Home Assistant.
 
 ## Powerpeers and Belgium (v2.7)
 
