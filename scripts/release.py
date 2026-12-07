@@ -16,6 +16,7 @@ import re
 import stat
 import subprocess
 import tempfile
+import time
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -156,12 +157,19 @@ def github_releases() -> list[dict[str, Any]]:
 
 
 def draft_for_commit(tag: str, sha: str) -> dict[str, Any]:
-    matches = [item for item in github_releases()
-               if item.get("tag_name") == tag and item.get("draft") is True
-               and item.get("target_commitish") == sha]
-    if len(matches) != 1 or type(matches[0].get("id")) is not int:
-        raise ValueError("Expected exactly one draft for the tested commit")
-    return json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/{matches[0]['id']}"))
+    # A just-created draft may not appear in the collection immediately. Retry
+    # only absence, never ambiguity or a conflicting target; do not create again.
+    for attempt in range(4):
+        matches = [item for item in github_releases()
+                   if item.get("tag_name") == tag and item.get("draft") is True]
+        if matches:
+            if (len(matches) != 1 or type(matches[0].get("id")) is not int
+                    or matches[0].get("target_commitish") != sha):
+                raise ValueError("Expected exactly one draft for the tested commit")
+            return json.loads(run("gh", "api", f"repos/{REPOSITORY}/releases/{matches[0]['id']}"))
+        if attempt < 3:
+            time.sleep(2 ** (attempt + 1))
+    raise ValueError("Expected exactly one draft for the tested commit")
 
 
 def publish_verified_draft(draft: dict[str, Any], asset: Path, tag: str, sha: str, stable: bool) -> None:
