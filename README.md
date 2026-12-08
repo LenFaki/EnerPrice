@@ -23,11 +23,11 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.6:** optional [NextEnergy 50% solar bonus](docs/nextenergy-solar-bonus.md),
-off by default. Confirm your contract eligibility, solar-only connection and remaining
-bonus quota before enabling. Annual quota is not tracked automatically.
+**EnerPrice 2.7.7:** earlier checks for complete tomorrow prices, with additional
+provider fallback while tomorrow is missing. Also includes optional AI skills
+for installation, sensor selection and ApexCharts, installed separately from HACS.
 
-[Release notes](docs/releases/v2.7.6.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.7.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -344,7 +344,7 @@ The config flow defaults to:
 
 The integration uses Home Assistant's shared `aiohttp` websession, modern async config entries, options flow, and a `DataUpdateCoordinator`. API requests run in the background and do not block startup. Regular API refreshes run hourly at minute 7; interval-boundary entity updates do not request new data.
 
-**Next release (not included in 2.7.6):** from 12:00 to midnight Netherlands time, check every five minutes while a complete tomorrow series is missing, and try the next enabled provider even if the primary already has today prices. Extra checks stop once tomorrow is complete. See [publication timing and limitations](docs/tomorrow-price-publication.md).
+**From v2.7.7:** from 12:00 to midnight Netherlands time, check every five minutes while a complete tomorrow series is missing, and try the next enabled provider even if the primary already has today prices. Extra checks stop once tomorrow is complete. See [publication timing and limitations](docs/tomorrow-price-publication.md).
 
 Tomorrow prices are optional. Before publication, valid today prices remain
 available. If all providers fail after midnight, cached tomorrow intervals are

@@ -1,6 +1,6 @@
 # Morgenprijzen eerder ophalen / Earlier tomorrow prices
 
-In voorbereiding voor de volgende release; niet aanwezig in 2.7.6.
+Beschikbaar vanaf EnerPrice 2.7.7.
 
 ## Nederlands
 
@@ -18,7 +18,7 @@ Er is geen garantie op prijzen om 13:00 of binnen exact vijf minuten. Publicatie
 
 ## English
 
-Prepared for the next release, not included in 2.7.6. Keep the hourly API refresh at minute 7 and add five-minute checks (minutes 2, 7, 12, …, 57) from noon until midnight Europe/Amsterdam while a complete next-day series is missing. Extra checks stop after publication; interval-boundary state updates remain local.
+Available from EnerPrice 2.7.7. Keep the hourly API refresh at minute 7 and add five-minute checks (minutes 2, 7, 12, …, 57) from noon until midnight Europe/Amsterdam while a complete next-day series is missing. Extra checks stop after publication; interval-boundary state updates remain local.
 
 After noon, continue to the next enabled provider even when the preferred provider already supplies today prices. Select a whole provider snapshot with a complete tomorrow, keeping source attribution and raw resolution consistent. If none has a complete tomorrow, retain the first usable today. ENTSO-E remains opt-in; Enever is not used. Incomplete, duplicate, wrong-date or invalid next-day series are withheld. Validate full hourly/quarter-hour coverage across 23/24/25-hour DST days. Secondary errors while today remains usable are debug-only.
 

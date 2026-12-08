@@ -23,11 +23,11 @@ terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
 [Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
 [Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.6:** optionele [NextEnergy 50% Zonnebonus](docs/nextenergy-solar-bonus.md),
-standaard uitgeschakeld. Bevestig je contractrecht, aansluiting met alleen zonnepanelen
-en resterende bonusruimte voordat je deze inschakelt. De jaarlimiet wordt niet automatisch bijgehouden.
+**EnerPrice 2.7.7:** sneller controleren op volledige morgenprijzen, met extra
+bronfallback zolang morgen ontbreekt. Ook beschikbaar: optionele AI-skills voor
+installatie, sensorselectie en ApexCharts, apart te installeren buiten HACS.
 
-[Releasenotities](docs/releases/v2.7.6.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.7.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -295,7 +295,7 @@ Reguliere API-updates vinden ieder uur rond minuut 7 plaats. Updates op
 kwartiergrenzen kunnen de sensorstatus verversen zonder opnieuw marktdata op te
 halen.
 
-**Volgende release (nog niet in 2.7.6):** vanaf 12:00 tot middernacht Nederlandse tijd iedere vijf minuten controleren zolang een volledige morgenreeks ontbreekt. Ook de volgende ingeschakelde bron wordt geprobeerd als de eerste al vandaagprijzen heeft. De extra controles stoppen zodra morgen compleet is. Zie [publicatiemomenten en beperkingen](docs/tomorrow-price-publication.md).
+**Vanaf v2.7.7:** vanaf 12:00 tot middernacht Nederlandse tijd iedere vijf minuten controleren zolang een volledige morgenreeks ontbreekt. Ook de volgende ingeschakelde bron wordt geprobeerd als de eerste al vandaagprijzen heeft. De extra controles stoppen zodra morgen compleet is. Zie [publicatiemomenten en beperkingen](docs/tomorrow-price-publication.md).
 
 Prijzen voor morgen zijn optioneel. Zolang die nog niet zijn gepubliceerd
 blijven geldige prijzen voor vandaag beschikbaar. Geldige cachegegevens kunnen
