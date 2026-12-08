@@ -49,12 +49,14 @@ from .price_resolution import (
     normalize_price_resolution,
 )
 from .providers import (
+    AMSTERDAM_TZ,
     BasePriceProvider,
     EnergyChartsProvider,
     EntsoeProvider,
     NordPoolProvider,
     ProviderError,
     async_fetch_with_fallback,
+    has_complete_day,
 )
 from .supplier_registry import get_supplier_profiles, supplier_update_mode
 
@@ -85,7 +87,7 @@ class NLDayAheadPricesCoordinator(DataUpdateCoordinator[PriceData]):
     async def async_start(self) -> None:
         """Start exact interval-boundary state updates without an API fetch."""
         self._remove_refresh_listener = async_track_utc_time_change(
-            self.hass, self._async_scheduled_refresh, minute=7, second=0
+            self.hass, self._async_scheduled_refresh, minute=list(range(2, 60, 5)), second=0
         )
         resolution = self._effective_price_resolution(self._requested_price_resolution(), dt_util.now())
         minute = [0, 15, 30, 45] if resolution == "quarter_hour" else 0
@@ -94,7 +96,14 @@ class NLDayAheadPricesCoordinator(DataUpdateCoordinator[PriceData]):
         )
 
     async def _async_scheduled_refresh(self, now: datetime) -> None:
-        await self.async_request_refresh()
+        local_now = now.astimezone(AMSTERDAM_TZ)
+        tomorrow = local_now.date() + timedelta(days=1)
+        data = getattr(self, "data", None)
+        missing_tomorrow = data is None or not has_complete_day(
+            data.result.source_prices_tomorrow, tomorrow, resolution=data.result.raw_price_resolution,
+        )
+        if now.minute == 7 or (local_now.hour >= 12 and missing_tomorrow):
+            await self.async_request_refresh()
 
     def registry_updated(self) -> None:
         """Recompute from source intervals, without a market-price API request."""
@@ -148,7 +157,9 @@ class NLDayAheadPricesCoordinator(DataUpdateCoordinator[PriceData]):
         tomorrow = today + timedelta(days=1)
         providers = self._providers()
         try:
-            result, fallback_used, errors = await async_fetch_with_fallback(providers, today, tomorrow)
+            result, fallback_used, errors = await async_fetch_with_fallback(
+                providers, today, tomorrow, seek_tomorrow=now.astimezone(AMSTERDAM_TZ).hour >= 12,
+            )
         except ProviderError as err:
             self.fetch_diagnostics = {"today_fetch_status": "failed", "tomorrow_fetch_status": "unknown", "provider_errors": err.errors, "cache_status": "cache_unavailable", "tomorrow_prices_expected_later": True}
             cached = await self._async_load_cached()
