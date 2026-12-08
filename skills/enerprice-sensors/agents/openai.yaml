@@ -1,0 +1,4 @@
+interface:
+  display_name: "EnerPrice sensoren"
+  short_description: "Kies passende prijs-, P1-, gas- en zonnesensoren"
+  default_prompt: "Gebruik $enerprice-sensors om te bepalen welke sensoren ik voor mijn EnerPrice-advies nodig heb."

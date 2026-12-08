@@ -288,6 +288,10 @@ releases page.
 Maintainers: see [the release workflow](docs/releases.md) for automatic releases
 after successful main CI, version-bump requirements and manual recovery.
 
+## AI help
+
+Optional [EnerPrice AI skills](docs/ai-skills.md) cover HACS installation, sensor selection and ApexCharts. They provide documentation-based guidance without Home Assistant access. Skills are installed separately in a compatible AI assistant; HACS does not install them.
+
 ## Installation
 
 ### HACS

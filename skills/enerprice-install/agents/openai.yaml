@@ -1,0 +1,4 @@
+interface:
+  display_name: "EnerPrice installeren"
+  short_description: "Hulp bij HACS-installatie en eerste configuratie"
+  default_prompt: "Gebruik $enerprice-install om mij te helpen EnerPrice via HACS te installeren."
