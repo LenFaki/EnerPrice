@@ -785,6 +785,9 @@
           "incomplete": "Incomplete",
           "storage_error": "Storage error"
         }
+      },
+      "external_all_in_price": {
+        "name": "All-in price for external integrations"
       }
     },
     "binary_sensor": {

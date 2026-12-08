@@ -31,6 +31,10 @@ def sensor_module(monkeypatch):
         def __init__(self, coordinator):
             self.coordinator = coordinator
 
+        @property
+        def available(self):
+            return self.coordinator.last_update_success
+
     description = make_dataclass("SensorEntityDescription", [
         (key, object, None) for key in (
             "key", "translation_key", "native_unit_of_measurement", "device_class",

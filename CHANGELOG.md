@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### External integration pricing
+- Add a default-enabled NL import all-in price sensor exposing timestamped `prices_today` and `prices_tomorrow` arrays for ENTSO-E-format consumers such as Omnibattery. Share existing supplier conversion/cache; keep ordinary sensors and market-price attributes unchanged.
+- Preserve EUR/kWh, VAT/fee basis, zero/negative prices, effective resolution and timezone offsets. Return empty tomorrow arrays before complete publication and withhold curves for an incomplete today or unavailable sensor; select actual market dates through midnight, identify usable cache fallback and exclude the arrays from recorder history.
+- Add bilingual setup, validation and troubleshooting instructions, distinguish import from export valuation, and document the inspected Omnibattery parser's timezone limitation. No new API requests or battery control.
+
 ## 2.7.8 - 2026-12-08
 
 ### Forecast freshness

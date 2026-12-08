@@ -288,6 +288,8 @@ releases page.
 Maintainers: see [the release workflow](docs/releases.md) for automatic releases
 after successful main CI, version-bump requirements and manual recovery.
 
+**Next release (not in v2.7.8):** a separate [external all-in price feed](docs/external-price-feed.md) supplies `prices_today` / `prices_tomorrow` for consumers such as Omnibattery, with configuration steps and consumer limitations.
+
 ## AI help
 
 Optional [EnerPrice AI skills](docs/ai-skills.md) cover HACS installation, sensor selection and ApexCharts. They provide documentation-based guidance without Home Assistant access. Skills are installed separately in a compatible AI assistant; HACS does not install them.

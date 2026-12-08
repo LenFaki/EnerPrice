@@ -234,6 +234,8 @@ je gegenereerde YAML activeert.
 - Nieuwe geavanceerde entiteiten zijn waar passend standaard uitgeschakeld.
 - Leveranciersprofielen uit het oudere schema worden in het geheugen gemigreerd.
 
+**Volgende release (niet in v2.7.8):** een aparte [all-inprijsentiteit voor externe integraties](docs/external-price-feed.md) levert `prices_today` / `prices_tomorrow` voor bijvoorbeeld Omnibattery, met instelstappen en uitleg van beperkingen.
+
 ## AI-hulp
 
 Optionele [EnerPrice AI-skills](docs/ai-skills.md) helpen bij HACS-installatie, sensorselectie en ApexCharts. Ze geven uitleg op basis van documentatie, zonder toegang tot Home Assistant. Je installeert ze apart in een geschikte AI-assistent; HACS installeert ze niet.
