@@ -99,12 +99,12 @@ async def test_boundary_updates_do_not_fetch_and_hourly_schedule_is_stable(runti
     coordinator, _, track, now = runtime
     await coordinator.async_start()
     assert coordinator.update_interval is None
-    assert track.call_args_list[0].kwargs == {"minute": 7, "second": 0}
+    assert track.call_args_list[0].kwargs == {"minute": list(range(2, 60, 5)), "second": 0}
     assert track.call_args_list[1].kwargs == {"minute": 0, "second": 0}
     await coordinator._async_interval_boundary(now)
     coordinator.async_update_listeners.assert_called_once()
     coordinator.async_request_refresh.assert_not_awaited()
-    await coordinator._async_scheduled_refresh(now)
+    await coordinator._async_scheduled_refresh(now.replace(minute=7))
     coordinator.async_request_refresh.assert_awaited_once()
     await coordinator.async_stop()
     assert coordinator._remove_refresh_listener is None
@@ -132,3 +132,47 @@ async def test_registry_activation_recalculates_raw_data_without_fetch(runtime):
     coordinator.async_update_listeners.assert_called_once()
     coordinator.async_request_refresh.assert_not_awaited()
     await coordinator.async_stop()
+
+
+@pytest.mark.parametrize("hour,minute,refresh", [(11, 57, False), (12, 2, True), (13, 12, True), (23, 57, True), (0, 2, False), (0, 7, True)])
+async def test_extra_publication_polls_are_limited_to_afternoon_missing_tomorrow(runtime, hour, minute, refresh):
+    coordinator, _, _, now = runtime
+    coordinator.data = None
+    await coordinator._async_scheduled_refresh(now.replace(hour=hour, minute=minute))
+    assert coordinator.async_request_refresh.await_count == int(refresh)
+
+
+async def test_complete_tomorrow_stops_extra_polls_but_not_hourly_or_next_day(runtime):
+    from custom_components.nl_day_ahead_prices.models import PriceData, PriceEntry, ProviderResult
+
+    coordinator, _, _, now = runtime
+    tomorrow = now.replace(hour=0, minute=0) + timedelta(days=1)
+    prices = [PriceEntry(tomorrow + timedelta(hours=i), 0.1) for i in range(24)]
+    coordinator.data = PriceData(ProviderResult("primary", [], prices), False, now)
+    await coordinator._async_scheduled_refresh(now.replace(hour=13, minute=12))
+    coordinator.async_request_refresh.assert_not_awaited()
+    await coordinator._async_scheduled_refresh(now.replace(hour=13, minute=7))
+    coordinator.async_request_refresh.assert_awaited_once()
+    await coordinator._async_scheduled_refresh(now.replace(hour=13, minute=12) + timedelta(days=1))
+    assert coordinator.async_request_refresh.await_count == 2
+
+
+async def test_publication_window_uses_dutch_time_when_callback_is_utc(runtime):
+    coordinator, _, _, now = runtime
+    coordinator.data = None
+    await coordinator._async_scheduled_refresh(now.replace(hour=12, minute=2).astimezone(timezone.utc))
+    coordinator.async_request_refresh.assert_awaited_once()
+
+
+async def test_coordinator_seeks_other_sources_only_after_local_noon(runtime, monkeypatch):
+    from custom_components.nl_day_ahead_prices.models import PriceEntry, ProviderResult
+
+    coordinator, module, _, now = runtime
+    fetch = AsyncMock(return_value=(ProviderResult("primary", [PriceEntry(now, 0.1)], []), False, {}))
+    monkeypatch.setattr(coordinator, "_providers", lambda: [])
+    monkeypatch.setattr(module, "async_fetch_with_fallback", fetch)
+    await coordinator._async_update_data()
+    assert fetch.call_args.kwargs == {"seek_tomorrow": False}
+    monkeypatch.setattr(module.dt_util, "now", lambda: now.replace(hour=12))
+    await coordinator._async_update_data()
+    assert fetch.call_args.kwargs == {"seek_tomorrow": True}
