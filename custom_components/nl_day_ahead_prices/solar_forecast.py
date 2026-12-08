@@ -69,6 +69,23 @@ def state_quality(state: Any, now: datetime, max_age: timedelta, *, reported: bo
     return None
 
 
+def forecast_state_quality(state: Any, now: datetime) -> str | None:
+    """Use reports for age, retaining the relative-day rollover safeguard."""
+    reason = state_quality(state, now, MAX_FORECAST_AGE, reported=True)
+    if reason:
+        return reason
+    updated = state.last_updated
+    if not isinstance(updated, datetime) or updated.tzinfo is None:
+        return "unknown_timestamp"
+    if updated.astimezone(timezone.utc) > now.astimezone(timezone.utc):
+        return "stale"
+    # A same-value report is evidence of a state write, not proof that a
+    # yesterday-relative total was recalculated for the new market day.
+    if updated.astimezone(AMSTERDAM).date() != now.astimezone(AMSTERDAM).date():
+        return "date_rollover_pending"
+    return None
+
+
 def forecast_snapshot(sources: list[ForecastSource], states: dict, now: datetime) -> dict:
     """Aggregate complete configured installations only, by Amsterdam calendar day."""
     today = now.astimezone(AMSTERDAM).date()
@@ -88,13 +105,9 @@ def forecast_snapshot(sources: list[ForecastSource], states: dict, now: datetime
             continue
         seen.add(key)
         state = states.get(source.entity_id)
-        quality = state_quality(state, now, MAX_FORECAST_AGE)
+        quality = forecast_state_quality(state, now)
         if quality:
             issues.add(quality)
-            continue
-        # Relative 'today/tomorrow' states from yesterday must not roll forward.
-        if state.last_updated.astimezone(AMSTERDAM).date() != today:
-            issues.add("date_rollover_pending")
             continue
         value = numeric_state(state, "energy", ENERGY_UNITS)
         if value is None or value < 0:
@@ -115,7 +128,7 @@ def forecast_snapshot(sources: list[ForecastSource], states: dict, now: datetime
     return {"source": "forecast_solar", "days": days, "issues": sorted(issues),
             "installation_count": len(installations), "series": [],
             "series_status": "unavailable", "quality": "partial" if any(d["energy_kwh"] is not None for d in days) else "unavailable",
-            "freshness_basis": "entity_last_updated_not_api_verification",
+            "freshness_basis": "entity_last_reported_with_legacy_fallback_not_api_verification",
             "solar_surplus_kwh": None}
 
 

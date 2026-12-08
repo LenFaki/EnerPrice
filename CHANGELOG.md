@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Forecast freshness
+- Use Forecast.Solar entity last_reported for forecast age, with last_updated fallback only when the report field is absent. Repeated same-value reports no longer incorrectly expire daily totals or block the cached series response.
+- Share validation between daily summaries and series fetching; retain the two-hour age limit, valid timestamp requirements, current-date last_updated guard, restored/invalid rejection and complete-installation checks. Report the freshness basis explicitly without claiming an upstream API fetch.
+- Add regressions matching the reported 11:15 unchanged / 13:15 re-reported daily values, freshness boundaries, invalid reports, unchanged-state clock recovery, cache expiry and calendar rollover. Measurement freshness and request schedules stay unchanged.
+
 ## 2.7.7 - 2026-12-08
 
 ### Tomorrow price publication

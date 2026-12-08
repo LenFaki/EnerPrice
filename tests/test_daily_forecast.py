@@ -412,3 +412,135 @@ async def test_response_service_disabled_local_only_and_cannot_mutate_data(adapt
     result["days"][0]["energy_kwh"] = 999
     assert daily.data["days"][0]["energy_kwh"] == 10
     adapter.hass.services.async_call.assert_not_awaited()
+
+
+def reported_state(value="1.5", *, updated=NOW - timedelta(hours=2, seconds=1), reported=NOW, **attrs):
+    result = state(value, updated=updated, **attrs)
+    result.last_reported = reported
+    return result
+
+
+def test_unchanged_daily_forecast_uses_recent_report_for_freshness():
+    # Field report: unchanged since 11:15:02, reported again at 13:15:02;
+    # EnerPrice invalidated both totals at 13:15:03 with a 2-hour age check.
+    now = datetime(2026, 12, 8, 13, 15, 3, tzinfo=AMSTERDAM)
+    changed = now.replace(hour=11, second=2)
+    reported = now.replace(second=2)
+    sources = [source(), source("sensor.tomorrow", offset=1)]
+    states = {
+        "sensor.today": reported_state("1.5", updated=changed, reported=reported),
+        "sensor.tomorrow": reported_state("1.955", updated=changed, reported=reported),
+    }
+    result = forecast_snapshot(sources, states, now)
+    assert [day["energy_kwh"] for day in result["days"]] == [1.5, 1.955, None]
+    assert result["issues"] == []
+    assert result["freshness_basis"] == "entity_last_reported_with_legacy_fallback_not_api_verification"
+    assert states["sensor.today"].last_updated == changed
+
+
+@pytest.mark.parametrize("report,issue", [
+    (NOW - timedelta(hours=2), None),
+    (NOW - timedelta(hours=2, microseconds=1), "stale"),
+    (NOW + timedelta(microseconds=1), "stale"),
+    (NOW.replace(tzinfo=None), "unknown_timestamp"),
+    (None, "unknown_timestamp"),
+])
+def test_report_age_boundaries_and_invalid_timestamps(report, issue):
+    result = forecast_snapshot([source()], {"sensor.today": reported_state(updated=NOW, reported=report)}, NOW)
+    assert result["issues"] == ([issue] if issue else [])
+    assert (result["days"][0]["energy_kwh"] is None) == bool(issue)
+
+
+@pytest.mark.parametrize("attrs", [{"restored": True}, {"unit": "MWh"}, {"kind": "power"}])
+def test_fresh_report_does_not_make_restored_or_invalid_forecast_valid(attrs):
+    result = forecast_snapshot([source()], {"sensor.today": reported_state(**attrs)}, NOW)
+    assert result["days"][0]["energy_kwh"] is None
+    assert result["issues"]
+
+
+@pytest.mark.parametrize("value", ["unknown", "unavailable", "NaN", "-1"])
+def test_fresh_report_does_not_make_unusable_value_valid(value):
+    result = forecast_snapshot([source()], {"sensor.today": reported_state(value)}, NOW)
+    assert result["days"][0]["energy_kwh"] is None
+    assert "invalid_energy" in result["issues"]
+
+
+def test_fresh_report_preserves_zero_as_a_valid_forecast():
+    result = forecast_snapshot([source()], {"sensor.today": reported_state("0")}, NOW)
+    assert result["days"][0]["energy_kwh"] == 0
+    assert result["issues"] == []
+
+
+def test_recent_report_does_not_roll_yesterdays_relative_totals_forward():
+    now = datetime(2026, 12, 9, 0, 5, tzinfo=AMSTERDAM)
+    value = reported_state(updated=now - timedelta(minutes=10), reported=now)
+    result = forecast_snapshot([source()], {"sensor.today": value}, now)
+    assert result["days"][0]["energy_kwh"] is None
+    assert result["issues"] == ["date_rollover_pending"]
+
+
+def test_report_without_valid_last_updated_cannot_bypass_day_validation():
+    value = reported_state(updated=NOW.replace(tzinfo=None))
+    result = forecast_snapshot([source()], {"sensor.today": value}, NOW)
+    assert result["days"][0]["energy_kwh"] is None
+    assert result["issues"] == ["unknown_timestamp"]
+
+
+def test_reading_same_state_does_not_refresh_its_report():
+    value = reported_state()
+    states = {"sensor.today": value}
+    assert forecast_snapshot([source()], states, NOW)["days"][0]["energy_kwh"] == 1.5
+    result = forecast_snapshot([source()], states, NOW + timedelta(hours=2, seconds=1))
+    assert result["days"][0]["energy_kwh"] is None
+    assert "stale" in result["issues"]
+    assert value.last_reported == NOW
+
+
+async def test_series_fetch_accepts_unchanged_totals_with_fresh_reports(adapter):
+    adapter.states["sensor.today"] = reported_state()
+    adapter.states["sensor.tomorrow"] = reported_state("1.955")
+    coordinator = adapter.module.DailyForecastCoordinator(adapter.hass, adapter.entry)
+    result = await coordinator._async_update_data()
+    adapter.hass.services.async_call.assert_awaited_once()
+    assert result["issues"] == []
+    assert result["series_status"] == "available"
+    assert [day["energy_kwh"] for day in result["days"]][:2] == [1.5, 1.955]
+    adapter.clock.now += timedelta(hours=2, seconds=1)
+    assert coordinator.snapshot()["series_status"] == "stale"
+    result = await coordinator._async_update_data()
+    assert result["days"][0]["energy_kwh"] is None
+    assert result["series"] == []
+    # Re-reading the HA cache cannot fabricate a newer source report.
+    assert adapter.hass.services.async_call.await_count == 1
+
+
+async def test_new_same_value_report_recovers_on_existing_clock_tick(adapter):
+    adapter.states["sensor.today"] = reported_state(reported=NOW - timedelta(hours=3))
+    adapter.states["sensor.tomorrow"] = reported_state("1.955", reported=NOW - timedelta(hours=3))
+    coordinator = adapter.module.DailyForecastCoordinator(adapter.hass, adapter.entry)
+    assert coordinator.data["days"][0]["energy_kwh"] is None
+    for value in adapter.states.values():
+        value.last_reported = NOW
+    # No state_changed event is required for a same-value report.
+    coordinator._clock_tick(None)
+    assert coordinator.data["days"][0]["energy_kwh"] == 1.5
+    adapter.hass.services.async_call.assert_not_awaited()
+
+
+async def test_series_fetch_rejects_yesterday_totals_even_if_reported_today(adapter):
+    now = datetime(2026, 12, 9, 0, 5, tzinfo=AMSTERDAM)
+    adapter.clock.now = now
+    for entity in ("sensor.today", "sensor.tomorrow"):
+        adapter.states[entity] = reported_state(updated=now - timedelta(minutes=10), reported=now)
+    coordinator = adapter.module.DailyForecastCoordinator(adapter.hass, adapter.entry)
+    result = await coordinator._async_update_data()
+    adapter.hass.services.async_call.assert_not_awaited()
+    assert result["issues"] == ["date_rollover_pending"]
+    assert result["series"] == []
+
+
+def test_fresh_report_does_not_hide_future_last_updated():
+    value = reported_state(updated=NOW + timedelta(seconds=1))
+    result = forecast_snapshot([source()], {"sensor.today": value}, NOW)
+    assert result["days"][0]["energy_kwh"] is None
+    assert result["issues"] == ["stale"]

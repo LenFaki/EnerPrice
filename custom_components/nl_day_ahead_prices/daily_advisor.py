@@ -38,6 +38,7 @@ from .solar_forecast import (
     POWER_UNITS,
     forecast_snapshot,
     forecast_source,
+    forecast_state_quality,
     numeric_state,
     parse_forecast_response,
     state_quality,
@@ -382,9 +383,8 @@ class DailyForecastCoordinator(DataUpdateCoordinator):
             for installation in installations:
                 inputs = [self.hass.states.get(source.entity_id) for source in sources if source.installation == installation]
                 if not inputs or any(
-                    state_quality(state, now, MAX_FORECAST_AGE)
+                    forecast_state_quality(state, now)
                     or numeric_state(state, "energy", ENERGY_UNITS) is None
-                    or state.last_updated.astimezone(AMSTERDAM).date() != now.astimezone(AMSTERDAM).date()
                     for state in inputs
                 ):
                     failed = True
