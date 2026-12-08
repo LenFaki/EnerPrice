@@ -82,9 +82,14 @@ selected today/tomorrow sensor. Calls are bounded by a five-second timeout each.
 - Forecast states older than two hours, future-dated, restored or invalid are
   unknown. Relative today/tomorrow states must have been updated on the current
   Amsterdam date. Yesterday's value is never relabeled as today's value.
-- Freshness uses **entity last_updated**, not proof of an upstream successful
-  fetch. An unchanged entity may conservatively become stale. This favors missing
-  advice over falsely fresh advice. Measurement age limit is 15 minutes.
+- **From v2.7.8:** forecast age uses the entity's
+  **last_reported**, falling back to last_updated only if last_reported is absent.
+  A repeated same-value report no longer expires solely because the number did
+  not change. This is a local state-report check, not proof of an upstream API
+  fetch. The two-hour age limit and last_updated calendar-date safeguard remain.
+  Measurement age rules are unchanged. See [forecast freshness](forecast-freshness.md).
+  In v2.7.7 and earlier, forecast age uses last_updated and can reject a recently
+  reported, unchanged daily total.
 - A missing configured installation makes the combined total unavailable; partial
   sums are not presented as complete roof totals.
 - Today, tomorrow and the day after are calendar dates in Europe/Amsterdam, not

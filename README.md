@@ -23,11 +23,11 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.7:** earlier checks for complete tomorrow prices, with additional
-provider fallback while tomorrow is missing. Also includes optional AI skills
-for installation, sensor selection and ApexCharts, installed separately from HACS.
+**EnerPrice 2.7.8:** fixes solar forecasts incorrectly becoming unavailable when
+Forecast.Solar reports the same daily estimate again. Forecast age now follows
+the latest report while keeping stale-data and calendar-date safeguards.
 
-[Release notes](docs/releases/v2.7.7.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.8.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
