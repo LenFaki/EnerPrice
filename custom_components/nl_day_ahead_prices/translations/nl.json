@@ -785,6 +785,9 @@
           "incomplete": "Onvolledig",
           "storage_error": "Opslagfout"
         }
+      },
+      "external_all_in_price": {
+        "name": "All-inprijs voor externe integraties"
       }
     },
     "binary_sensor": {

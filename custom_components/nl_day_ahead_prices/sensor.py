@@ -5,7 +5,8 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from math import isfinite
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
@@ -89,6 +90,7 @@ from .coordinator import NLDayAheadPricesCoordinator
 from .market import BE_PRICE_KEYS, pricing_metadata, wholesale_only, wholesale_profile
 from .models import (
     PriceData,
+    PriceEntry,
     average_price,
     current_price,
     highest_price,
@@ -100,11 +102,12 @@ from .price_resolution import (
     PRICE_RESOLUTION_QUARTER_HOUR,
     find_cheapest_consecutive_block,
 )
+from .providers import has_complete_day
 from .registry_status import registry_status, tariff_status
 from .scoring import calculate_day_score, calculate_opportunity, calculate_price_score
 from .smart_energy import build_smart_energy_advice
 from .supplier_profiles import SupplierProfile, supplier_profile_to_dict
-from .supplier_registry import get_supplier_tariff, supplier_update_mode, tariff_metadata
+from .supplier_registry import MARKET_TIMEZONE, get_supplier_tariff, supplier_update_mode, tariff_metadata
 
 EUR_PER_KWH = f"EUR/{UnitOfEnergy.KILO_WATT_HOUR}"
 _LOGGER = logging.getLogger(__name__)
@@ -655,6 +658,15 @@ SENSORS: tuple[NLPriceSensorDescription, ...] = (
         value_fn=_current_all_in,
     ),
     NLPriceSensorDescription(
+        key="external_all_in_price",
+        translation_key="external_all_in_price",
+        native_unit_of_measurement=EUR_PER_KWH,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=4,
+        entity_registry_enabled_default=True,
+        value_fn=_current_all_in,
+    ),
+    NLPriceSensorDescription(
         key="next_hour_all_in_price",
         translation_key="next_hour_all_in_price",
         native_unit_of_measurement=EUR_PER_KWH,
@@ -791,8 +803,12 @@ async def async_setup_entry(
     """Set up sensors."""
     coordinator: NLDayAheadPricesCoordinator = hass.data[DOMAIN][entry.entry_id]
     be = wholesale_only(entry)
-    entities = [NLDayAheadPriceSensor(coordinator, entry, description) for description in SENSORS
-                if not be or description.key in BE_PRICE_KEYS]
+    entities = [
+        (NLExternalAllInPriceSensor if description.key == "external_all_in_price" else NLDayAheadPriceSensor)(
+            coordinator, entry, description,
+        )
+        for description in SENSORS if not be or description.key in BE_PRICE_KEYS
+    ]
     if not be:
         entities.extend(NLRegistryDiagnosticSensor(coordinator, entry, description) for description in REGISTRY_SENSORS)
     if not be and _entry_options(entry).get(CONF_SMART_SETUP_ENABLED, False):
@@ -1235,3 +1251,77 @@ class NLRegistryDiagnosticSensor(NLDayAheadPriceSensor):
         if self.entity_description.key == "supplier_tariff_status":
             return tariff_status(_selected_supplier_profile(self.entry), dt_util.now(), manager)
         return registry_status(manager, supplier_update_mode(_entry_options(self.entry)))
+
+
+class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
+    """An explicit NL import-price contract for attribute-based consumers."""
+
+    def _price_days(self):
+        data = self.coordinator.data
+        today = dt_util.now().astimezone(MARKET_TIMEZONE).date()
+
+        def build():
+            entries = _cached_all_in_entries(self.coordinator, data, self.entry)
+            if any(item.time.tzinfo is None for item in entries):
+                return {"prices_today": [], "prices_tomorrow": [], "today_complete": False}
+            # Select by actual interval dates, including the midnight window
+            # before the next provider refresh. Never relabel yesterday as today.
+            days = [[item for item in entries if item.time.astimezone(MARKET_TIMEZONE).date() == today + timedelta(days=offset)]
+                    for offset in (0, 1)]
+            complete = [has_complete_day(prices, today + timedelta(days=offset),
+                                         resolution=data.result.effective_price_resolution)
+                        for offset, prices in enumerate(days)]
+            return {"prices_today": [item.as_attribute() for item in days[0]] if complete[0] else [],
+                    "prices_tomorrow": [item.as_attribute() for item in days[1]] if complete[1] else [],
+                    "today_complete": complete[0]}
+
+        return _cached_value(self.coordinator, f"external_all_in_attributes:{today.isoformat()}", build)
+
+    @property
+    def native_value(self) -> float | None:
+        if wholesale_only(self.entry) or self.coordinator.data is None:
+            return None
+
+        def utc_entries():
+            entries = _cached_all_in_entries(self.coordinator, self.coordinator.data, self.entry)
+            if any(item.time.tzinfo is None for item in entries):
+                return []
+            return [PriceEntry(item.time.astimezone(timezone.utc), item.price) for item in entries]
+
+        # Absolute time distinguishes the repeated local autumn hour.
+        entries = _cached_value(self.coordinator, "external_all_in_utc", utc_entries)
+        value = current_price(entries, dt_util.now().astimezone(timezone.utc))
+        return round(value, 6) if value is not None and isfinite(value) else None
+
+    @property
+    def available(self) -> bool:
+        return (super().available and not wholesale_only(self.entry) and self.coordinator.data is not None
+                and self._price_days()["today_complete"] and self.native_value is not None)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        # Attribute-only consumers must not interpolate missing current-day
+        # intervals or ingest a failed refresh. Valid complete cache fallback
+        # remains usable and is explicitly identified below.
+        if not self.available:
+            return {}
+        data = self.coordinator.data
+        days = self._price_days()
+        return {
+            **pricing_metadata(self.entry),
+            "price_basis": "import_all_in",
+            "taxes_and_supplier_fees_included": True,
+            "prices_today": days["prices_today"],
+            "prices_tomorrow": days["prices_tomorrow"],
+            "price_feed_date": dt_util.now().astimezone(MARKET_TIMEZONE).date().isoformat(),
+            "price_resolution": data.result.effective_price_resolution,
+            "raw_price_resolution": data.result.raw_price_resolution,
+            "provider": data.result.provider,
+            "fallback_used": data.fallback_used,
+            "cache_used": data.from_cache,
+            "cache_age_minutes": data.cache_age_minutes,
+            "data_completeness": "today_and_tomorrow" if days["prices_tomorrow"] else "today_only",
+            "source_data_completeness": data.data_completeness,
+            "last_successful_update": data.last_successful_update.isoformat() if data.last_successful_update else None,
+            "selected_supplier": _selected_supplier_key(self.entry),
+        }

@@ -23,11 +23,11 @@ terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
 [Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
 [Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.8:** verhelpt dat zonneprognoses onterecht onbeschikbaar worden
-wanneer Forecast.Solar hetzelfde dagtotaal opnieuw rapporteert. De ouderdom volgt
-nu de laatste rapportage, met behoud van controles op verouderde gegevens en daggrenzen.
+**EnerPrice 2.7.9:** een aparte NL-all-inprijsentiteit voor externe integraties,
+met `prices_today` / `prices_tomorrow` in EUR/kWh. Inclusief
+[Omnibattery-handleiding](docs/external-price-feed.md) en uitleg van beperkingen bij de ontvanger.
 
-[Releasenotities](docs/releases/v2.7.8.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.9.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -233,6 +233,8 @@ je gegenereerde YAML activeert.
 - Bestaande prijsattributen en ApexCharts-formaten blijven beschikbaar.
 - Nieuwe geavanceerde entiteiten zijn waar passend standaard uitgeschakeld.
 - Leveranciersprofielen uit het oudere schema worden in het geheugen gemigreerd.
+
+**Vanaf v2.7.9:** een aparte [all-inprijsentiteit voor externe integraties](docs/external-price-feed.md) levert `prices_today` / `prices_tomorrow` voor bijvoorbeeld Omnibattery, met instelstappen en uitleg van beperkingen.
 
 ## AI-hulp
 
