@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Tomorrow price publication
+- From 12:00 to midnight Europe/Amsterdam, check every five minutes while a complete next-day price series is missing; retain the normal hourly check at minute 7 and stop extra requests once the full day is available. Interval-boundary updates remain local.
+- Continue to the next enabled provider when today prices exist but tomorrow prices are missing or incomplete. Select a whole provider snapshot without mixing sources or resolutions; retain the first usable today snapshot if no provider has a complete tomorrow. Reject partial, duplicate, non-finite and wrong-date tomorrow series, including DST days.
+- Keep ENTSO-E optional and avoid warning-level spam for secondary failures while usable today prices remain. No fixed publication time is guaranteed.
+
 ## 2.7.6 - 2026-12-07
 
 ### NextEnergy

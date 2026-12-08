@@ -291,6 +291,8 @@ Reguliere API-updates vinden ieder uur rond minuut 7 plaats. Updates op
 kwartiergrenzen kunnen de sensorstatus verversen zonder opnieuw marktdata op te
 halen.
 
+**Volgende release (nog niet in 2.7.6):** vanaf 12:00 tot middernacht Nederlandse tijd iedere vijf minuten controleren zolang een volledige morgenreeks ontbreekt. Ook de volgende ingeschakelde bron wordt geprobeerd als de eerste al vandaagprijzen heeft. De extra controles stoppen zodra morgen compleet is. Zie [publicatiemomenten en beperkingen](docs/tomorrow-price-publication.md).
+
 Prijzen voor morgen zijn optioneel. Zolang die nog niet zijn gepubliceerd
 blijven geldige prijzen voor vandaag beschikbaar. Geldige cachegegevens kunnen
 worden gebruikt als providers tijdelijk niet beschikbaar zijn.

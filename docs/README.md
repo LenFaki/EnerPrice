@@ -8,6 +8,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Setup, daily advice and troubleshooting | [English user guide](enerprice-v2-6-user-guide.md) · [Nederlandse handleiding](enerprice-v2-6-gebruikershandleiding.md) |
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |
+| Tomorrow publication (next release) | [Polling, provider fallback and limitations](tomorrow-price-publication.md) |
 | NextEnergy solar bonus (v2.7.6) | [Default-off setup, eligibility and unmetered quota limits](nextenergy-solar-bonus.md) |
 | Frank Energie and NextEnergy | [Customer contract setup and calculation limits](frank-nextenergy.md) |
 | Additional suppliers | [21 reviewed: select only overall scores above 6.5](supplier-selection-2026-12-04.md) |

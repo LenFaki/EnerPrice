@@ -340,6 +340,8 @@ The config flow defaults to:
 
 The integration uses Home Assistant's shared `aiohttp` websession, modern async config entries, options flow, and a `DataUpdateCoordinator`. API requests run in the background and do not block startup. Regular API refreshes run hourly at minute 7; interval-boundary entity updates do not request new data.
 
+**Next release (not included in 2.7.6):** from 12:00 to midnight Netherlands time, check every five minutes while a complete tomorrow series is missing, and try the next enabled provider even if the primary already has today prices. Extra checks stop once tomorrow is complete. See [publication timing and limitations](docs/tomorrow-price-publication.md).
+
 Tomorrow prices are optional. Before publication, valid today prices remain
 available. If all providers fail after midnight, cached tomorrow intervals are
 promoted to today using their Europe/Amsterdam timestamps. Partial current-day

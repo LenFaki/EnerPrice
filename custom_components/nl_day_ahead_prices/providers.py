@@ -5,7 +5,9 @@ from __future__ import annotations
 import asyncio
 import logging
 from abc import ABC, abstractmethod
+from dataclasses import replace
 from datetime import date, datetime, time, timedelta, timezone
+from math import isfinite
 from typing import Any
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
@@ -225,25 +227,53 @@ class EntsoeProvider(BasePriceProvider):
         )
 
 
+def has_complete_day(prices: list[PriceEntry], day: date, *, resolution: str | None = None) -> bool:
+    """Require every hourly or quarter-hour interval, including 23/25-hour days."""
+    if not prices or any(item.time.tzinfo is None or not isfinite(item.price) for item in prices):
+        return False
+    start = datetime.combine(day, time.min, tzinfo=AMSTERDAM_TZ).astimezone(timezone.utc)
+    end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=AMSTERDAM_TZ).astimezone(timezone.utc)
+    actual = [item.time.astimezone(timezone.utc) for item in prices]
+    minutes = 15 if resolution == "quarter_hour" or any(item.minute % 60 for item in actual) else 60
+    expected = {start + timedelta(minutes=offset) for offset in range(0, int((end - start).total_seconds() / 60), minutes)}
+    return len(actual) == len(expected) and set(actual) == expected
+
+
 async def async_fetch_with_fallback(
     providers: list[BasePriceProvider],
     today: date,
     tomorrow: date,
+    *,
+    seek_tomorrow: bool = True,
 ) -> tuple[ProviderResult, bool, dict[str, str]]:
-    """Fetch prices from providers, falling back automatically."""
+    """Prefer a complete tomorrow snapshot without losing the first usable today."""
     errors: dict[str, str] = {}
+    first_today: tuple[ProviderResult, bool] | None = None
     for index, provider in enumerate(providers):
         try:
             result = await provider.async_fetch(today, tomorrow)
             if not result.prices_today:
                 raise ProviderError("provider returned no prices for today")
-            return result, index > 0, errors
+            complete = has_complete_day(result.prices_tomorrow, tomorrow, resolution=result.raw_price_resolution)
+            if not complete:
+                # Never present a partial, duplicate or wrong-date day as published.
+                result = replace(result, prices_tomorrow=[], raw_tomorrow=None, raw_prices_tomorrow=None,
+                                 raw_price_resolution=infer_price_resolution(result.prices_today))
+            if first_today is None:
+                first_today = result, index > 0
+            if not seek_tomorrow or complete:
+                return result, index > 0, errors
         except Exception as err:  # noqa: BLE001 - provider isolation is intentional.
             status = getattr(err, "status", None)
             detail = f"HTTP {status}" if status else str(err) if isinstance(err, ProviderError) else type(err).__name__
             following = providers[index + 1].key if index + 1 < len(providers) else "cache"
-            _LOGGER.warning("Provider %s today fetch failed for %s: %s; trying %s", provider.key, today, detail, following)
+            if first_today is None:
+                _LOGGER.warning("Provider %s today fetch failed for %s: %s; trying %s", provider.key, today, detail, following)
+            else:
+                _LOGGER.debug("Provider %s unavailable while seeking tomorrow prices: %s", provider.key, detail)
             errors[provider.key] = detail
+    if first_today is not None:
+        return *first_today, errors
     raise ProviderError("all providers failed", errors)
 
 
