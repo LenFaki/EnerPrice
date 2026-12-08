@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.7.7 - 2026-12-08
 
 ### Tomorrow price publication
 - From 12:00 to midnight Europe/Amsterdam, check every five minutes while a complete next-day price series is missing; retain the normal hourly check at minute 7 and stop extra requests once the full day is available. Interval-boundary updates remain local.
 - Continue to the next enabled provider when today prices exist but tomorrow prices are missing or incomplete. Select a whole provider snapshot without mixing sources or resolutions; retain the first usable today snapshot if no provider has a complete tomorrow. Reject partial, duplicate, non-finite and wrong-date tomorrow series, including DST days.
 - Keep ENTSO-E optional and avoid warning-level spam for secondary failures while usable today prices remain. No fixed publication time is guaranteed.
+
+### AI support skills
+- Add separate installation, sensor-selection and ApexCharts skills with self-contained references, UI metadata and a tested all-in chart template. These documentation workflows require separate installation in a compatible AI assistant and do not connect to Home Assistant.
+- Add bilingual usage documentation and validate the graph generator against missing/invalid values, zero/negative prices, cent conversion and DST timestamps.
 
 ## 2.7.6 - 2026-12-07
 
