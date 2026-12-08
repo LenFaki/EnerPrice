@@ -23,11 +23,11 @@ revenue are estimates within the supported calculation rules.
 [All supported suppliers](docs/supplier-coverage-2026-12-04.md) ·
 [Supplier setup and limitations](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.8:** fixes solar forecasts incorrectly becoming unavailable when
-Forecast.Solar reports the same daily estimate again. Forecast age now follows
-the latest report while keeping stale-data and calendar-date safeguards.
+**EnerPrice 2.7.9:** a dedicated NL all-in price sensor for external integrations,
+with `prices_today` / `prices_tomorrow` in EUR/kWh. Includes an
+[Omnibattery setup guide](docs/external-price-feed.md), including consumer limitations.
 
-[Release notes](docs/releases/v2.7.8.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
+[Release notes](docs/releases/v2.7.9.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
@@ -288,7 +288,7 @@ releases page.
 Maintainers: see [the release workflow](docs/releases.md) for automatic releases
 after successful main CI, version-bump requirements and manual recovery.
 
-**Next release (not in v2.7.8):** a separate [external all-in price feed](docs/external-price-feed.md) supplies `prices_today` / `prices_tomorrow` for consumers such as Omnibattery, with configuration steps and consumer limitations.
+**From v2.7.9:** a separate [external all-in price feed](docs/external-price-feed.md) supplies `prices_today` / `prices_tomorrow` for consumers such as Omnibattery, with configuration steps and consumer limitations.
 
 ## AI help
 

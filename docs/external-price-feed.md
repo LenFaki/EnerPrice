@@ -1,10 +1,10 @@
 # All-inprijzen voor externe integraties / External all-in price feed
 
-In voorbereiding voor de volgende release; **niet aanwezig in v2.7.8**.
+Beschikbaar vanaf **EnerPrice v2.7.9**.
 
 ## Nederlands
 
-EnerPrice krijgt een aparte sensor **All-inprijs voor externe integraties**. Die levert de ingestelde Nederlandse afnameprijs in EUR/kWh, met dagreeksen onder `prices_today` en `prices_tomorrow`. Hiermee kan bijvoorbeeld Omnibattery het ENTSO-E-sensorformaat lezen zonder dat je een templatehelper bouwt.
+EnerPrice heeft vanaf v2.7.9 een aparte sensor **All-inprijs voor externe integraties**. Die levert de ingestelde Nederlandse afnameprijs in EUR/kWh, met dagreeksen onder `prices_today` en `prices_tomorrow`. Hiermee kan bijvoorbeeld Omnibattery het ENTSO-E-sensorformaat lezen zonder dat je een templatehelper bouwt.
 
 ### Wat levert de sensor?
 
@@ -65,7 +65,7 @@ De prijzen zijn al EUR/kWh en inclusief de ingestelde kWh-opslagen en belastinge
 
 ### Controle en probleemoplossing
 
-- **Sensor ontbreekt:** controleer de geïnstalleerde release en NL-modus. De functie is niet in v2.7.8 aanwezig en wordt niet voor BE aangemaakt. België ondersteunt in EnerPrice alleen marktprijzen; er wordt geen Belgische all-inprijs verzonnen.
+- **Sensor ontbreekt:** controleer de geïnstalleerde release en NL-modus. De functie vereist v2.7.9 of nieuwer en wordt niet voor BE aangemaakt. België ondersteunt in EnerPrice alleen marktprijzen; er wordt geen Belgische all-inprijs verzonnen.
 - **Omnibattery weigert de bron:** controleer ENTSO-E als formaat en een niet-lege lijst `prices_today` op de juiste nieuwe entiteit. Een huidige prijsstatus alleen is niet voldoende.
 - **Verkeerde prijs:** vergelijk met de gewone all-inprijs van hetzelfde EnerPrice-contract. Controleer of je niet de oude marktprijsattributen hebt geselecteerd of btw/opslagen dubbel toepast.
 - **Morgen ontbreekt:** `prices_tomorrow: []` is normaal totdat een volledige morgenreeks beschikbaar is. EnerPrice controleert vanaf 12:00 vaker zolang morgen ontbreekt, maar garandeert geen publicatie om 13:00 of directe herplanning in Omnibattery.
@@ -80,7 +80,7 @@ De broncodecontrole en parserproef zijn geen test op een werkelijk Omnibattery-s
 
 ## English
 
-Prepared for the next release, not included in v2.7.8. The new **All-in price for external integrations** sensor is enabled by default for NL entries. Its numeric state is the current import all-in price in EUR/kWh; `prices_today` and `prices_tomorrow` contain matching `{time, price}` arrays. Existing price sensors retain their market-price attribute semantics. Missing/incomplete tomorrow is `[]`; incomplete today or unavailable current data withholds the arrays. The day lists follow actual interval dates, including midnight before the next provider refresh. Valid cached fallback is labelled. No additional API calls are introduced.
+Available from EnerPrice v2.7.9. The new **All-in price for external integrations** sensor is enabled by default for NL entries. Its numeric state is the current import all-in price in EUR/kWh; `prices_today` and `prices_tomorrow` contain matching `{time, price}` arrays. Existing price sensors retain their market-price attribute semantics. Missing/incomplete tomorrow is `[]`; incomplete today or unavailable current data withholds the arrays. The day lists follow actual interval dates, including midnight before the next provider refresh. Valid cached fallback is labelled. No additional API calls are introduced.
 
 After updating to a release containing this feature, find the actual entity ID on the EnerPrice integration page. In Omnibattery's predictive charging setup select **Dynamic Pricing (cheapest hours)** → **Price integration: ENTSO-e (Transparency Platform)**, then choose the new entity as **Electricity price sensor**. ENTSO-E is the data format, not a requirement to use that upstream provider. Do not select Nord Pool solely because EnerPrice currently uses Nord Pool internally.
 

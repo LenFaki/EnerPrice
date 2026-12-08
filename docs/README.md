@@ -1,13 +1,13 @@
 # EnerPrice documentation / Documentatie
 
-Current branch documentation: **v2.7.8**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
+Current branch documentation: **v2.7.9**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
 shows the published version; preparing documentation in a PR does not publish a release.
 
 | Subject / Onderwerp | Documentation / Documentatie |
 | --- | --- |
 | AI skills / AI-hulp | [Installation, sensor selection and ApexCharts](ai-skills.md) |
 | Forecast freshness (v2.7.8) | [Repeated values, stale reports and diagnosis](forecast-freshness.md) |
-| External all-in feed (next release) | [Omnibattery setup, contract and limitations](external-price-feed.md) |
+| External all-in feed (v2.7.9) | [Omnibattery setup, contract and limitations](external-price-feed.md) |
 | Setup, daily advice and troubleshooting | [English user guide](enerprice-v2-6-user-guide.md) · [Nederlandse handleiding](enerprice-v2-6-gebruikershandleiding.md) |
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |
@@ -20,6 +20,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 | Dashboard examples / Dashboardvoorbeelden | [English recipes](dashboard-recipes.md) · [Nederlandse voorbeelden](dashboard-recipes.nl.md) |
 | 2027 supplier review / Leverancierscontrole | [Amounts, source status and limitations](supplier-tariffs-2027.md) |
 | NL supplier tariffs | [Registry, provenance and troubleshooting](supplier-tariff-registry.md) |
+| v2.7.9 external all-in feed | [Bilingual release notes](releases/v2.7.9.md) |
 | v2.7.8 forecast freshness | [Bilingual release notes](releases/v2.7.8.md) |
 | v2.7.7 publication timing and AI skills | [Bilingual release notes](releases/v2.7.7.md) |
 | v2.7.6 NextEnergy solar bonus | [Bilingual release notes](releases/v2.7.6.md) |

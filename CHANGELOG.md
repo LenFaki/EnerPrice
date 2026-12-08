@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.9 - 2026-12-08
 
 ### External integration pricing
 - Add a default-enabled NL import all-in price sensor exposing timestamped `prices_today` and `prices_tomorrow` arrays for ENTSO-E-format consumers such as Omnibattery. Share existing supplier conversion/cache; keep ordinary sensors and market-price attributes unchanged.
