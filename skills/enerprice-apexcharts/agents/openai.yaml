@@ -1,0 +1,4 @@
+interface:
+  display_name: "EnerPrice ApexCharts"
+  short_description: "Maak prijsgrafieken met de juiste EnerPrice-data"
+  default_prompt: "Gebruik $enerprice-apexcharts om mijn all-inprijzen in ApexCharts te tonen."

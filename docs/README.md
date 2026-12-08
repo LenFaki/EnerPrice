@@ -5,6 +5,7 @@ shows the published version; preparing documentation in a PR does not publish a 
 
 | Subject / Onderwerp | Documentation / Documentatie |
 | --- | --- |
+| AI skills / AI-hulp | [Installation, sensor selection and ApexCharts](ai-skills.md) |
 | Setup, daily advice and troubleshooting | [English user guide](enerprice-v2-6-user-guide.md) · [Nederlandse handleiding](enerprice-v2-6-gebruikershandleiding.md) |
 | Feature overview / Functieoverzicht | [English README](../README.md) · [Nederlandse README](../README.nl.md) |
 | Powerpeers contract settings | [Confirmed tariffs, VAT, dated export rules and limits](powerpeers-tariff-review.md) |

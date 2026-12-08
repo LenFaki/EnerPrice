@@ -1,0 +1,25 @@
+# NL import all-in prices. Replace the example entity ID before use.
+type: custom:apexcharts-card
+graph_span: 48h
+span:
+  start: day
+now:
+  show: true
+header:
+  show: true
+  title: EnerPrice all-in (ct/kWh)
+series:
+  - entity: sensor.your_enerprice_price
+    name: All-in
+    unit: ct/kWh
+    type: column
+    float_precision: 2
+    data_generator: |
+      const prices = entity.attributes.all_in_prices;
+      if (!Array.isArray(prices)) return [];
+      return prices.flatMap(p => {
+        if (!p || typeof p.time !== 'string' || typeof p.price !== 'number') return [];
+        const timestamp = Date.parse(p.time);
+        if (!Number.isFinite(timestamp) || !Number.isFinite(p.price)) return [];
+        return [[timestamp, p.price * 100]];
+      }).sort((a, b) => a[0] - b[0]);
