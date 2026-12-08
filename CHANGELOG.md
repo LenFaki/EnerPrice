@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.8 - 2026-12-08
 
 ### Forecast freshness
 - Use Forecast.Solar entity last_reported for forecast age, with last_updated fallback only when the report field is absent. Repeated same-value reports no longer incorrectly expire daily totals or block the cached series response.

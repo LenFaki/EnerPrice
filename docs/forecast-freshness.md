@@ -1,6 +1,6 @@
 # Zonneprognose en versheid / Forecast freshness
 
-Fix in voorbereiding voor de volgende patch; nog niet aanwezig in v2.7.7.
+Beschikbaar vanaf EnerPrice v2.7.8.
 
 ## Nederlands
 
@@ -26,7 +26,7 @@ Bekijk **EnerPrice Datakwaliteit zonneprognose**: `issues`, `days`, `series_stat
 
 ## English
 
-Prepared for the next patch, not included in v2.7.7. Use Forecast.Solar state `last_reported` to assess the two-hour forecast age, with `last_updated` fallback only when the report attribute is absent. This prevents a recently repeated, unchanged daily estimate from being marked stale or blocking the local forecast-series read. Summaries and series fetching use the same validation.
+Available from EnerPrice v2.7.8. Use Forecast.Solar state `last_reported` to assess the two-hour forecast age, with `last_updated` fallback only when the report attribute is absent. This prevents a recently repeated, unchanged daily estimate from being marked stale or blocking the local forecast-series read. Summaries and series fetching use the same validation.
 
 Retain current-date `last_updated` protection for relative today/tomorrow values, invalid/restored/unavailable input rejection, complete-installation aggregation and existing series-age checks. A same-value report is evidence of a local state write, not proof of an upstream successful fetch; no extra API requests or schedule changes are introduced. Existing quarter-hour clock checks can recover daily summaries without a `state_changed` event. The normal 30-minute series read remains unchanged. If a valid report is unavailable or stops, forecasts remain unknown rather than becoming zero.
 

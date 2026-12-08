@@ -23,11 +23,11 @@ terugleveropbrengsten zijn ramingen binnen de ondersteunde rekenregels.
 [Alle ondersteunde leveranciers](docs/supplier-coverage-2026-12-04.md) ·
 [Instellen en beperkingen per leverancier](docs/supplier-selection-2026-12-04.md)
 
-**EnerPrice 2.7.7:** sneller controleren op volledige morgenprijzen, met extra
-bronfallback zolang morgen ontbreekt. Ook beschikbaar: optionele AI-skills voor
-installatie, sensorselectie en ApexCharts, apart te installeren buiten HACS.
+**EnerPrice 2.7.8:** verhelpt dat zonneprognoses onterecht onbeschikbaar worden
+wanneer Forecast.Solar hetzelfde dagtotaal opnieuw rapporteert. De ouderdom volgt
+nu de laatste rapportage, met behoud van controles op verouderde gegevens en daggrenzen.
 
-[Releasenotities](docs/releases/v2.7.7.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
+[Releasenotities](docs/releases/v2.7.8.md) · [Handleiding](docs/enerprice-v2-6-gebruikershandleiding.md) · [Documentatieoverzicht](docs/README.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
 [![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)

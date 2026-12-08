@@ -82,7 +82,7 @@ selected today/tomorrow sensor. Calls are bounded by a five-second timeout each.
 - Forecast states older than two hours, future-dated, restored or invalid are
   unknown. Relative today/tomorrow states must have been updated on the current
   Amsterdam date. Yesterday's value is never relabeled as today's value.
-- **Next patch (not included in v2.7.7):** forecast age uses the entity's
+- **From v2.7.8:** forecast age uses the entity's
   **last_reported**, falling back to last_updated only if last_reported is absent.
   A repeated same-value report no longer expires solely because the number did
   not change. This is a local state-report check, not proof of an upstream API
