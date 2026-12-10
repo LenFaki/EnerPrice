@@ -72,11 +72,11 @@ De prijzen zijn al EUR/kWh en inclusief de ingestelde kWh-opslagen en belastinge
 - **Niet beschikbaar:** bij ontbrekende actuele prijsdata, een onvolledige vandaagreeks of een mislukte update zonder bruikbare cache wordt de sensor onbeschikbaar en levert hij geen prijslijsten. Een datum-passende cache kan wel gebruikt worden en blijft herkenbaar via de cacheattributen.
 - **Geen slotdiagnostiek:** benamingen kunnen per Omnibattery-versie verschillen; waar aanwezig toont `price_data_status` bijvoorbeeld `ok (N slots)`, `no_slots` of `sensor_unavailable`. Controleer ook de ingestelde plannings- en verversingsmomenten in Omnibattery.
 
-### Zomer-/wintertijd en testgrens
+### Zomer- en wintertijd
 
-EnerPrice bewaart de werkelijke tijdstippen en offsets: 23/24/25 uren of 92/96/100 kwartieren per dag. De geraadpleegde Omnibattery-parser zet tijdstippen echter om naar lokale tijd **zonder tijdzone**. In een lokale parserproef ontstonden op de herhaalde wintertijd-uurgrens nul-lange slots. Dit is een beperking van die ontvangende parser; een correct EnerPrice-formaat lost dat niet automatisch op. Controleer of jouw Omnibattery-versie tijdzonebewust plant voordat je op deze koppeling vertrouwt rond de tijdwissel.
+EnerPrice bewaart de tijdzone-offsets en levert 23, 24 of 25 uren per dag, of 92, 96 of 100 kwartieren. De Omnibattery-parser zet die tijdstippen om naar lokale tijd. Vóór de planning verwijdert `normalize_price_slots` dubbele intervallen en intervallen zonder duur tijdens de overgang naar wintertijd. Bij de overgang naar zomertijd verkort die functie het interval dat over het overgeslagen uur loopt.
 
-De broncodecontrole en parserproef zijn geen test op een werkelijk Omnibattery-systeem of batterij. Er zijn geen apparaten aangestuurd en geen Omnibattery-wijzigingen gedaan. EnerPrice levert prijzen; de ontvangende integratie bepaalt planning en uitvoering.
+De Omnibattery-maintainer controleerde de parser en normalisatie samen met de EnerPrice-feed voor een wintertijdnacht. Er bleven geen dubbele intervallen of intervallen zonder duur over. Aansturing van een fysieke batterij is niet getest.
 
 ## English
 
@@ -86,14 +86,16 @@ After updating to a release containing this feature, find the actual entity ID o
 
 Prices already include configured VAT, energy tax and per-kWh purchase fees. Do not apply them again or convert to cents when the consumer expects EUR/kWh. Fixed monthly/network costs and annual settlement are outside the per-kWh estimate. This is an import feed, not an export curve: configure a correct separate export source if import and export values differ. Omnibattery's fallback export valuation is not a supplier rule guaranteed by EnerPrice.
 
-The feed is NL-only, independent of Extended Attributes and uses timestamped hourly/quarter-hour intervals, including DST. The inspected Omnibattery parser strips timezone information, so its repeated-hour handling needs a timezone-aware consumer version; the local parser exercise found zero-duration slots during autumn DST. No hardware/end-to-end battery control was tested. Missing publication and consumer refresh/planning rules can delay tomorrow's use; a 13:00 publication time is not guaranteed.
+The feed is NL-only, independent of Extended Attributes, and preserves timezone offsets in hourly and quarter-hour intervals. Omnibattery converts those timestamps to local time and runs `normalize_price_slots` before planning. It removes duplicate and zero-duration slots during the autumn clock change and shortens the slot that spans the spring gap. The Omnibattery maintainer checked the parser and normalization together for an autumn clock change. Battery hardware was outside the scope of that check. Missing publication and consumer refresh/planning rules can delay tomorrow's use; a 13:00 publication time is not guaranteed.
 
 ## Source review / Broncontrole
 
 Checked 8 December 2026 against Omnibattery main commit **d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a** (manifest 2.0.0). This identifies reviewed source, not a verified installed version for every user.
 
 - [ENTSO-E price parser](https://github.com/ffunes/Omnibattery/blob/d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a/custom_components/omnibattery/pricing/calculations.py#L551)
+- [Planner normalization](https://github.com/ffunes/Omnibattery/blob/d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a/custom_components/omnibattery/pricing/engine.py#L1794)
+- [Maintainer’s autumn clock-change check](https://github.com/ffunes/Omnibattery/pull/1034#issuecomment-7584513287)
 - [Price selection and validation flow](https://github.com/ffunes/Omnibattery/blob/d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a/custom_components/omnibattery/config_flow.py)
 - [UI option labels and export default semantics](https://github.com/ffunes/Omnibattery/blob/d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a/custom_components/omnibattery/strings.json)
 
-The actual pinned `parse_entsoe_prices` function was exercised locally with the generated feed: normal days yielded 48 hourly / 192 quarter-hour slots over two days with unchanged numeric all-in prices. The DST probe exposed the consumer limitation above. Automated EnerPrice tests cover feed contracts, VAT, missing/failing data, cache invalidation and timezone-preserving output without fetching third-party code in CI.
+The actual pinned `parse_entsoe_prices` function was exercised locally with the generated feed: normal days yielded 48 hourly / 192 quarter-hour slots over two days with unchanged numeric all-in prices. The original DST probe exercised only the parser. The maintainer’s follow-up also covered the planner’s normalization step. Automated EnerPrice tests cover feed contracts, VAT, missing/failing data, cache invalidation and timezone-preserving output without fetching third-party code in CI.
