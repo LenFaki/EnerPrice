@@ -667,6 +667,15 @@ SENSORS: tuple[NLPriceSensorDescription, ...] = (
         value_fn=_current_all_in,
     ),
     NLPriceSensorDescription(
+        key="external_export_price",
+        translation_key="external_export_price",
+        native_unit_of_measurement=EUR_PER_KWH,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=4,
+        entity_registry_enabled_default=True,
+        value_fn=lambda data, now, entry: None,
+    ),
+    NLPriceSensorDescription(
         key="next_hour_all_in_price",
         translation_key="next_hour_all_in_price",
         native_unit_of_measurement=EUR_PER_KWH,
@@ -803,8 +812,12 @@ async def async_setup_entry(
     """Set up sensors."""
     coordinator: NLDayAheadPricesCoordinator = hass.data[DOMAIN][entry.entry_id]
     be = wholesale_only(entry)
+    external_sensors = {
+        "external_all_in_price": NLExternalAllInPriceSensor,
+        "external_export_price": NLExternalExportPriceSensor,
+    }
     entities = [
-        (NLExternalAllInPriceSensor if description.key == "external_all_in_price" else NLDayAheadPriceSensor)(
+        external_sensors.get(description.key, NLDayAheadPriceSensor)(
             coordinator, entry, description,
         )
         for description in SENSORS if not be or description.key in BE_PRICE_KEYS
@@ -1253,15 +1266,18 @@ class NLRegistryDiagnosticSensor(NLDayAheadPriceSensor):
         return registry_status(manager, supplier_update_mode(_entry_options(self.entry)))
 
 
-class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
-    """An explicit NL import-price contract for attribute-based consumers."""
+class NLExternalPriceSensor(NLDayAheadPriceSensor):
+    """Expose complete NL price intervals to external consumers."""
+
+    def _entries(self) -> list[PriceEntry]:
+        raise NotImplementedError
 
     def _price_days(self):
         data = self.coordinator.data
         today = dt_util.now().astimezone(MARKET_TIMEZONE).date()
 
         def build():
-            entries = _cached_all_in_entries(self.coordinator, data, self.entry)
+            entries = self._entries()
             if any(item.time.tzinfo is None for item in entries):
                 return {"prices_today": [], "prices_tomorrow": [], "today_complete": False}
             # Select by actual interval dates, including the midnight window
@@ -1275,7 +1291,7 @@ class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
                     "prices_tomorrow": [item.as_attribute() for item in days[1]] if complete[1] else [],
                     "today_complete": complete[0]}
 
-        return _cached_value(self.coordinator, f"external_all_in_attributes:{today.isoformat()}", build)
+        return _cached_value(self.coordinator, f"{self.entity_description.key}_attributes:{today.isoformat()}", build)
 
     @property
     def native_value(self) -> float | None:
@@ -1283,13 +1299,13 @@ class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
             return None
 
         def utc_entries():
-            entries = _cached_all_in_entries(self.coordinator, self.coordinator.data, self.entry)
+            entries = self._entries()
             if any(item.time.tzinfo is None for item in entries):
                 return []
             return [PriceEntry(item.time.astimezone(timezone.utc), item.price) for item in entries]
 
         # Absolute time distinguishes the repeated local autumn hour.
-        entries = _cached_value(self.coordinator, "external_all_in_utc", utc_entries)
+        entries = _cached_value(self.coordinator, f"{self.entity_description.key}_utc", utc_entries)
         value = current_price(entries, dt_util.now().astimezone(timezone.utc))
         return round(value, 6) if value is not None and isfinite(value) else None
 
@@ -1309,7 +1325,7 @@ class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
         days = self._price_days()
         return {
             **pricing_metadata(self.entry),
-            "price_basis": "import_all_in",
+            "price_basis": self._price_basis,
             "taxes_and_supplier_fees_included": True,
             "prices_today": days["prices_today"],
             "prices_tomorrow": days["prices_tomorrow"],
@@ -1325,3 +1341,31 @@ class NLExternalAllInPriceSensor(NLDayAheadPriceSensor):
             "last_successful_update": data.last_successful_update.isoformat() if data.last_successful_update else None,
             "selected_supplier": _selected_supplier_key(self.entry),
         }
+
+
+class NLExternalAllInPriceSensor(NLExternalPriceSensor):
+    """Expose the configured NL all-in import tariff."""
+
+    _price_basis = "import_all_in"
+
+    def _entries(self) -> list[PriceEntry]:
+        return _cached_all_in_entries(self.coordinator, self.coordinator.data, self.entry)
+
+
+class NLExternalExportPriceSensor(NLExternalPriceSensor):
+    """Expose the configured NL net export tariff to external consumers."""
+
+    _price_basis = "export_net"
+
+    def _entries(self) -> list[PriceEntry]:
+        # A solar-only bonus cannot be assumed for battery discharge.
+        return _cached_value(
+            self.coordinator,
+            "external_export_entries",
+            lambda: export_entries_for_supplier(
+                self.coordinator.data.result.prices,
+                _selected_supplier_profile(self.entry),
+                _vat(self.entry),
+                include_solar_bonus=False,
+            ),
+        )

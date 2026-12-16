@@ -786,6 +786,9 @@
           "storage_error": "Storage error"
         }
       },
+      "external_export_price": {
+        "name": "Export price for external integrations"
+      },
       "external_all_in_price": {
         "name": "All-in price for external integrations"
       }

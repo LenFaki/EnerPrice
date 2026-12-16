@@ -235,3 +235,32 @@ def test_nonfinite_current_price_is_unknown_not_a_numeric_state(sensor_module, m
     rows[0] = replace(rows[0], price=float("inf"))
     assert feed.native_value is None
     assert not feed.available and feed.extra_state_attributes == {}
+
+
+@pytest.mark.parametrize("minutes", [15, 60])
+async def test_external_export_uses_net_contract_tariff(sensor_module, monkeypatch, minutes):
+    import_feed, ordinary = make_feed(sensor_module, monkeypatch, minutes=minutes)
+    entry = import_feed.entry
+    entry.options.update(custom_sell_fee_electricity=.1, custom_sell_fee_includes_vat=True,
+                         custom_sell_market_price_includes_vat=False)
+    coordinator = import_feed.coordinator
+    coordinator.daily_forecast = None
+    hass = SimpleNamespace(data={DOMAIN: {"test": coordinator}})
+    entities = []
+    await sensor_module.async_setup_entry(hass, entry, entities.extend)
+    feed = next(entity for entity in entities if isinstance(entity, sensor_module.NLExternalExportPriceSensor))
+    attrs = feed.extra_state_attributes
+    assert feed.available
+    assert attrs["price_basis"] == "export_net"
+    assert attrs["prices_today"] == ordinary.extra_state_attributes["sell_prices_today"]
+    assert attrs["prices_tomorrow"] == ordinary.extra_state_attributes["sell_prices_tomorrow"]
+    assert feed.native_value == pytest.approx(attrs["prices_today"][0]["price"])
+    assert feed.native_value != import_feed.native_value
+    coordinator.data.result.prices_tomorrow.pop()
+    assert feed.extra_state_attributes["prices_tomorrow"] == []
+    coordinator.data.result.prices_today.pop()
+    assert not feed.available and feed.extra_state_attributes == {}
+    entry.options["country"] = "BE"
+    entities.clear()
+    await sensor_module.async_setup_entry(hass, entry, entities.extend)
+    assert not any(isinstance(entity, sensor_module.NLExternalExportPriceSensor) for entity in entities)
