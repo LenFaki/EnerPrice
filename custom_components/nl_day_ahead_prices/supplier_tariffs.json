@@ -100,7 +100,7 @@
           "source_type": "official",
           "source_url": "https://tibber.com/nl/energiecontract",
           "last_verified": "2026-09-23",
-          "notes": "Published standard tariff from 2026-09-01. Older contracts may retain their agreed monthly fee; use Custom supplier for contract-specific rates. See https://support.tibber.com/nl/articles/5605892-de-kosten-bij-tibber",
+          "notes": "Published standard tariff from 2026-09-01. Older contracts may retain their agreed monthly fee; use Custom supplier for contract-specific rates. See https://support.tibber.com/nl/articles/5605892-de-kosten-bij-tibber Audit 2026-12-16: https://support.tibber.com/hc/nl/articles/48146861121809-Hoe-werkt-salderen-bij-Tibber describes a EUR 0.0248/kWh deduction in its 2026 monthly feed-in calculation. The start date and equivalence to the registered export fee for all contracts were not established. Check your contract.",
           "feed_in_fee": 0,
           "imbalance_fee": null,
           "profile_version": 2,
@@ -279,7 +279,7 @@
           "source_type": "secondary",
           "source_url": "https://jeroen.nl/dynamische-energie/aanbieders",
           "last_verified": "2026-07-02",
-          "notes": "Legacy secondary amounts retained. Official information at https://www.vattenfall.nl/energie/dynamisch-energiecontract/zonnepanelen/ reviewed 2026-09-23 was insufficient to establish a complete replacement tariff, its effective date and the exact mapping to EnerPrice purchase_fee_export semantics. The review date is not a tariff validity boundary. Original contract start remains unknown; last_verified is not advanced. Check your contract. 2027 review 2026-12-03: https://www.vattenfall.nl/energie/dynamisch-energiecontract/ currently lists FlexPrijs selling fee EUR 0/kWh, explicitly subject to change. Its effective date and a complete 2027 numeric dynamic tariff were not verified. Retained legacy export fee is not supported by this current page; confirm your contract before relying on it. Fixed/model-contract 2027 tariffs are not FlexPrijs tariffs.",
+          "notes": "Legacy secondary amounts retained. Official information at https://www.vattenfall.nl/energie/dynamisch-energiecontract/zonnepanelen/ reviewed 2026-09-23 was insufficient to establish a complete replacement tariff, its effective date and the exact mapping to EnerPrice purchase_fee_export semantics. The review date is not a tariff validity boundary. Original contract start remains unknown; last_verified is not advanced. Check your contract. 2027 review 2026-12-03: https://www.vattenfall.nl/energie/dynamisch-energiecontract/ currently lists FlexPrijs selling fee EUR 0/kWh, explicitly subject to change. Its effective date and a complete 2027 numeric dynamic tariff were not verified. Retained legacy export fee is not supported by this current page; confirm your contract before relying on it. Fixed/model-contract 2027 tariffs are not FlexPrijs tariffs. Audit 2026-12-16: the official FlexPrijs solar page linked above still lists a selling fee of EUR 0/kWh. The effective date and applicability to existing agreements remain unconfirmed.",
           "feed_in_fee": 0,
           "imbalance_fee": null,
           "profile_version": 2,
@@ -556,5 +556,5 @@
       ]
     }
   },
-  "revision": 4
+  "revision": 5
 }

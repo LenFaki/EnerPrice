@@ -172,7 +172,7 @@ def test_revision_guard(change, revision_delta, valid):
 
 def test_revision_downgrade_and_semantic_equality():
     before = payload()
-    before["revision"] = 5
+    before["revision"] += 1
     with pytest.raises(ValueError, match="decrease"):
         audit.check_revision(payload(), before)
     after = json.loads(json.dumps(before, sort_keys=True))
@@ -291,3 +291,17 @@ def test_workflow_security_schedule_and_release_job_unchanged():
     release_job = ci.split("  release:\n", 1)[1]
     assert "needs: lint-test" in release_job
     assert "python scripts/release.py --publish" in release_job
+
+
+def test_december_2026_source_review_preserves_tariff_and_freshness():
+    data = payload()
+    assert data["revision"] >= 5
+    tibber = next(item for item in data["suppliers"]["tibber"]["tariffs"] if item["valid_from"] == "2026-09-01")
+    vattenfall = data["suppliers"]["vattenfall"]["tariffs"][0]
+    assert (tibber["purchase_fee_export"], tibber["last_verified"]) == (0.018, "2026-09-23")
+    assert (vattenfall["purchase_fee_export"], vattenfall["last_verified"]) == (0.0255, "2026-07-02")
+    assert "48146861121809" in tibber["notes"]
+    assert "still lists a selling fee of EUR 0/kWh" in vattenfall["notes"]
+    assert audit.audit_registry(data, date(2026, 12, 16))["summary"] == {
+        "current": 0, "verification_recommended": 1, "stale": 12, "unknown": 0,
+    }

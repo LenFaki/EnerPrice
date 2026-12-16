@@ -35,7 +35,7 @@ def candidate():
 def test_bundled_and_remote_revision_and_all_supplier_records_match():
     bundled = json.loads(registry.REGISTRY_FILE.read_text())
     remote = candidate()
-    assert bundled["revision"] == remote["revision"] == 4
+    assert bundled["revision"] == remote["revision"] == 5
     assert bundled["suppliers"] == remote["suppliers"]
     parsed = parse_remote_registry(remote)
     assert parsed.revision == registry.load_registry().revision
@@ -134,7 +134,7 @@ async def test_real_revision_four_bundle_rejects_older_cached_and_remote_data():
             return {"registry": old}
 
     bundle = registry.load_registry()
-    assert bundle.revision == 4
+    assert bundle.revision == 5
     manager = RemoteRegistryManager(Mock(), Store(), bundle)
     await manager.async_load()
     assert manager.active is bundle
