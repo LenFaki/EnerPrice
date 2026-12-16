@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.10 - 2026-12-16
+
+- Add a dedicated net export price sensor for external integrations with Dutch contract tariffs in EUR/kWh per interval. Solar-only bonuses are excluded for battery planning.
+- Document the export feed in Dutch and English.
+
 ## 2.7.9 - 2026-12-08
 
 ### External integration pricing
