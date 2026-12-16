@@ -48,7 +48,7 @@ def build_all_in_price_attributes_for_supplier(
 
 def export_entries_for_supplier(
     prices: list[PriceEntry], supplier_profile: SupplierProfile, vat: float, *, include_fee: bool = True,
-    tariffs_by_date: dict[date, SupplierProfile] | None = None,
+    tariffs_by_date: dict[date, SupplierProfile] | None = None, include_solar_bonus: bool = True,
 ) -> list[PriceEntry]:
     """Apply existing export-fee semantics at each interval's local tariff date."""
     profiles = {}
@@ -73,7 +73,8 @@ def export_entries_for_supplier(
             price = calculate_sell_market_price(item.price, profiles[day], vat)
         # Product conditions 10.2/10.3/10.9: add 50% of positive EPEX,
         # separately from selling fees and the 2027–2029 base-price minimum.
-        price += nextenergy_solar_bonus(item.price, profiles[day], item.time)
+        if include_solar_bonus:
+            price += nextenergy_solar_bonus(item.price, profiles[day], item.time)
         result.append(PriceEntry(item.time, price))
     return result
 

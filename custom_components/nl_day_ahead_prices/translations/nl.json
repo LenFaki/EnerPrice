@@ -786,6 +786,9 @@
           "storage_error": "Opslagfout"
         }
       },
+      "external_export_price": {
+        "name": "Terugleverprijs voor externe integraties"
+      },
       "external_all_in_price": {
         "name": "All-inprijs voor externe integraties"
       }

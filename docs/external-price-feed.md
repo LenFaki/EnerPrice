@@ -61,7 +61,7 @@ De keuze **ENTSO-e** beschrijft hier het **sensorformaat**. EnerPrice blijft zij
 
 De prijzen zijn al EUR/kWh en inclusief de ingestelde kWh-opslagen en belastingen. Vermenigvuldig niet met 100 en voeg btw of toeslagen niet opnieuw toe. Bij 0,2952 EUR/kWh hoort 29,52 ct/kWh, niet 29,52 EUR/kWh.
 
-**Teruglevering:** wijs deze importentiteit niet aan als export-/terugleverbron. Omnibattery kan bij een lege exportbron afnameprijzen als exportwaarde gebruiken. Dat is geen door EnerPrice bevestigde contractregel en kan onjuist zijn wanneer jouw terugleververgoeding afwijkt. Configureer daarvoor in Omnibattery een passende afzonderlijke exportbron; deze feature voegt alleen de importfeed toe.
+**Teruglevering:** wijs deze importentiteit niet aan als export-/terugleverbron. Omnibattery kan bij een lege exportbron afnameprijzen als exportwaarde gebruiken. Dat is geen door EnerPrice bevestigde contractregel en kan onjuist zijn wanneer jouw terugleververgoeding afwijkt. Configureer daarvoor in Omnibattery een passende afzonderlijke exportbron en raadpleeg de sectie over de externe terugleverfeed hieronder.
 
 ### Controle en probleemoplossing
 
@@ -99,3 +99,9 @@ Checked 8 December 2026 against Omnibattery main commit **d8f8da4ffab28ba5ec27a1
 - [UI option labels and export default semantics](https://github.com/ffunes/Omnibattery/blob/d8f8da4ffab28ba5ec27a1a408d21032bfd1ae2a/custom_components/omnibattery/strings.json)
 
 The actual pinned `parse_entsoe_prices` function was exercised locally with the generated feed: normal days yielded 48 hourly / 192 quarter-hour slots over two days with unchanged numeric all-in prices. The original DST probe exercised only the parser. The maintainer’s follow-up also covered the planner’s normalization step. Automated EnerPrice tests cover feed contracts, VAT, missing/failing data, cache invalidation and timezone-preserving output without fetching third-party code in CI.
+
+## Terugleverprijs voor externe integraties / Export price for external integrations
+
+Zoek in de entiteiten van je Nederlandse EnerPrice-configuratie naar **Terugleverprijs voor externe integraties**. Gebruik deze als afzonderlijke exportbron in een integratie die het `prices_today` / `prices_tomorrow`-formaat accepteert. De status en beide reeksen zijn in EUR/kWh en hebben `price_basis: export_net`. De feed volgt de ingestelde contractregels per interval, inclusief de toepasselijke btw en terugleverkosten per kWh. Een uitsluitend voor zonne-energie geldende bonus blijft buiten de feed, omdat de afnemer ook export uit een batterij kan plannen. De regels voor volledige dagen, tijdzones en onbeschikbaarheid zijn gelijk aan die van de afnamefeed.
+
+Find **Export price for external integrations** under your Dutch EnerPrice entry. Select it as a separate export source in a consumer that accepts the `prices_today` / `prices_tomorrow` format. The state and both series use EUR/kWh and identify themselves with `price_basis: export_net`. Values apply the configured contract rules per interval, including applicable VAT and per-kWh export fees. The feed excludes solar-only bonuses because a consumer may schedule battery discharge. Completeness, time zones and availability follow the import feed rules.
